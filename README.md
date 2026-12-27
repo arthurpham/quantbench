@@ -13,10 +13,11 @@ without an AI account.
 | Advanced | QL-011–020 | Two interacting defects per task across vanilla, digital and gap payoffs | Held out |
 | Expert | QL-021–030 | Two-file C++17 repairs covering numerical integration, implied volatility, Monte Carlo and yield curve bootstrapping | Held out |
 | Frontier | QL-031–040 | Three-file C++17 repairs covering exercise decisions, calibration, constrained optimization, settlement and path-dependent payoffs | Held out |
+| Challenge | QL-041–050 | Three-file C++17 repairs involving contractual state, coupled numerical solvers, optimal policies and sharp price bounds | Held out |
 
 Baseline and Advanced use the same class from
 [QuantLib 1.38](https://github.com/lballabio/QuantLib/tree/0eef52ee6f33c83d3bb92ffea093f94895aa5826).
-Expert and Frontier use original, standalone pricing and risk calculations. The held-out
+Expert, Frontier and Challenge use original, standalone pricing and risk calculations. The held-out
 tasks, reference implementations and grading cases stay outside this checkout.
 Scores on a single class measure a narrow set of repair skills.
 
@@ -25,6 +26,12 @@ check that changing a future cash flow leaves an earlier exercise decision
 unchanged, or that a feasible repair to a set of option prices achieves the
 minimum required adjustment. The task specification defines the market
 conventions and tolerances. Every output must pass across all scenarios.
+
+Challenge extends these tests to decisions that depend on the available
+information and the sequence of prior events. A price can match at inception
+while the implied policy, settlement ledger or response to a quote change
+is wrong. Report the ten tasks separately from earlier suites, including
+unsuccessful attempts in token and cost totals.
 
 ## Reproduce the baseline
 
