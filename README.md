@@ -1,10 +1,23 @@
 # QuantBench
 
-A pilot benchmark for coding agents working on quantitative finance software.
-The first ten tasks inject one regression each into the real C++ BlackCalculator
-from [QuantLib 1.38](https://github.com/lballabio/QuantLib/tree/0eef52ee6f33c83d3bb92ffea093f94895aa5826).
-These synthetic exercises share one class. Scores measure a narrow set of
-Black formula repairs and cannot establish general quant development ability.
+QuantBench measures how well coding agents repair numerical errors in C++
+finance software. This repository contains the ten public baseline tasks,
+their numerical checks and a Docker grader. You can reproduce the baseline
+without an AI account.
+
+## Benchmark coverage
+
+| Suite | Tasks | Repair scope | Availability |
+|---|---|---|---|
+| Baseline | QL-001–010 | One regression per task in QuantLib's BlackCalculator | Public |
+| Advanced | QL-011–020 | Two interacting defects per task across vanilla, digital and gap payoffs | Held out |
+| Expert | QL-021–030 | Two-file C++17 repairs covering numerical integration, implied volatility, Monte Carlo and yield curve bootstrapping | Held out |
+
+Baseline and Advanced use the same class from
+[QuantLib 1.38](https://github.com/lballabio/QuantLib/tree/0eef52ee6f33c83d3bb92ffea093f94895aa5826).
+Expert uses original, standalone pricing and risk calculations. The held-out
+tasks, reference implementations and grading cases stay outside this checkout.
+Scores on a single class measure a narrow set of repair skills.
 
 ## Reproduce the baseline
 
@@ -20,6 +33,8 @@ passes and every injected defect fails its target check. To rebuild with a
 different compiler, start with a fresh checkout. No AI account is needed.
 
 ## Task order and scoring
+
+The table below lists the public baseline tasks.
 
 | ID | Repair | ID | Repair |
 |---|---|---|---|
@@ -37,6 +52,21 @@ bench.check compares all ten against independent analytic formulas on calls
 and puts, including negative rates, short maturities and small positive vols.
 Tolerances are 1e-8 relative or 1e-9 absolute. A solve requires every check
 to pass. The public fixtures are visible and susceptible to memorization.
+
+## Comparing agent runs
+
+Report each suite separately. Give each task equal weight and record the
+model, CLI version, permitted tools, time limit and number of attempts.
+Count a task as solved only when the agent finishes and its submission passes
+every check. Report compile errors, timeouts and unconfirmed completions
+separately from numerical failures. Label any offline replay of partial edits
+as supplemental.
+
+For cost comparisons, include unsuccessful attempts. Separate fresh input,
+cached input and output tokens and record the price schedule used. Count
+reasoning tokens only once when they are part of the output total. Identify
+missing usage explicitly. An API-equivalent estimate can differ from the
+amount charged under a subscription.
 
 ## Build the grader
 
