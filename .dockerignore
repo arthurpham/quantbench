@@ -1,0 +1,8 @@
+*
+!Makefile
+!probe.cpp
+!.cache/
+.cache/*
+!.cache/QuantLib/
+.cache/QuantLib/*
+!.cache/QuantLib/ql/
