@@ -12,3 +12,10 @@ jobs:
           persist-credentials: false
       - run: sudo apt-get update && sudo apt-get install -y libboost-dev
       - run: python3 bench.py
+      - run: docker build -t quantbench:1.38 .
+      - name: Smoke test unprivileged grader
+        run: |
+          echo '1 100 100 0.02 0.01 0.2 1' | docker run --rm -i --read-only --network none \
+            --tmpfs /tmp:exec,size=128m --cap-drop ALL --security-opt no-new-privileges \
+            -v "$PWD/.cache/QuantLib/ql/pricingengines/blackcalculator.cpp:/submission.cpp:ro" \
+            quantbench:1.38 | grep '^8.349405'
