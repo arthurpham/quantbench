@@ -10,6 +10,10 @@ For new v0.2 trials allow 2,700 seconds per agent. Keep the working files at the
 
 The held-out Scale suite runs each submission in three fresh offline containers with one CPU and 512 MiB. All three runs must produce correct results within 60 seconds apiece. A separate performance pass requires a median of at most 10 seconds including I/O and excluding compilation. Infrastructure failures are retried separately. Task details show grades at 5, 15, 30 and 45 minutes for SWE retries. Completed outputs carry forward. This selected subset cannot estimate a full-suite time curve.
 
+Extreme and Discovery add 80 trials, each with a 45-minute allowance. Extreme uses the same runtime rules as Scale and reports the offline replay timing. Discovery requires three correct executions with median CPU time at most two seconds, including I/O and excluding compilation. Each run has a six-second CPU limit and a 20-second wall timeout. Both suites use one CPU and 512 MiB. A cancelled session can leave a valid submission.
+
+Discovery scores use the first three executions. A separate three-run replay of identical files after model generation changed one grade out of 40. Composer 2.5 on QL-077 went from 2.729 to 0.484 CPU seconds. Hardware frequency varied. The downloads include replay grades and times for Discovery. Over-budget results passed the numerical checks but missed the median limit.
+
 ## Original generation protocol
 
 ### Prepare and score
@@ -69,4 +73,4 @@ timeout 900 devin --process-model in-process --model swe-2-1-medium \
 | [Mistral 5 Nano](https://docs.mistral.ai/inference/pricing?currency=usd) | 0.105 | 0.0125 | 0.30 |
 | [SWE-2.1 Medium](https://docs.devin.ai/desktop/models) | 2 | 0.20 | 10 |
 
-These are standard list-price estimates, excluding Fast and long-context adjustments. They do not measure actual bills. Tokens are provider-specific. The additional 50 tasks are held out. The leaderboard reports all four configurations on those tasks. Their inputs and tests remain private, so independent reproduction is limited to Baseline. A partial flag means recorded usage is a lower bound. The archived v0.1 score keeps the original timeout as a miss.
+These are standard list-price estimates, excluding Fast and long-context adjustments. They do not measure actual bills. Tokens are provider-specific. The additional 70 tasks are held out. The leaderboard reports all four configurations on those tasks. Their inputs and tests remain private, so independent reproduction is limited to Baseline. A partial flag means recorded usage is a lower bound. The archived v0.1 score keeps the original timeout as a miss.

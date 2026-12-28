@@ -2,7 +2,7 @@
 
 **[Open the interactive v0.2 leaderboard](https://www.arthurpham.com/quantbench/)** · [Reproduce the public baseline](REPRODUCE.md) · [Results CSV](docs/results.csv)
 
-Compare all four CLI configurations across 60 tasks. The ten Baseline tasks are reproducible publicly. The other 50 have public results and private test cases.
+Compare all four CLI configurations across 80 tasks. The ten Baseline tasks are reproducible publicly. The other 70 have public results and private test cases.
 [Browse v0.1](https://www.arthurpham.com/quantbench/v0.1/) for the original strict deadline scores.
 Version 0.2 regrades saved files and uses fresh 45-minute retries for interrupted attempts.
 [Scoring and time budgets](REPRODUCE.md#version-02) explain which attempts count.
@@ -22,6 +22,8 @@ without an AI account.
 | Frontier | QL-031–040 | Three-file C++17 repairs covering exercise decisions, calibration, constrained optimization, settlement and path-dependent payoffs | Held out |
 | Challenge | QL-041–050 | Three-file C++17 repairs involving contractual state, coupled numerical solvers, optimal policies and sharp price bounds | Held out |
 | Scale | QL-051–060 | Complete missing algorithms in a nine-file C++17 trade analytics service under time and memory limits | Held out |
+| Extreme | QL-061–070 | Repair a multi-product pricing service across base and shocked markets | Held out |
+| Discovery | QL-071–080 | Choose algorithms from financial specifications and meet a two-second median CPU budget | Held out |
 
 Baseline and Advanced use the same class from
 [QuantLib 1.38](https://github.com/lballabio/QuantLib/tree/0eef52ee6f33c83d3bb92ffea093f94895aa5826).
