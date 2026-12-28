@@ -1,5 +1,11 @@
 # QuantBench
 
+**[Open the interactive v0.1 leaderboard](https://arthurpham.github.io/quantbench/)** · [Reproduce the public baseline](REPRODUCE.md) · [Results CSV](docs/results.csv)
+
+Compare all four CLI configurations on the ten public tasks. The extended
+view includes only the two configurations with published scores on all 60.
+Timeouts remain misses even when subsequent offline replays pass.
+
 QuantBench measures how well coding agents repair numerical errors in C++
 finance software. This repository contains the ten public baseline tasks,
 their numerical checks and a Docker grader. You can reproduce the baseline
