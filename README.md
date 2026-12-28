@@ -14,6 +14,7 @@ without an AI account.
 | Expert | QL-021–030 | Two-file C++17 repairs covering numerical integration, implied volatility, Monte Carlo and yield curve bootstrapping | Held out |
 | Frontier | QL-031–040 | Three-file C++17 repairs covering exercise decisions, calibration, constrained optimization, settlement and path-dependent payoffs | Held out |
 | Challenge | QL-041–050 | Three-file C++17 repairs involving contractual state, coupled numerical solvers, optimal policies and sharp price bounds | Held out |
+| Scale | QL-051–060 | Complete missing algorithms in a nine-file C++17 trade analytics service under time and memory limits | Held out |
 
 Baseline and Advanced use the same class from
 [QuantLib 1.38](https://github.com/lballabio/QuantLib/tree/0eef52ee6f33c83d3bb92ffea093f94895aa5826).
@@ -32,6 +33,11 @@ information and the sequence of prior events. A price can match at inception
 while the implied policy, settlement ledger or response to a quote change
 is wrong. Report the ten tasks separately from earlier suites, including
 unsuccessful attempts in token and cost totals.
+
+Scale requires exact integer results on small books and large query batches.
+The runtime budget covers the complete batch on one CPU. Compilation is
+separate. Report this single-model experiment separately from the earlier
+three-model comparisons.
 
 ## Reproduce the baseline
 
