@@ -1,6 +1,6 @@
 # Replicating the QuantBench v0.1 public baseline
 
-The [leaderboard](https://arthurpham.github.io/quantbench/) compares four agent configurations on QL-001 through QL-010. The public baseline is a fresh offline grade of the original trial submissions on the **12 public markets only**. It excludes all private checks. Every model received the same two files and prompt for a given task. Each trial starts from a single injected regression in QuantLib 1.38 at commit `0eef52ee6f33c83d3bb92ffea093f94895aa5826`. The mutations, formulas, tolerances, markets and output order are in [bench.py](bench.py). The baseline code was unchanged from `309bfb5ffc58056f3b9f538f33950b731f57311f`.
+The [leaderboard](https://www.arthurpham.com/quantbench/) compares four agent configurations on QL-001 through QL-010. The public baseline is a fresh offline grade of the original trial submissions on the **12 public markets only**. It excludes all private checks. Every model received the same two files and prompt for a given task. Each trial starts from a single injected regression in QuantLib 1.38 at commit `0eef52ee6f33c83d3bb92ffea093f94895aa5826`. The mutations, formulas, tolerances, markets and output order are in [bench.py](bench.py). The baseline code was unchanged from `309bfb5ffc58056f3b9f538f33950b731f57311f`.
 
 ## Prepare and score
 

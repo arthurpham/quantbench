@@ -1,6 +1,6 @@
 # QuantBench
 
-**[Open the interactive v0.1 leaderboard](https://arthurpham.github.io/quantbench/)** · [Reproduce the public baseline](REPRODUCE.md) · [Results CSV](docs/results.csv)
+**[Open the interactive v0.1 leaderboard](https://www.arthurpham.com/quantbench/)** · [Reproduce the public baseline](REPRODUCE.md) · [Results CSV](docs/results.csv)
 
 Compare all four CLI configurations on the ten public tasks. The extended
 view includes only the two configurations with published scores on all 60.
