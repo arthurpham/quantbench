@@ -1,8 +1,18 @@
-# Replicating the QuantBench v0.1 public baseline
+# Replicating the QuantBench public baseline
 
 The [leaderboard](https://www.arthurpham.com/quantbench/) compares four agent configurations on QL-001 through QL-010. The public baseline is a fresh offline grade of the original trial submissions on the **12 public markets only**. It excludes all private checks. Every model received the same two files and prompt for a given task. Each trial starts from a single injected regression in QuantLib 1.38 at commit `0eef52ee6f33c83d3bb92ffea093f94895aa5826`. The mutations, formulas, tolerances, markets and output order are in [bench.py](bench.py). The baseline code was unchanged from `309bfb5ffc58056f3b9f538f33950b731f57311f`.
 
-## Prepare and score
+## Version 0.2
+
+The [archive](https://www.arthurpham.com/quantbench/v0.1/) retains v0.1 [JSON](docs/v0.1/results.json) and [CSV](docs/v0.1/results.csv). All four public Baseline trials completed under the original 900-second limit. We regraded those same 40 submissions, using only public cases. The original commands below reproduce the generation conditions.
+
+For new v0.2 trials allow 2,700 seconds per agent. Keep the working files at the deadline and score them even when the agent has not finished. For this transition only, fresh attempts replace every original timeout, cancellation or unconfirmed completion, irrespective of either score. Completed attempts carry forward, including failures. Usage covers the selected attempt. Median agent duration excludes interrupted attempts. Divide total tokens or estimated USD including failures by the pass count for efficiency. Zero passes yield an undefined ratio.
+
+The held-out Scale suite runs each submission in three fresh offline containers with one CPU and 512 MiB. All three runs must produce correct results within 60 seconds apiece. A separate performance pass requires a median of at most 10 seconds including I/O and excluding compilation. Infrastructure failures are retried separately. The chart grades snapshots at 5, 15, 30 and 45 minutes on the SWE retry subset. Completed outputs carry forward. This selected subset cannot estimate a full-suite time curve.
+
+## Original generation protocol
+
+### Prepare and score
 
 Use a disposable Linux environment with Git, Python 3.10+, Docker and a current supported account for any agent you intend to test. Use a separate agent workspace without the checkout, private data, tests or Docker socket. Only the grader needs Docker. The following steps do not start an agent.
 
@@ -59,4 +69,4 @@ timeout 900 devin --process-model in-process --model swe-2-1-medium \
 | [Mistral 5 Nano](https://docs.mistral.ai/inference/pricing?currency=usd) | 0.105 | 0.0125 | 0.30 |
 | [SWE-2.1 Medium](https://docs.devin.ai/desktop/models) | 2 | 0.20 | 10 |
 
-These are standard list-price estimates, excluding Fast and long-context adjustments. They do not measure actual bills. Tokens are provider-specific. The additional 50 tasks are held out. Their separately labeled Nano and SWE scores are descriptive, with no public reproduction claim. A partial flag means recorded usage is a lower bound. An offline replay never replaces a timed-out score. No Grok Build scores on those tasks are included.
+These are standard list-price estimates, excluding Fast and long-context adjustments. They do not measure actual bills. Tokens are provider-specific. The additional 50 tasks are held out. Their separately labeled Nano and SWE scores are descriptive, with no public reproduction claim. A partial flag means recorded usage is a lower bound. The archived v0.1 score keeps the original timeout as a miss. No Grok Build scores on those tasks are included.

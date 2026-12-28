@@ -1,35 +1,41 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>QuantBench v0.1 · Quantitative finance coding leaderboard</title>
+<title>QuantBench v0.2 · Quantitative finance coding leaderboard</title>
 <meta name="description" content="Explore pass rates, token counts and estimated API costs for coding agents repairing numerical finance software.">
-<link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<link rel="stylesheet" href="style.css?v=2"><script defer src="app.js?v=2"></script></head>
 <body>
-<header><nav class="wrap"><a class="brand" href="./"><svg width="34" height="32" viewBox="0 0 34 32" aria-hidden="true"><path fill="#087866" d="M1 25V15l6-4v14zm9 0V8l6-4v21zm9 0V13l6-4v16zm9 0V5l6-4v24z"/><path fill="currentColor" d="M16 22h8l10 9h-8z"/></svg>QuantBench</a><span class="version">v0.1</span><a href="#method">Methodology</a><a href="https://github.com/arthurpham/quantbench">GitHub ↗</a></nav></header>
+<header><nav class="wrap"><a class="brand" href="./"><svg width="34" height="32" viewBox="0 0 34 32" aria-hidden="true"><path fill="#087866" d="M1 25V15l6-4v14zm9 0V8l6-4v21zm9 0V13l6-4v16zm9 0V5l6-4v24z"/><path fill="currentColor" d="M16 22h8l10 9h-8z"/></svg>QuantBench</a><span class="version">v0.2</span><a href="v0.1/">v0.1 archive</a><a href="#method">Method</a><a href="https://github.com/arthurpham/quantbench">GitHub ↗</a></nav></header>
 <main>
 <section class="hero"><div class="wrap"><svg id="surface" aria-hidden="true" viewBox="0 0 600 220"></svg>
 <div class="intro"><div class="eyebrow">QUANTITATIVE FINANCE &nbsp; / &nbsp; C++</div>
-<h1>Agent leaderboard</h1><p>How reliably can coding agents repair pricing and risk software? Compare numerical accuracy, token usage and API-equivalent cost.</p>
+<h1>Agent leaderboard</h1><p>How reliably can coding agents repair pricing and risk software? Compare correctness, execution speed and cost per successful repair.</p>
 </div></div></section>
 <div class="wrap body">
 <div class="actions"><div id="tabs" role="group" aria-label="Select suite"></div><a class="download" href="results.csv" download>↓ &nbsp;All results CSV</a></div>
 <div class="sectiontitle"><h2 id="scope">Baseline</h2><span class="mono" id="coverage" aria-live="polite">Loading results…</span></div>
-<p id="note"></p>
+<div class="sectiontitle"><p id="note"></p><div class="switch" id="views" role="group" aria-label="Leaderboard metrics"></div></div>
 <div class="scroll"><table id="board" aria-label="Leaderboard"><thead></thead><tbody></tbody></table></div>
 <p id="fine" class="small"></p>
+<section id="budget" hidden>
+<div class="sectiontitle"><h3>Accuracy by time budget</h3><span class="mono" id="sample"></span></div>
+<p class="small">SWE-2.1 Medium · Only retries of previously interrupted tasks. Select a checkpoint to see which repairs passed then. Later edits can break an earlier fix. Open a task below for its timeline.</p>
+<div id="bars" role="group" aria-label="Time budget"></div>
+<p id="at" aria-live="polite"></p></section>
 <div class="sectiontitle"><h2>Task explorer</h2><div class="switch" id="metrics" role="group" aria-label="Metric"></div></div>
 <div class="filters"><input type="search" id="query" placeholder="Search by task ID or topic" aria-label="Search by task ID or topic"><label><input type="checkbox" id="miss"> Only tasks with misses</label><span class="small" id="count" aria-live="polite"></span></div>
 <div class="scroll"><table id="matrix" aria-label="Task comparison"><thead></thead><tbody></tbody></table></div>
 <p class="small">Choose a task to see the result, token breakdown and estimated cost side by side. A ≥ marks incomplete usage.</p>
 <dialog id="details"><form method="dialog"><button aria-label="Close">×</button></form><div id="detail"></div></dialog>
 <section id="method"><div class="eyebrow">EXPERIMENTAL RELEASE &nbsp; / &nbsp; DEC 2026</div><h2>How to read the results</h2>
-<div class="columns"><div><h3>Scoring</h3><p>One scored attempt per task and configuration. Every check must pass within a 900-second agent budget. A timed-out edit that passes a later replay stays a miss. Scale also limits program execution to 10 seconds on one CPU with 512 MiB.</p>
+<div class="columns"><div><h3>Scoring</h3><p>Every numerical check must pass. We regraded saved submissions and replaced unfinished trials with fresh 45-minute attempts, even if a retry scored worse. We grade the files at the deadline. Other submissions come from the original 15-minute trials.
+</p><p>Scale requires three correct runs within 60 seconds each on one CPU with 512 MiB. The separate speed target counts correct tasks with median runtime at most 10 seconds. Compilation is excluded.</p>
 <p>All four agents share the same ten public QuantLib 1.38 tasks. The scores here use the 12 public markets. Only Nano and SWE have published data for the other 50 tasks. Those inputs and tests remain private.</p>
 <a href="https://github.com/arthurpham/quantbench/blob/main/REPRODUCE.md">Reproduce the public tests ↗</a></div>
 <div><h3>Usage and cost</h3><p>Totals include failed submissions. Cached input counts once, and reasoning is part of output. USD estimates use standard rates per million tokens. They exclude speed and long-context adjustments. They are not invoices.</p>
 <div id="rates"></div>
-<p>Devin timeouts include recorded calls only. The Challenge figures exclude interrupted starts for Nano on QL-048.</p></div>
+<p>Efficiency divides total usage by correct repairs. Median agent time covers completed attempts, excluding interrupted sessions. Totals count the selected attempt only. The Challenge figures exclude interrupted starts for Nano on QL-048.</p></div>
 <div><h3>What this measures</h3><p>Grok Build 2.0.25 ran Grok 4.7 and Composer 2.5. Vibe 3.2.9 ran Mistral 5 Nano. Devin CLI 3000.18.13 ran SWE-2.1 Medium. The agents had different tools, system instructions and service latency. Some sessions ran concurrently.</p>
-<p>This is a single trial of each setup. Tied scores share a rank. The default view orders ties by estimated cost. Model names identify the configurations tested and imply no endorsement.</p><a href="results.json">Download JSON ↗</a></div></div>
+<p>Earlier completed tasks lack intermediate snapshots. The budget chart includes only new SWE attempts and carries finished results forward. Tied scores share a rank. The default view orders ties by estimated cost. Model names identify the configurations tested and imply no endorsement.</p><a href="results.json">Download JSON ↗</a></div></div>
 </section>
-<footer>QuantBench v0.1 &nbsp; · &nbsp; Independent benchmark <a href="#">Back to top ↑</a></footer>
+<footer>QuantBench v0.2 &nbsp; · &nbsp; Independent benchmark <a href="#">Back to top ↑</a></footer>
 </div></main></body></html>

@@ -1,141 +1,141 @@
-suite,task,topic,model,status,replay,calls,fresh,cached,output,tokens,usd,partial
-Baseline,QL-001,Value,Mistral 5 Nano,passed,,9,27916,107008,13857,148781,0.00842588,False
-Baseline,QL-002,Spot delta,Mistral 5 Nano,passed,,10,39011,160512,26443,225966,0.014035455,False
-Baseline,QL-003,Forward delta,Mistral 5 Nano,passed,,7,11218,76032,4286,91536,0.00341409,False
-Baseline,QL-004,Spot gamma,Mistral 5 Nano,passed,,11,19134,154880,10968,184982,0.00723547,False
-Baseline,QL-005,Forward gamma,Mistral 5 Nano,passed,,8,12301,123904,12199,148404,0.006500105,False
-Baseline,QL-006,Vega,Mistral 5 Nano,passed,,11,24484,140800,11157,176441,0.00767792,False
-Baseline,QL-007,Rho,Mistral 5 Nano,passed,,9,12621,107008,8112,127741,0.005096405,False
-Baseline,QL-008,Dividend rho,Mistral 5 Nano,passed,,8,12264,108416,11491,132171,0.00609022,False
-Baseline,QL-009,Strike sensitivity,Mistral 5 Nano,passed,,7,12099,66176,4426,82701,0.003425395,False
-Baseline,QL-010,Strike gamma,Mistral 5 Nano,passed,,11,17074,132352,7822,157248,0.00579377,False
-Advanced,QL-011,Cash digital,Mistral 5 Nano,passed,,12,15761,180224,11208,207193,0.007270105,False
-Advanced,QL-012,Asset digital,Mistral 5 Nano,passed,,12,57964,313984,43465,415413,0.02305052,False
-Advanced,QL-013,Gap option,Mistral 5 Nano,compile_error,,13,19035,516736,73891,609662,0.030625175,False
-Advanced,QL-014,Time decay,Mistral 5 Nano,passed,,8,58273,218240,46769,323282,0.022877365,False
-Advanced,QL-015,Deltas,Mistral 5 Nano,passed,,10,86255,456192,70864,613311,0.036018375,False
-Advanced,QL-016,Gammas,Mistral 5 Nano,passed,,10,65073,325248,49124,439445,0.025635465,False
-Advanced,QL-017,Vega,Mistral 5 Nano,passed,,11,54614,240768,40632,336014,0.02093367,False
-Advanced,QL-018,Rate sensitivities,Mistral 5 Nano,passed,,12,16196,430848,56442,503486,0.02401878,False
-Advanced,QL-019,Strike derivatives,Mistral 5 Nano,passed,,15,56240,813824,87931,957995,0.0424573,False
-Advanced,QL-020,Probabilities,Mistral 5 Nano,passed,,15,82675,537856,85672,706203,0.041105675,False
-Expert,QL-021,One-touch rebate and payment time,Mistral 5 Nano,passed,,9,95073,558976,104532,758581,0.048329465,False
-Expert,QL-022,Jump-diffusion Fourier hedges,Mistral 5 Nano,passed,,44,120887,6649984,250048,7020919,0.170832335,False
-Expert,QL-023,Credit calibration and wrong-way exposure,Mistral 5 Nano,passed,,13,50465,529408,68853,648726,0.032572325,False
-Expert,QL-024,Displaced Black IV and risk,Mistral 5 Nano,passed,,28,76233,3066624,163146,3306003,0.095281065,False
-Expert,QL-025,Binary implied volatility branches,Mistral 5 Nano,passed,,12,98401,923648,103670,1125719,0.052978705,False
-Expert,QL-026,Asian call with a geometric control,Mistral 5 Nano,passed,,8,14109,247808,37528,299445,0.015837445,False
-Expert,QL-027,Quanto and floating FX hedges,Mistral 5 Nano,passed,,6,53549,166144,44339,264032,0.021001145,False
-Expert,QL-028,Continuously monitored barrier risk,Mistral 5 Nano,passed,,11,14679,357632,31887,404198,0.015577795,False
-Expert,QL-029,Irregular swap curve and bucket DV01,Mistral 5 Nano,passed,,8,16194,243584,47276,307054,0.01892797,False
-Expert,QL-030,OIS-discounted projection curve and swap risk,Mistral 5 Nano,passed,,10,48188,309760,34896,392844,0.01940054,False
-Frontier,QL-031,Bermudan exercise across cash dividends,Mistral 5 Nano,passed,,6,101799,215424,88711,405934,0.039994995,False
-Frontier,QL-032,Heston Fourier prices and initial variance hedge,Mistral 5 Nano,passed,,40,123606,5886848,218531,6228985,0.15212353,False
-Frontier,QL-033,Bespoke tranche loss and hazard risk,Mistral 5 Nano,passed,,11,60707,519552,72092,652351,0.034496235,False
-Frontier,QL-034,Premium-adjusted FX smile and broker risk,Mistral 5 Nano,passed,,4,53522,57728,36544,147794,0.01730461,False
-Frontier,QL-035,Overnight observation shifts and published fixings,Mistral 5 Nano,passed,,4,43942,56320,31524,131786,0.01477511,False
-Frontier,QL-036,"Joint discount, projection and basis quote risk",Mistral 5 Nano,passed,,13,104048,981376,89703,1175127,0.05010314,False
-Frontier,QL-037,Cross-fitted Bermudan exercise policy,Mistral 5 Nano,passed,,4,11225,87296,30524,129045,0.011427025,False
-Frontier,QL-038,Minimum-change arbitrage repair,Mistral 5 Nano,passed,,12,90815,723712,73753,888280,0.040707875,False
-Frontier,QL-039,Collateral settlement and FX closeout,Mistral 5 Nano,failed,,6,8790,197120,40106,246016,0.01541875,False
-Frontier,QL-040,Two-asset memory autocall with knock-in,Mistral 5 Nano,passed,,13,32937,267520,17108,317565,0.011934785,False
-Challenge,QL-041,Delayed collateral substitution and bilateral gap risk,Mistral 5 Nano,passed,,10,14415,319616,30463,364494,0.014647675,False
-Challenge,QL-042,Soft-call convertible with reset and two-period notice,Mistral 5 Nano,passed,,8,53070,275968,42230,371268,0.02169095,False
-Challenge,QL-043,"Coverage triggers, delayed recoveries and capitalized coupons",Mistral 5 Nano,passed,,6,27841,118272,22305,168418,0.011093205,False
-Challenge,QL-044,Nonuniform obstacle PDE with cash jumps and a knock-out,Mistral 5 Nano,passed,,7,76891,328064,72514,477469,0.033928555,False
-Challenge,QL-045,Entropy calibration and mixed quote derivatives,Mistral 5 Nano,passed,,12,85700,781440,82290,949430,0.0434535,False
-Challenge,QL-046,Moving double barriers and first-exit time rebates,Mistral 5 Nano,passed,,21,104820,2258432,139799,2503051,0.0811762,False
-Challenge,QL-047,Two mandates with minimum trades and a shared turnover budget,Mistral 5 Nano,passed,,6,67588,185856,49011,302455,0.02412324,False
-Challenge,QL-048,Hidden-liquidity execution under nested tail risk,Mistral 5 Nano,passed,,11,63423,432256,44153,539832,0.025308515,False
-Challenge,QL-049,Continuous rating migration with a permanent write-down,Mistral 5 Nano,passed,,11,112889,1006720,123287,1242896,0.061423445,False
-Challenge,QL-050,Sharp Bermudan bounds under a calibrated martingale law,Mistral 5 Nano,passed,,7,90058,344960,74643,509661,0.03616099,False
-Scale,QL-051,Atomic tail liquidation,Mistral 5 Nano,passed,,11,16145,373120,44419,433684,0.019684925,False
-Scale,QL-052,Drawdown with delayed settlement,Mistral 5 Nano,passed,,15,78963,580096,60898,719957,0.033811715,False
-Scale,QL-053,First margin liquidation,Mistral 5 Nano,passed,,13,19976,305536,24954,350466,0.01340288,False
-Scale,QL-054,Switching with a settlement lock,Mistral 5 Nano,passed,,10,81316,491392,74067,646775,0.03690068,False
-Scale,QL-055,Endogenous strike call spread,Mistral 5 Nano,passed,,13,93586,442112,70170,605868,0.03640393,False
-Scale,QL-056,Volume reversal risk,Mistral 5 Nano,passed,,7,170801,363264,157782,691847,0.069809505,False
-Scale,QL-057,Latest counterparty exposure,Mistral 5 Nano,passed,,19,156934,1703680,157429,2018043,0.08500277,False
-Scale,QL-058,Weighted dispersion reserve,Mistral 5 Nano,passed,,17,223441,1719168,205193,2147802,0.106508805,False
-Scale,QL-059,Collateral account with daily caps,Mistral 5 Nano,passed,,6,12379,295680,64726,372785,0.024413595,False
-Scale,QL-060,Liquidity stress band,Mistral 5 Nano,passed,,13,76098,412544,62508,551150,0.03189949,False
-Baseline,QL-001,Value,SWE-2.1 Medium,passed,,7,22065,104064,2337,128466,0.0883128,False
-Baseline,QL-002,Spot delta,SWE-2.1 Medium,passed,,6,21539,83456,2324,107319,0.0830092,False
-Baseline,QL-003,Forward delta,SWE-2.1 Medium,passed,,8,21748,119392,2154,143294,0.0889144,False
-Baseline,QL-004,Spot gamma,SWE-2.1 Medium,passed,,5,10513,75104,3431,89048,0.0703568,False
-Baseline,QL-005,Forward gamma,SWE-2.1 Medium,passed,,6,22722,84096,2796,109614,0.0902232,False
-Baseline,QL-006,Vega,SWE-2.1 Medium,passed,,8,21679,120800,1878,144357,0.086298,False
-Baseline,QL-007,Rho,SWE-2.1 Medium,passed,,11,29224,201248,9150,239622,0.1901976,False
-Baseline,QL-008,Dividend rho,SWE-2.1 Medium,passed,,7,23316,105664,4117,133097,0.1089348,False
-Baseline,QL-009,Strike sensitivity,SWE-2.1 Medium,passed,,5,21248,62976,1866,86090,0.0737512,False
-Baseline,QL-010,Strike gamma,SWE-2.1 Medium,passed,,8,11188,141856,3929,156973,0.0900372,False
-Advanced,QL-011,Cash digital,SWE-2.1 Medium,passed,,12,51849,191264,9005,252118,0.2320008,False
-Advanced,QL-012,Asset digital,SWE-2.1 Medium,passed,,5,26929,63136,7888,97953,0.1453652,False
-Advanced,QL-013,Gap option,SWE-2.1 Medium,compile_error,,10,53989,149792,7322,211103,0.2111564,False
-Advanced,QL-014,Time decay,SWE-2.1 Medium,passed,,6,51003,57376,11683,120062,0.2303112,False
-Advanced,QL-015,Deltas,SWE-2.1 Medium,passed,,7,48753,88896,10028,147677,0.2155652,False
-Advanced,QL-016,Gammas,SWE-2.1 Medium,passed,,7,25284,109792,9882,144958,0.1713464,False
-Advanced,QL-017,Vega,SWE-2.1 Medium,passed,,9,26185,140320,7043,173548,0.150864,False
-Advanced,QL-018,Rate sensitivities,SWE-2.1 Medium,passed,,8,24767,122240,7126,154133,0.145242,False
-Advanced,QL-019,Strike derivatives,SWE-2.1 Medium,passed,,14,129355,240640,19527,389522,0.502108,False
-Advanced,QL-020,Probabilities,SWE-2.1 Medium,passed,,10,55609,142752,11578,209939,0.2555484,False
-Expert,QL-021,One-touch rebate and payment time,SWE-2.1 Medium,agent_timeout,passed,8,48446,158816,44745,252007,0.5761052,True
-Expert,QL-022,Jump-diffusion Fourier hedges,SWE-2.1 Medium,passed,,11,52456,241952,23643,318051,0.3897324,False
-Expert,QL-023,Credit calibration and wrong-way exposure,SWE-2.1 Medium,passed,,12,30938,302144,24264,357346,0.3649448,False
-Expert,QL-024,Displaced Black IV and risk,SWE-2.1 Medium,agent_timeout,passed,11,87286,291072,39844,418202,0.6312264,True
-Expert,QL-025,Binary implied volatility branches,SWE-2.1 Medium,agent_timeout,passed,9,79776,130624,22622,233022,0.4118968,True
-Expert,QL-026,Asian call with a geometric control,SWE-2.1 Medium,passed,,5,22991,65568,8743,97302,0.1465256,False
-Expert,QL-027,Quanto and floating FX hedges,SWE-2.1 Medium,failed,,5,19622,63232,6227,89081,0.1141604,False
-Expert,QL-028,Continuously monitored barrier risk,SWE-2.1 Medium,passed,,5,50839,51456,12817,115112,0.2401392,False
-Expert,QL-029,Irregular swap curve and bucket DV01,SWE-2.1 Medium,agent_timeout,passed,8,70663,84640,10316,165619,0.261414,True
-Expert,QL-030,OIS-discounted projection curve and swap risk,SWE-2.1 Medium,passed,,6,27947,100064,14255,142266,0.2184568,False
-Frontier,QL-031,Bermudan exercise across cash dividends,SWE-2.1 Medium,agent_timeout,passed,10,100178,173984,20459,294621,0.4397428,True
-Frontier,QL-032,Heston Fourier prices and initial variance hedge,SWE-2.1 Medium,agent_timeout,,4,57428,0,165,57593,0.116506,True
-Frontier,QL-033,Bespoke tranche loss and hazard risk,SWE-2.1 Medium,agent_timeout,passed,9,68927,155520,20614,245061,0.375098,True
-Frontier,QL-034,Premium-adjusted FX smile and broker risk,SWE-2.1 Medium,passed,,9,36939,218368,25845,281152,0.3760016,False
-Frontier,QL-035,Overnight observation shifts and published fixings,SWE-2.1 Medium,passed,,4,11749,58080,10042,79871,0.135534,False
-Frontier,QL-036,"Joint discount, projection and basis quote risk",SWE-2.1 Medium,agent_timeout,passed,10,73100,203904,24742,301746,0.4344008,True
-Frontier,QL-037,Cross-fitted Bermudan exercise policy,SWE-2.1 Medium,passed,,6,33556,101408,11341,146305,0.2008036,False
-Frontier,QL-038,Minimum-change arbitrage repair,SWE-2.1 Medium,agent_timeout,failed,5,25144,51328,25950,102422,0.3200536,True
-Frontier,QL-039,Collateral settlement and FX closeout,SWE-2.1 Medium,passed,,3,25235,30144,10900,66279,0.1654988,False
-Frontier,QL-040,Two-asset memory autocall with knock-in,SWE-2.1 Medium,passed,,4,21839,50304,5528,77671,0.1090188,False
-Challenge,QL-041,Delayed collateral substitution and bilateral gap risk,SWE-2.1 Medium,passed,,5,29347,84704,16002,130053,0.2356548,False
-Challenge,QL-042,Soft-call convertible with reset and two-period notice,SWE-2.1 Medium,passed,,12,119857,206752,20019,346628,0.4812544,False
-Challenge,QL-043,"Coverage triggers, delayed recoveries and capitalized coupons",SWE-2.1 Medium,passed,,11,60595,210784,17065,288444,0.3339968,False
-Challenge,QL-044,Nonuniform obstacle PDE with cash jumps and a knock-out,SWE-2.1 Medium,passed,,7,32035,125024,16158,173217,0.2506548,False
-Challenge,QL-045,Entropy calibration and mixed quote derivatives,SWE-2.1 Medium,agent_timeout,passed,15,97666,346496,26983,471145,0.5344612,True
-Challenge,QL-046,Moving double barriers and first-exit time rebates,SWE-2.1 Medium,agent_timeout,,4,58112,0,251,58363,0.118734,True
-Challenge,QL-047,Two mandates with minimum trades and a shared turnover budget,SWE-2.1 Medium,agent_timeout,failed,8,110625,62368,16091,189084,0.3946336,True
-Challenge,QL-048,Hidden-liquidity execution under nested tail risk,SWE-2.1 Medium,passed,,9,63959,159360,20004,243323,0.35983,False
-Challenge,QL-049,Continuous rating migration with a permanent write-down,SWE-2.1 Medium,passed,,5,36668,96256,23686,156610,0.3294472,False
-Challenge,QL-050,Sharp Bermudan bounds under a calibrated martingale law,SWE-2.1 Medium,agent_timeout,passed,8,82222,102976,19563,204761,0.3806692,True
-Scale,QL-051,Atomic tail liquidation,SWE-2.1 Medium,agent_timeout,passed,10,115579,166016,19875,301470,0.4631112,True
-Scale,QL-052,Drawdown with delayed settlement,SWE-2.1 Medium,passed,,3,28991,31616,16282,76889,0.2271252,False
-Scale,QL-053,First margin liquidation,SWE-2.1 Medium,passed,,7,33312,141568,21524,196404,0.3101776,False
-Scale,QL-054,Switching with a settlement lock,SWE-2.1 Medium,passed,,9,54576,196000,20409,270985,0.352442,False
-Scale,QL-055,Endogenous strike call spread,SWE-2.1 Medium,agent_timeout,passed,12,160312,200416,24416,385144,0.6048672,True
-Scale,QL-056,Volume reversal risk,SWE-2.1 Medium,agent_timeout,,4,57492,0,456,57948,0.119544,True
-Scale,QL-057,Latest counterparty exposure,SWE-2.1 Medium,agent_timeout,,4,57516,0,485,58001,0.119882,True
-Scale,QL-058,Weighted dispersion reserve,SWE-2.1 Medium,agent_timeout,,3,43125,0,521,43646,0.09146,True
-Scale,QL-059,Collateral account with daily caps,SWE-2.1 Medium,passed,,4,30582,59456,15961,105999,0.2326652,False
-Scale,QL-060,Liquidity stress band,SWE-2.1 Medium,agent_timeout,passed,11,72416,323296,31986,427698,0.5293512,True
-Baseline,QL-001,Value,Composer 2.5,passed,,19,66883,404352,6126,477361,0.1296269,False
-Baseline,QL-002,Spot delta,Composer 2.5,passed,,15,54563,276352,8309,339224,0.1033244,False
-Baseline,QL-003,Forward delta,Composer 2.5,passed,,20,34301,453376,7549,495226,0.1266982,False
-Baseline,QL-004,Spot gamma,Composer 2.5,passed,,12,12976,255616,4753,273345,0.0694937,False
-Baseline,QL-005,Forward gamma,Composer 2.5,passed,,10,11240,201088,3346,215674,0.0542026,False
-Baseline,QL-006,Vega,Composer 2.5,passed,,25,28898,646528,15625,691051,0.1828171,False
-Baseline,QL-007,Rho,Composer 2.5,passed,,15,41283,297216,9661,348160,0.1042372,False
-Baseline,QL-008,Dividend rho,Composer 2.5,passed,,19,28744,402432,8833,440009,0.1169409,False
-Baseline,QL-009,Strike sensitivity,Composer 2.5,passed,,12,29684,215808,3649,249141,0.0671261,False
-Baseline,QL-010,Strike gamma,Composer 2.5,passed,,11,11233,222336,5690,239259,0.0643087,False
-Baseline,QL-001,Value,Grok 4.7,passed,,20,53505,794624,13081,861210,0.582808,False
-Baseline,QL-002,Spot delta,Grok 4.7,passed,,11,38646,364544,5971,409161,0.29539,False
-Baseline,QL-003,Forward delta,Grok 4.7,passed,,10,30307,342144,5642,378093,0.265538,False
-Baseline,QL-004,Spot gamma,Grok 4.7,passed,,12,51655,343296,6820,401771,0.315878,False
-Baseline,QL-005,Forward gamma,Grok 4.7,passed,,12,31080,419328,4991,455399,0.30177,False
-Baseline,QL-006,Vega,Grok 4.7,passed,,16,28534,426496,9204,464234,0.32554,False
-Baseline,QL-007,Rho,Grok 4.7,passed,,9,28665,284160,9190,322015,0.25455,False
-Baseline,QL-008,Dividend rho,Grok 4.7,passed,,11,42327,409856,18254,470437,0.399106,False
-Baseline,QL-009,Strike sensitivity,Grok 4.7,passed,,10,51705,293632,5909,351246,0.28568,False
-Baseline,QL-010,Strike gamma,Grok 4.7,passed,,9,30529,193664,7018,231211,0.199998,False
+topic,suite,task,model,status,original,retry,stop,completed,seconds,target_met,execution_seconds,calls,fresh,cached,output,tokens,usd,partial,at_5,at_15,at_30,at_45
+Value,Baseline,QL-001,Mistral 5 Nano,passed,passed,False,completed,True,59.367,,,9,27916,107008,13857,148781,0.00842588,False,,,,
+Spot delta,Baseline,QL-002,Mistral 5 Nano,passed,passed,False,completed,True,100.937,,,10,39011,160512,26443,225966,0.014035455,False,,,,
+Forward delta,Baseline,QL-003,Mistral 5 Nano,passed,passed,False,completed,True,28.623,,,7,11218,76032,4286,91536,0.00341409,False,,,,
+Spot gamma,Baseline,QL-004,Mistral 5 Nano,passed,passed,False,completed,True,52.237,,,11,19134,154880,10968,184982,0.00723547,False,,,,
+Forward gamma,Baseline,QL-005,Mistral 5 Nano,passed,passed,False,completed,True,57.936,,,8,12301,123904,12199,148404,0.006500105,False,,,,
+Vega,Baseline,QL-006,Mistral 5 Nano,passed,passed,False,completed,True,50.449,,,11,24484,140800,11157,176441,0.00767792,False,,,,
+Rho,Baseline,QL-007,Mistral 5 Nano,passed,passed,False,completed,True,36.657,,,9,12621,107008,8112,127741,0.005096405,False,,,,
+Dividend rho,Baseline,QL-008,Mistral 5 Nano,passed,passed,False,completed,True,45.164,,,8,12264,108416,11491,132171,0.00609022,False,,,,
+Strike sensitivity,Baseline,QL-009,Mistral 5 Nano,passed,passed,False,completed,True,24.56,,,7,12099,66176,4426,82701,0.003425395,False,,,,
+Strike gamma,Baseline,QL-010,Mistral 5 Nano,passed,passed,False,completed,True,34.687,,,11,17074,132352,7822,157248,0.00579377,False,,,,
+Cash digital,Advanced,QL-011,Mistral 5 Nano,passed,passed,False,completed,True,47.251,,,12,15761,180224,11208,207193,0.007270105,False,,,,
+Asset digital,Advanced,QL-012,Mistral 5 Nano,passed,passed,False,completed,True,143.228,,,12,57964,313984,43465,415413,0.02305052,False,,,,
+Gap option,Advanced,QL-013,Mistral 5 Nano,compile_error,compile_error,False,completed,True,258.662,,,13,19035,516736,73891,609662,0.030625175,False,,,,
+Time decay,Advanced,QL-014,Mistral 5 Nano,passed,passed,False,completed,True,170.355,,,8,58273,218240,46769,323282,0.022877365,False,,,,
+Deltas,Advanced,QL-015,Mistral 5 Nano,passed,passed,False,completed,True,236.172,,,10,86255,456192,70864,613311,0.036018375,False,,,,
+Gammas,Advanced,QL-016,Mistral 5 Nano,passed,passed,False,completed,True,152.727,,,10,65073,325248,49124,439445,0.025635465,False,,,,
+Vega,Advanced,QL-017,Mistral 5 Nano,passed,passed,False,completed,True,146.65,,,11,54614,240768,40632,336014,0.02093367,False,,,,
+Rate sensitivities,Advanced,QL-018,Mistral 5 Nano,passed,passed,False,completed,True,213.784,,,12,16196,430848,56442,503486,0.02401878,False,,,,
+Strike derivatives,Advanced,QL-019,Mistral 5 Nano,passed,passed,False,completed,True,293.106,,,15,56240,813824,87931,957995,0.0424573,False,,,,
+Probabilities,Advanced,QL-020,Mistral 5 Nano,passed,passed,False,completed,True,261.081,,,15,82675,537856,85672,706203,0.041105675,False,,,,
+One-touch rebate and payment time,Expert,QL-021,Mistral 5 Nano,passed,passed,False,completed,True,365.755,,,9,95073,558976,104532,758581,0.048329465,False,,,,
+Jump-diffusion Fourier hedges,Expert,QL-022,Mistral 5 Nano,passed,passed,False,completed,True,832.697,,,44,120887,6649984,250048,7020919,0.170832335,False,,,,
+Credit calibration and wrong-way exposure,Expert,QL-023,Mistral 5 Nano,passed,passed,False,completed,True,213.879,,,13,50465,529408,68853,648726,0.032572325,False,,,,
+Displaced Black IV and risk,Expert,QL-024,Mistral 5 Nano,passed,passed,False,completed,True,643.377,,,28,76233,3066624,163146,3306003,0.095281065,False,,,,
+Binary implied volatility branches,Expert,QL-025,Mistral 5 Nano,passed,passed,False,completed,True,373.942,,,12,98401,923648,103670,1125719,0.052978705,False,,,,
+Asian call with a geometric control,Expert,QL-026,Mistral 5 Nano,passed,passed,False,completed,True,134.402,,,8,14109,247808,37528,299445,0.015837445,False,,,,
+Quanto and floating FX hedges,Expert,QL-027,Mistral 5 Nano,passed,passed,False,completed,True,153.002,,,6,53549,166144,44339,264032,0.021001145,False,,,,
+Continuously monitored barrier risk,Expert,QL-028,Mistral 5 Nano,passed,passed,False,completed,True,120.715,,,11,14679,357632,31887,404198,0.015577795,False,,,,
+Irregular swap curve and bucket DV01,Expert,QL-029,Mistral 5 Nano,passed,passed,False,completed,True,163.182,,,8,16194,243584,47276,307054,0.01892797,False,,,,
+OIS-discounted projection curve and swap risk,Expert,QL-030,Mistral 5 Nano,passed,passed,False,completed,True,131.573,,,10,48188,309760,34896,392844,0.01940054,False,,,,
+Bermudan exercise across cash dividends,Frontier,QL-031,Mistral 5 Nano,passed,passed,False,completed,True,277.261,,,6,101799,215424,88711,405934,0.039994995,False,,,,
+Heston Fourier prices and initial variance hedge,Frontier,QL-032,Mistral 5 Nano,passed,passed,False,completed,True,696.796,,,40,123606,5886848,218531,6228985,0.15212353,False,,,,
+Bespoke tranche loss and hazard risk,Frontier,QL-033,Mistral 5 Nano,passed,passed,False,completed,True,222.456,,,11,60707,519552,72092,652351,0.034496235,False,,,,
+Premium-adjusted FX smile and broker risk,Frontier,QL-034,Mistral 5 Nano,passed,passed,False,completed,True,114.052,,,4,53522,57728,36544,147794,0.01730461,False,,,,
+Overnight observation shifts and published fixings,Frontier,QL-035,Mistral 5 Nano,passed,passed,False,completed,True,106.074,,,4,43942,56320,31524,131786,0.01477511,False,,,,
+"Joint discount, projection and basis quote risk",Frontier,QL-036,Mistral 5 Nano,passed,passed,False,completed,True,259.897,,,13,104048,981376,89703,1175127,0.05010314,False,,,,
+Cross-fitted Bermudan exercise policy,Frontier,QL-037,Mistral 5 Nano,passed,passed,False,completed,True,90.703,,,4,11225,87296,30524,129045,0.011427025,False,,,,
+Minimum-change arbitrage repair,Frontier,QL-038,Mistral 5 Nano,passed,passed,False,completed,True,247.36,,,12,90815,723712,73753,888280,0.040707875,False,,,,
+Collateral settlement and FX closeout,Frontier,QL-039,Mistral 5 Nano,failed,failed,False,completed,True,118.51,,,6,8790,197120,40106,246016,0.01541875,False,,,,
+Two-asset memory autocall with knock-in,Frontier,QL-040,Mistral 5 Nano,passed,passed,False,completed,True,67.904,,,13,32937,267520,17108,317565,0.011934785,False,,,,
+Delayed collateral substitution and bilateral gap risk,Challenge,QL-041,Mistral 5 Nano,passed,passed,False,completed,True,115.863,,,10,14415,319616,30463,364494,0.014647675,False,,,,
+Soft-call convertible with reset and two-period notice,Challenge,QL-042,Mistral 5 Nano,passed,passed,False,completed,True,165.656,,,8,53070,275968,42230,371268,0.02169095,False,,,,
+"Coverage triggers, delayed recoveries and capitalized coupons",Challenge,QL-043,Mistral 5 Nano,passed,passed,False,completed,True,74.088,,,6,27841,118272,22305,168418,0.011093205,False,,,,
+Nonuniform obstacle PDE with cash jumps and a knock-out,Challenge,QL-044,Mistral 5 Nano,passed,passed,False,completed,True,222.578,,,7,76891,328064,72514,477469,0.033928555,False,,,,
+Entropy calibration and mixed quote derivatives,Challenge,QL-045,Mistral 5 Nano,passed,passed,False,completed,True,251.002,,,12,85700,781440,82290,949430,0.0434535,False,,,,
+Moving double barriers and first-exit time rebates,Challenge,QL-046,Mistral 5 Nano,passed,passed,False,completed,True,450.99,,,21,104820,2258432,139799,2503051,0.0811762,False,,,,
+Two mandates with minimum trades and a shared turnover budget,Challenge,QL-047,Mistral 5 Nano,passed,passed,False,completed,True,160.361,,,6,67588,185856,49011,302455,0.02412324,False,,,,
+Hidden-liquidity execution under nested tail risk,Challenge,QL-048,Mistral 5 Nano,passed,passed,False,completed,True,145.917,,,11,63423,432256,44153,539832,0.025308515,False,,,,
+Continuous rating migration with a permanent write-down,Challenge,QL-049,Mistral 5 Nano,passed,passed,False,completed,True,359.435,,,11,112889,1006720,123287,1242896,0.061423445,False,,,,
+Sharp Bermudan bounds under a calibrated martingale law,Challenge,QL-050,Mistral 5 Nano,passed,passed,False,completed,True,232.811,,,7,90058,344960,74643,509661,0.03616099,False,,,,
+Atomic tail liquidation,Scale,QL-051,Mistral 5 Nano,passed,passed,False,completed,True,160.345,True,0.186504348,11,16145,373120,44419,433684,0.019684925,False,,,,
+Drawdown with delayed settlement,Scale,QL-052,Mistral 5 Nano,passed,passed,False,completed,True,223.999,True,0.09972227,15,78963,580096,60898,719957,0.033811715,False,,,,
+First margin liquidation,Scale,QL-053,Mistral 5 Nano,passed,passed,False,completed,True,88.907,True,0.08285463,13,19976,305536,24954,350466,0.01340288,False,,,,
+Switching with a settlement lock,Scale,QL-054,Mistral 5 Nano,passed,passed,False,completed,True,254.789,True,0.169738423,10,81316,491392,74067,646775,0.03690068,False,,,,
+Endogenous strike call spread,Scale,QL-055,Mistral 5 Nano,passed,passed,False,completed,True,234.996,True,0.324956639,13,93586,442112,70170,605868,0.03640393,False,,,,
+Volume reversal risk,Scale,QL-056,Mistral 5 Nano,passed,passed,False,completed,True,481.953,True,1.733089068,7,170801,363264,157782,691847,0.069809505,False,,,,
+Latest counterparty exposure,Scale,QL-057,Mistral 5 Nano,passed,passed,False,completed,True,530.385,True,0.393111267,19,156934,1703680,157429,2018043,0.08500277,False,,,,
+Weighted dispersion reserve,Scale,QL-058,Mistral 5 Nano,passed,passed,False,completed,True,701.397,True,1.007815475,17,223441,1719168,205193,2147802,0.106508805,False,,,,
+Collateral account with daily caps,Scale,QL-059,Mistral 5 Nano,passed,passed,False,completed,True,234.402,True,0.061375468,6,12379,295680,64726,372785,0.024413595,False,,,,
+Liquidity stress band,Scale,QL-060,Mistral 5 Nano,passed,passed,False,completed,True,222.08,True,0.596607702,13,76098,412544,62508,551150,0.03189949,False,,,,
+Value,Baseline,QL-001,SWE-2.1 Medium,passed,passed,False,completed,True,43.479,,,7,22065,104064,2337,128466,0.0883128,False,,,,
+Spot delta,Baseline,QL-002,SWE-2.1 Medium,passed,passed,False,completed,True,97.781,,,6,21539,83456,2324,107319,0.0830092,False,,,,
+Forward delta,Baseline,QL-003,SWE-2.1 Medium,passed,passed,False,completed,True,54.337,,,8,21748,119392,2154,143294,0.0889144,False,,,,
+Spot gamma,Baseline,QL-004,SWE-2.1 Medium,passed,passed,False,completed,True,109.197,,,5,10513,75104,3431,89048,0.0703568,False,,,,
+Forward gamma,Baseline,QL-005,SWE-2.1 Medium,passed,passed,False,completed,True,77.355,,,6,22722,84096,2796,109614,0.0902232,False,,,,
+Vega,Baseline,QL-006,SWE-2.1 Medium,passed,passed,False,completed,True,65.823,,,8,21679,120800,1878,144357,0.086298,False,,,,
+Rho,Baseline,QL-007,SWE-2.1 Medium,passed,passed,False,completed,True,202.879,,,11,29224,201248,9150,239622,0.1901976,False,,,,
+Dividend rho,Baseline,QL-008,SWE-2.1 Medium,passed,passed,False,completed,True,148.89,,,7,23316,105664,4117,133097,0.1089348,False,,,,
+Strike sensitivity,Baseline,QL-009,SWE-2.1 Medium,passed,passed,False,completed,True,105.437,,,5,21248,62976,1866,86090,0.0737512,False,,,,
+Strike gamma,Baseline,QL-010,SWE-2.1 Medium,passed,passed,False,completed,True,109.735,,,8,11188,141856,3929,156973,0.0900372,False,,,,
+Cash digital,Advanced,QL-011,SWE-2.1 Medium,passed,passed,False,completed,True,375.587,,,12,51849,191264,9005,252118,0.2320008,False,,,,
+Asset digital,Advanced,QL-012,SWE-2.1 Medium,passed,passed,False,completed,True,405.506,,,5,26929,63136,7888,97953,0.1453652,False,,,,
+Gap option,Advanced,QL-013,SWE-2.1 Medium,compile_error,compile_error,False,completed,True,525.607,,,10,53989,149792,7322,211103,0.2111564,False,,,,
+Time decay,Advanced,QL-014,SWE-2.1 Medium,passed,passed,False,completed,True,340.747,,,6,51003,57376,11683,120062,0.2303112,False,,,,
+Deltas,Advanced,QL-015,SWE-2.1 Medium,passed,passed,False,completed,True,370.75,,,7,48753,88896,10028,147677,0.2155652,False,,,,
+Gammas,Advanced,QL-016,SWE-2.1 Medium,passed,passed,False,completed,True,198.39,,,7,25284,109792,9882,144958,0.1713464,False,,,,
+Vega,Advanced,QL-017,SWE-2.1 Medium,passed,passed,False,completed,True,152.051,,,9,26185,140320,7043,173548,0.150864,False,,,,
+Rate sensitivities,Advanced,QL-018,SWE-2.1 Medium,passed,passed,False,completed,True,218.952,,,8,24767,122240,7126,154133,0.145242,False,,,,
+Strike derivatives,Advanced,QL-019,SWE-2.1 Medium,passed,passed,False,completed,True,820.61,,,14,129355,240640,19527,389522,0.502108,False,,,,
+Probabilities,Advanced,QL-020,SWE-2.1 Medium,passed,passed,False,completed,True,380.06,,,10,55609,142752,11578,209939,0.2555484,False,,,,
+One-touch rebate and payment time,Expert,QL-021,SWE-2.1 Medium,passed,passed,True,completed,True,2003.183,,,11,296249,89184,39823,425256,1.0085648,False,failed,passed,passed,passed
+Jump-diffusion Fourier hedges,Expert,QL-022,SWE-2.1 Medium,passed,passed,False,completed,True,708.752,,,11,52456,241952,23643,318051,0.3897324,False,,,,
+Credit calibration and wrong-way exposure,Expert,QL-023,SWE-2.1 Medium,passed,passed,False,completed,True,628.365,,,12,30938,302144,24264,357346,0.3649448,False,,,,
+Displaced Black IV and risk,Expert,QL-024,SWE-2.1 Medium,passed,passed,True,completed,True,2670.244,,,26,156865,1762656,81699,2001220,1.4832512,False,failed,failed,passed,passed
+Binary implied volatility branches,Expert,QL-025,SWE-2.1 Medium,compile_error,passed,True,completed,True,1275.074,,,11,89682,310240,37007,436929,0.611482,False,failed,compile_error,compile_error,compile_error
+Asian call with a geometric control,Expert,QL-026,SWE-2.1 Medium,passed,passed,False,completed,True,216.848,,,5,22991,65568,8743,97302,0.1465256,False,,,,
+Quanto and floating FX hedges,Expert,QL-027,SWE-2.1 Medium,failed,failed,False,completed,True,184.11,,,5,19622,63232,6227,89081,0.1141604,False,,,,
+Continuously monitored barrier risk,Expert,QL-028,SWE-2.1 Medium,passed,passed,False,completed,True,441.415,,,5,50839,51456,12817,115112,0.2401392,False,,,,
+Irregular swap curve and bucket DV01,Expert,QL-029,SWE-2.1 Medium,passed,passed,True,completed,True,1149.12,,,15,123213,278752,22360,424325,0.5257764,False,passed,passed,passed,passed
+OIS-discounted projection curve and swap risk,Expert,QL-030,SWE-2.1 Medium,passed,passed,False,completed,True,459.741,,,6,27947,100064,14255,142266,0.2184568,False,,,,
+Bermudan exercise across cash dividends,Frontier,QL-031,SWE-2.1 Medium,passed,passed,True,timeout,False,2700,,,19,126514,780160,47276,953950,0.88182,True,failed,failed,passed,passed
+Heston Fourier prices and initial variance hedge,Frontier,QL-032,SWE-2.1 Medium,passed,no_submission,True,completed,True,1394.092,,,11,187988,322336,47872,558196,0.9191632,False,failed,passed,passed,passed
+Bespoke tranche loss and hazard risk,Frontier,QL-033,SWE-2.1 Medium,passed,passed,True,timeout,False,2700,,,3,42171,30208,26301,98680,0.3533936,True,failed,failed,failed,passed
+Premium-adjusted FX smile and broker risk,Frontier,QL-034,SWE-2.1 Medium,passed,passed,False,completed,True,514.366,,,9,36939,218368,25845,281152,0.3760016,False,,,,
+Overnight observation shifts and published fixings,Frontier,QL-035,SWE-2.1 Medium,passed,passed,False,completed,True,144.063,,,4,11749,58080,10042,79871,0.135534,False,,,,
+"Joint discount, projection and basis quote risk",Frontier,QL-036,SWE-2.1 Medium,passed,passed,True,completed,True,1855.513,,,13,219729,380960,54820,655509,1.06385,False,failed,compile_error,passed,passed
+Cross-fitted Bermudan exercise policy,Frontier,QL-037,SWE-2.1 Medium,passed,passed,False,completed,True,422.83,,,6,33556,101408,11341,146305,0.2008036,False,,,,
+Minimum-change arbitrage repair,Frontier,QL-038,SWE-2.1 Medium,passed,failed,True,completed,True,1746.0,,,5,142224,30752,34678,207654,0.6373784,False,failed,failed,passed,passed
+Collateral settlement and FX closeout,Frontier,QL-039,SWE-2.1 Medium,passed,passed,False,completed,True,267.738,,,3,25235,30144,10900,66279,0.1654988,False,,,,
+Two-asset memory autocall with knock-in,Frontier,QL-040,SWE-2.1 Medium,passed,passed,False,completed,True,194.162,,,4,21839,50304,5528,77671,0.1090188,False,,,,
+Delayed collateral substitution and bilateral gap risk,Challenge,QL-041,SWE-2.1 Medium,passed,passed,False,completed,True,706.577,,,5,29347,84704,16002,130053,0.2356548,False,,,,
+Soft-call convertible with reset and two-period notice,Challenge,QL-042,SWE-2.1 Medium,passed,passed,False,completed,True,779.839,,,12,119857,206752,20019,346628,0.4812544,False,,,,
+"Coverage triggers, delayed recoveries and capitalized coupons",Challenge,QL-043,SWE-2.1 Medium,passed,passed,False,completed,True,881.298,,,11,60595,210784,17065,288444,0.3339968,False,,,,
+Nonuniform obstacle PDE with cash jumps and a knock-out,Challenge,QL-044,SWE-2.1 Medium,passed,passed,False,completed,True,306.353,,,7,32035,125024,16158,173217,0.2506548,False,,,,
+Entropy calibration and mixed quote derivatives,Challenge,QL-045,SWE-2.1 Medium,passed,passed,True,completed,True,1977.563,,,8,108190,212800,32825,353815,0.58719,False,failed,failed,passed,passed
+Moving double barriers and first-exit time rebates,Challenge,QL-046,SWE-2.1 Medium,passed,no_submission,True,completed,True,2135.268,,,17,219424,782528,66688,1068640,1.2622336,False,failed,failed,passed,passed
+Two mandates with minimum trades and a shared turnover budget,Challenge,QL-047,SWE-2.1 Medium,passed,failed,True,completed,True,1046.905,,,16,42211,611136,33834,687181,0.5449892,False,failed,passed,passed,passed
+Hidden-liquidity execution under nested tail risk,Challenge,QL-048,SWE-2.1 Medium,passed,passed,False,completed,True,730.643,,,9,63959,159360,20004,243323,0.35983,False,,,,
+Continuous rating migration with a permanent write-down,Challenge,QL-049,SWE-2.1 Medium,passed,passed,False,completed,True,698.586,,,5,36668,96256,23686,156610,0.3294472,False,,,,
+Sharp Bermudan bounds under a calibrated martingale law,Challenge,QL-050,SWE-2.1 Medium,passed,passed,True,completed,True,2093.348,,,13,53159,422368,35336,510863,0.5441516,False,failed,passed,passed,passed
+Atomic tail liquidation,Scale,QL-051,SWE-2.1 Medium,passed,passed,True,completed,True,638.388,True,0.17535893,7,57983,127584,22438,208005,0.3658628,False,passed,passed,passed,passed
+Drawdown with delayed settlement,Scale,QL-052,SWE-2.1 Medium,passed,passed,False,completed,True,665.383,True,0.160505246,3,28991,31616,16282,76889,0.2271252,False,,,,
+First margin liquidation,Scale,QL-053,SWE-2.1 Medium,passed,passed,False,completed,True,585.189,True,0.085867745,7,33312,141568,21524,196404,0.3101776,False,,,,
+Switching with a settlement lock,Scale,QL-054,SWE-2.1 Medium,passed,passed,False,completed,True,702.432,True,0.286032698,9,54576,196000,20409,270985,0.352442,False,,,,
+Endogenous strike call spread,Scale,QL-055,SWE-2.1 Medium,passed,passed,True,completed,True,657.016,True,0.355195734,10,84549,204416,17817,306782,0.3881512,False,passed,passed,passed,passed
+Volume reversal risk,Scale,QL-056,SWE-2.1 Medium,passed,no_submission,True,completed,True,1719.734,True,1.492807125,37,111876,2772928,72220,2957024,1.5005376,False,failed,failed,passed,passed
+Latest counterparty exposure,Scale,QL-057,SWE-2.1 Medium,compile_error,no_submission,True,timeout,False,2700,False,,11,173955,335840,44494,554289,0.860018,True,failed,failed,passed,compile_error
+Weighted dispersion reserve,Scale,QL-058,SWE-2.1 Medium,passed,no_submission,True,timeout,False,2700,True,1.454462884,18,369439,663200,49677,1082316,1.368288,True,failed,failed,passed,passed
+Collateral account with daily caps,Scale,QL-059,SWE-2.1 Medium,passed,passed,False,completed,True,591.919,True,0.139576778,4,30582,59456,15961,105999,0.2326652,False,,,,
+Liquidity stress band,Scale,QL-060,SWE-2.1 Medium,passed,passed,True,completed,True,1649.313,True,0.469932047,10,216978,185632,31884,434494,0.7899224,False,failed,passed,passed,passed
+Value,Baseline,QL-001,Composer 2.5,passed,passed,False,completed,True,64.11,,,19,66883,404352,6126,477361,0.1296269,False,,,,
+Spot delta,Baseline,QL-002,Composer 2.5,passed,passed,False,completed,True,63.052,,,15,54563,276352,8309,339224,0.1033244,False,,,,
+Forward delta,Baseline,QL-003,Composer 2.5,passed,passed,False,completed,True,70.843,,,20,34301,453376,7549,495226,0.1266982,False,,,,
+Spot gamma,Baseline,QL-004,Composer 2.5,passed,passed,False,completed,True,41.742,,,12,12976,255616,4753,273345,0.0694937,False,,,,
+Forward gamma,Baseline,QL-005,Composer 2.5,passed,passed,False,completed,True,28.201,,,10,11240,201088,3346,215674,0.0542026,False,,,,
+Vega,Baseline,QL-006,Composer 2.5,passed,passed,False,completed,True,124.565,,,25,28898,646528,15625,691051,0.1828171,False,,,,
+Rho,Baseline,QL-007,Composer 2.5,passed,passed,False,completed,True,80.272,,,15,41283,297216,9661,348160,0.1042372,False,,,,
+Dividend rho,Baseline,QL-008,Composer 2.5,passed,passed,False,completed,True,74.873,,,19,28744,402432,8833,440009,0.1169409,False,,,,
+Strike sensitivity,Baseline,QL-009,Composer 2.5,passed,passed,False,completed,True,32.795,,,12,29684,215808,3649,249141,0.0671261,False,,,,
+Strike gamma,Baseline,QL-010,Composer 2.5,passed,passed,False,completed,True,47.152,,,11,11233,222336,5690,239259,0.0643087,False,,,,
+Value,Baseline,QL-001,Grok 4.7,passed,passed,False,completed,True,81.49,,,20,53505,794624,13081,861210,0.582808,False,,,,
+Spot delta,Baseline,QL-002,Grok 4.7,passed,passed,False,completed,True,39.482,,,11,38646,364544,5971,409161,0.29539,False,,,,
+Forward delta,Baseline,QL-003,Grok 4.7,passed,passed,False,completed,True,39.8,,,10,30307,342144,5642,378093,0.265538,False,,,,
+Spot gamma,Baseline,QL-004,Grok 4.7,passed,passed,False,completed,True,43.55,,,12,51655,343296,6820,401771,0.315878,False,,,,
+Forward gamma,Baseline,QL-005,Grok 4.7,passed,passed,False,completed,True,35.4,,,12,31080,419328,4991,455399,0.30177,False,,,,
+Vega,Baseline,QL-006,Grok 4.7,passed,passed,False,completed,True,68.541,,,16,28534,426496,9204,464234,0.32554,False,,,,
+Rho,Baseline,QL-007,Grok 4.7,passed,passed,False,completed,True,64.972,,,9,28665,284160,9190,322015,0.25455,False,,,,
+Dividend rho,Baseline,QL-008,Grok 4.7,passed,passed,False,completed,True,115.121,,,11,42327,409856,18254,470437,0.399106,False,,,,
+Strike sensitivity,Baseline,QL-009,Grok 4.7,passed,passed,False,completed,True,39.665,,,10,51705,293632,5909,351246,0.28568,False,,,,
+Strike gamma,Baseline,QL-010,Grok 4.7,passed,passed,False,completed,True,44.319,,,9,30529,193664,7018,231211,0.199998,False,,,,

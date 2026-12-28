@@ -1,10 +1,12 @@
 # QuantBench
 
-**[Open the interactive v0.1 leaderboard](https://www.arthurpham.com/quantbench/)** · [Reproduce the public baseline](REPRODUCE.md) · [Results CSV](docs/results.csv)
+**[Open the interactive v0.2 leaderboard](https://www.arthurpham.com/quantbench/)** · [Reproduce the public baseline](REPRODUCE.md) · [Results CSV](docs/results.csv)
 
 Compare all four CLI configurations on the ten public tasks. The extended
 view includes only the two configurations with published scores on all 60.
-Timeouts remain misses even when subsequent offline replays pass.
+[Browse v0.1](https://www.arthurpham.com/quantbench/v0.1/) for the original strict deadline scores.
+Version 0.2 regrades saved files and uses fresh 45-minute retries for interrupted attempts.
+[Scoring and time budgets](REPRODUCE.md#version-02) explain which attempts count.
 
 QuantBench measures how well coding agents repair numerical errors in C++
 finance software. This repository contains the ten public baseline tasks,
@@ -42,8 +44,7 @@ unsuccessful attempts in token and cost totals.
 
 Scale requires exact integer results on small books and large query batches.
 The runtime budget covers the complete batch on one CPU. Compilation is
-separate. Report this single-model experiment separately from the earlier
-three-model comparisons.
+separate. Report correctness and the 10-second performance target separately.
 
 ## Reproduce the baseline
 
@@ -83,10 +84,10 @@ to pass. The public fixtures are visible and susceptible to memorization.
 
 Report each suite separately. Give each task equal weight and record the
 model, CLI version, permitted tools, time limit and number of attempts.
-Count a task as solved only when the agent finishes and its submission passes
-every check. Report compile errors, timeouts and unconfirmed completions
-separately from numerical failures. Label any offline replay of partial edits
-as supplemental.
+In v0.2 grade the saved files at completion or the 45-minute deadline.
+Count a task as correct when the selected submission passes every check.
+Report compile errors, agent stops and performance separately. In the v0.1
+archive only confirmed completions earned credit.
 
 For cost comparisons, include unsuccessful attempts. Separate fresh input,
 cached input and output tokens and record the price schedule used. Count

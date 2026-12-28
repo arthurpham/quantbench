@@ -18,3 +18,29 @@
  .task{display:flex;width:100%;gap:9px}
  dialog td:last-child{grid-column:1/-1}
 }
+
+#views {margin-bottom:12px}
+#budget {background:#f3f8f7;border:1px solid var(--line);border-radius:12px;margin:26px 0;padding:22px}
+#bars {display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+#bars button {text-align:left;display:grid;gap:7px;font-size:13px;color:var(--muted)}
+#bars button[aria-pressed=true] {color:var(--green);font-weight:bold}
+#bars strong {font-size:18px;letter-spacing:-.5px}
+#bars i {height:9px;background:#d8e5e2;border-radius:4px;overflow:hidden}
+#bars b {background:#81b6aa;display:block;height:100%}
+#bars [aria-pressed=true] b {background:var(--green)}
+#at {font-size:13px;overflow-wrap:anywhere}
+#board td:first-child {font-weight:bold}
+@media(max-width:650px){
+ nav a[href^="https"] {display:none}
+ #board :is(td,th):last-child {display:table-cell}
+ #board :is(td,th):nth-child(2){min-width:83px}
+ #board :is(td,th):nth-child(5){width:auto}
+ #board td,#board th{white-space:normal;font-size:11px}
+ #board th button{font-size:11px}
+ #budget{padding:13px}#bars{gap:8px}#bars strong{font-size:14px}
+ #metrics{flex-wrap:wrap}
+}
+
+.snap{margin:22px 0 10px;font-size:15px}
+.trace{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px}
+.trace div{display:grid;justify-items:start;gap:6px;padding:10px;background:#f4f8f8;border-radius:6px}

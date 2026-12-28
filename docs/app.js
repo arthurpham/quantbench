@@ -9,9 +9,9 @@ const styles=m=>'--c:'+meta[m][1]+';--tint:'+meta[m][2]
 const fmt=n=>n.toLocaleString('en-US')
 const usd=n=>'$'+n.toFixed(5)
 const flag=r=>r.partial?'≥':''
-const badge=r=>'<span class="badge '+(r.status==='passed'?'':'miss')+'">'+({passed:'Pass',failed:'Fail',agent_timeout:'Timeout',compile_error:'Compile error'}[r.status])+'</span>'
+const badge=r=>'<span class="badge '+(r.status==='passed'?'':'miss')+'">'+({passed:'Pass',failed:'Fail',agent_timeout:'Timeout',compile_error:'Compile error',performance_timeout:'Over 60s',unstable:'Unstable',runtime_error:'Runtime error',no_submission:'No files'}[r.status])+'</span>'
 const models=Object.keys(meta)
-let data,scope='Baseline',metric='Result',sort='score',dir=-1,active,groups
+let view='Results',data,scope='All 60',metric='Result',sort='score',dir=-1,active,groups
 function buttons(id,options,value,change){
  $(id).replaceChildren(...options.map(v=>{
  const b=document.createElement('button');b.textContent=v;b.setAttribute('aria-pressed',v===value)
@@ -28,23 +28,57 @@ function load(){
  groups.get(row.task).push(row)
  }
  $('scope').textContent=scope==='All 60'?'All six suites':scope
- $('coverage').textContent=groups.size+' tasks  ·  '+active.length+' models  ·  Trial 1'
+ $('coverage').textContent=groups.size+' tasks  ·  '+active.length+' models  ·  v0.2'
  $('note').textContent=scope==='Baseline'?'All four agents passed every public task. Tied scores share a rank.':'Only Nano and SWE-2.1 have published results across the held-out tasks. Missing models are excluded.'
- board();matrix()
+ board();matrix();chart()
+}
+const seconds=n=>n==null?'—':n.toFixed(n<10?3:1)+' s'
+const pct=(v,n)=>n?(100*v/n).toFixed(1).replace(/\.0$/,'')+'%':'—'
+function chart(){
+ const sample=[...groups.values()].flat().filter(r=>r.checkpoints)
+ $('budget').hidden=!sample.length
+ if(!sample.length)return
+ $('sample').textContent=sample.length+' retries'
+ const points=[5,15,30,45]
+ $('bars').replaceChildren(...points.map(n=>{
+  const passed=sample.filter(r=>r.checkpoints[n]==='passed')
+  const el=document.createElement('button')
+  el.innerHTML=n+' min<strong>'+pct(passed.length,sample.length)+'</strong><i><b style="width:'+100*passed.length/sample.length+'%"></b></i>'+passed.length+' / '+sample.length
+  el.onclick=()=>{
+   for(const b of $('bars').children)b.setAttribute('aria-pressed',b===el)
+   $('at').textContent=passed.length?'Passed at '+n+' min · '+passed.map(r=>r.task).join(', '):'No passing repairs at '+n+' min.'
+  }
+  return el
+ }))
+ $('bars').lastChild.click()
 }
 function board(){
  const rows=active.map(model=>{
  const a=[...groups.values()].flat().filter(r=>r.model===model)
  const sum=k=>a.reduce((s,r)=>s+r[k],0)
- return {model,score:a.filter(r=>r.status==='passed').length,tokens:sum('tokens'),usd:sum('usd'),avg:sum('usd')/a.length,partial:a.some(r=>r.partial)}
+ const times=a.filter(r=>r.completed&&r.seconds!=null).map(r=>r.seconds).sort((x,y)=>x-y)
+ const i=Math.floor(times.length/2)
+ const scale=a.filter(r=>r.suite==='Scale')
+ const score=a.filter(r=>r.status==='passed').length
+ return {model,score,tokens:sum('tokens'),usd:sum('usd'),partial:a.some(r=>r.partial),
+ speed:times.length?(times[i]+times[times.length-1-i])/2:null,
+ target:scale.length?scale.filter(r=>r.target_met).length:null,
+ tpp:score?sum('tokens')/score:null,cpp:score?sum('usd')/score:null}
  })
- rows.sort((a,b)=>(a[sort]-b[sort])*dir||a.usd-b.usd)
- const cols={score:'Passed',tokens:'Tokens',usd:'API equivalent',avg:'USD / task'}
+ const cols=view==='Results'?{score:'Correct',tokens:'Tokens',usd:'API equiv.'}:{score:'Correct',speed:'Median agent',...(['All 60','Scale'].includes(scope)?{target:'Scale ≤10s'}:{}),tpp:'Tokens / pass',cpp:'USD / pass'}
+ if(!(sort in cols)){sort='score';dir=-1}
+ rows.sort((a,b)=>(a[sort]==null)-(b[sort]==null)||(a[sort]-b[sort])*dir||a.usd-b.usd)
  $('board').tHead.innerHTML='<tr><th>Rank</th><th>Model</th>'+Object.entries(cols).map(([k,v])=>'<th aria-sort="'+(k!==sort?'none':dir===1?'ascending':'descending')+'"><button data-key="'+k+'">'+v+(k!==sort?' ↕':dir===1?' ↑':' ↓')+'</button></th>').join('')+'</tr>'
- for(const b of $('board').querySelectorAll('button'))b.onclick=()=>{const k=b.dataset.key;dir=sort===k?-dir:k==='score'?-1:1;sort=k;board();$('board').querySelector('[data-key="'+k+'"]').focus({preventScroll:true})}
- function bar(row,k){return '<span class="bar"><i style="width:'+100*row[k]/Math.max(...rows.map(r=>r[k]))+'%"></i></span>'}
- $('board').tBodies[0].innerHTML=rows.map(r=>'<tr style="'+styles(r.model)+'"><td>'+(1+rows.filter(x=>x.score>r.score).length)+'</td><td><span class="model"><b>'+meta[r.model][0]+'</b>'+r.model+'</span></td><td class="pass">'+r.score+' / '+groups.size+'</td><td>'+flag(r)+fmt(r.tokens)+bar(r,'tokens')+'</td><td>'+flag(r)+usd(r.usd)+bar(r,'usd')+'</td><td>'+flag(r)+usd(r.avg)+'</td></tr>').join('')
- $('fine').textContent='Rank uses confirmed passes. Bars compare usage within each column. '+(rows.some(r=>r.partial)?'≥ includes partial usage from interrupted sessions. ':'')+'USD figures are standard list-price estimates, not charges.'
+ for(const b of $('board').querySelectorAll('button'))b.onclick=()=>{const k=b.dataset.key;dir=sort===k?-dir:['score','target'].includes(k)?-1:1;sort=k;board();$('board').querySelector('[data-key="'+k+'"]').focus({preventScroll:true})}
+ function cell(r,k){
+  if(r[k]==null)return '—'
+  if(k==='score')return pct(r.score,groups.size)+' <small>('+r.score+'/'+groups.size+')</small>'
+  if(k==='speed')return seconds(r.speed)
+  if(k==='target')return pct(r.target,10)
+  return flag(r)+(['usd','cpp'].includes(k)?usd(r[k]):fmt(Math.round(r[k])))+'<span class="bar"><i style="width:'+100*r[k]/Math.max(...rows.map(r=>r[k]))+'%"></i></span>'
+ }
+ $('board').tBodies[0].innerHTML=rows.map(r=>'<tr style="'+styles(r.model)+'"><td>'+(1+rows.filter(x=>x.score>r.score).length)+'</td><td><span class="model"><b>'+meta[r.model][0]+'</b>'+r.model+'</span></td>'+Object.keys(cols).map(k=>'<td>'+cell(r,k)+'</td>').join('')+'</tr>').join('')
+ $('fine').textContent=(view==='Results'?'Rank uses correctness. USD values are standard list-price estimates. ':'Agent time covers completed attempts. Usage per pass includes failed attempts. The Scale target requires correctness and median execution ≤10 s. ')+(rows.some(r=>r.partial)?'≥ marks incomplete usage.':'')
 }
 function labelCells(table){
  const labels=[...table.querySelectorAll('th')].map(h=>h.textContent)
@@ -66,8 +100,12 @@ $('matrix').onclick=e=>{
  const t=e.target.closest('[data-task]')?.dataset.task
  if(!t)return
  const a=groups.get(t)
- $('detail').innerHTML='<div class="eyebrow id">'+t+' · '+a[0].suite+'</div><h2>'+a[0].topic+'</h2><div class="scroll"><table><thead><tr><th>Model</th><th>Outcome</th><th>Calls</th><th>Fresh</th><th>Cached</th><th>Output</th><th>Tokens</th><th>USD equiv.</th></tr></thead><tbody>'+a.map(r=>'<tr><td>'+r.model+'</td><td>'+badge(r)+'</td>'+['calls','fresh','cached','output','tokens'].map(k=>'<td>'+flag(r)+fmt(r[k])+'</td>').join('')+'<td>'+flag(r)+'$'+r.usd.toFixed(9)+'</td></tr>').join('')+'</tbody></table></div><p class="small">'+(a.some(r=>r.partial)?'≥ Recorded usage only. Timeouts count as misses. ':'')+a.filter(r=>r.replay).map(r=>r.model+' offline replay '+r.replay+'.').join(' ')+'</p>'
+ $('detail').innerHTML='<div class="eyebrow id">'+t+' · '+a[0].suite+'</div><h2>'+a[0].topic+'</h2><div class="scroll"><table><thead><tr><th>Model</th><th>Outcome</th><th>Agent</th><th>Scale median</th><th>Calls</th><th>Fresh</th><th>Cached</th><th>Output</th><th>Tokens</th><th>USD equiv.</th></tr></thead><tbody>'+a.map(r=>'<tr><td>'+r.model+'</td><td>'+badge(r)+'</td><td>'+seconds(r.seconds)+'</td><td>'+seconds(r.execution_seconds)+'</td>'+['calls','fresh','cached','output','tokens'].map(k=>'<td>'+flag(r)+fmt(r[k])+'</td>').join('')+'<td>'+flag(r)+'$'+r.usd.toFixed(9)+'</td></tr>').join('')+'</tbody></table></div><p class="small">'+(a.some(r=>r.partial)?'≥ Recorded usage only. ':'')+a.filter(r=>r.retry).map(r=>r.model+' · 45-minute retry ('+r.stop+'). Original files graded '+r.original.replaceAll('_',' ')+'.').join(' ')+'</p>'
  labelCells($('detail').querySelector('table'))
+ for(const r of a.filter(r=>r.checkpoints)){
+  const cells=Object.entries(r.checkpoints).map(([n,status])=>'<div><small>'+n+' min</small>'+badge({status})+'</div>').join('')
+  $('detail').insertAdjacentHTML('beforeend','<h3 class="snap">'+r.model+' · saved files</h3><div class="trace">'+cells+'</div><p class="small">'+(r.completed?'Agent finished after ':'Deadline reached at ')+seconds(r.seconds)+'. '+(r.target_met===true?'Scale speed target met.':r.target_met===false?'Scale speed target missed.':'')+'</p>')
+ }
  $('details').showModal()
 }
 function surface(){
@@ -83,9 +121,10 @@ function surface(){
 }
 surface()
 $('rates').innerHTML='Fresh / cached / output<br>'+models.map(m=>'<a href="'+meta[m][4]+'">'+m+'</a> '+meta[m][3]).join('<br>')
-fetch('./results.json').then(r=>r.json()).then(rows=>{
+fetch('./results.json?v=2').then(r=>r.json()).then(rows=>{
  data=rows
  buttons('tabs',[...new Set(rows.map(x=>x.suite)),'All 60'],scope,v=>{scope=v;$('query').value='';$('miss').checked=false;load()})
+ buttons('views',['Results','Efficiency'],view,v=>{view=v;sort='score';dir=-1;board()})
  buttons('metrics',['Result','Tokens','API cost'],metric,v=>{metric=v;matrix()})
  $('query').oninput=matrix;$('miss').onchange=matrix;load()
 }).catch(()=>{$('coverage').textContent='Could not load scores. Try the CSV download.'})
