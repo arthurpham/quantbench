@@ -8,7 +8,7 @@ The [archive](https://www.arthurpham.com/quantbench/v0.1/) retains v0.1 [JSON](d
 
 For new v0.2 trials allow 2,700 seconds per agent. Keep the working files at the deadline and score them even when the agent has not finished. For this transition only, fresh attempts replace every original timeout, cancellation or unconfirmed completion, irrespective of either score. Completed attempts carry forward, including failures. Usage covers the selected attempt. Median agent duration excludes interrupted attempts. Divide total tokens or estimated USD including failures by the pass count for efficiency. Zero passes yield an undefined ratio.
 
-The held-out Scale suite runs each submission in three fresh offline containers with one CPU and 512 MiB. All three runs must produce correct results within 60 seconds apiece. A separate performance pass requires a median of at most 10 seconds including I/O and excluding compilation. Infrastructure failures are retried separately. The chart grades snapshots at 5, 15, 30 and 45 minutes on the SWE retry subset. Completed outputs carry forward. This selected subset cannot estimate a full-suite time curve.
+The held-out Scale suite runs each submission in three fresh offline containers with one CPU and 512 MiB. All three runs must produce correct results within 60 seconds apiece. A separate performance pass requires a median of at most 10 seconds including I/O and excluding compilation. Infrastructure failures are retried separately. Task details show grades at 5, 15, 30 and 45 minutes for SWE retries. Completed outputs carry forward. This selected subset cannot estimate a full-suite time curve.
 
 ## Original generation protocol
 

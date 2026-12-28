@@ -30,28 +30,10 @@ function load(){
  $('scope').textContent=scope==='All 60'?'All six suites':scope
  $('coverage').textContent=groups.size+' tasks  ·  '+active.length+' models  ·  v0.2'
  $('note').textContent=scope==='Baseline'?'All four agents passed every public task. Tied scores share a rank.':'All four configurations are scored on the same tasks. Tied scores share a rank.'
- board();matrix();chart()
+ board();matrix()
 }
 const seconds=n=>n==null?'—':n.toFixed(n<10?3:1)+' s'
 const pct=(v,n)=>n?(100*v/n).toFixed(1).replace(/\.0$/,'')+'%':'—'
-function chart(){
- const sample=[...groups.values()].flat().filter(r=>r.model==='SWE-2.1 Medium'&&r.checkpoints)
- $('budget').hidden=!sample.length
- if(!sample.length)return
- $('sample').textContent=sample.length+' retries'
- const points=[5,15,30,45]
- $('bars').replaceChildren(...points.map(n=>{
-  const passed=sample.filter(r=>r.checkpoints[n]==='passed')
-  const el=document.createElement('button')
-  el.innerHTML=n+' min<strong>'+pct(passed.length,sample.length)+'</strong><i><b style="width:'+100*passed.length/sample.length+'%"></b></i>'+passed.length+' / '+sample.length
-  el.onclick=()=>{
-   for(const b of $('bars').children)b.setAttribute('aria-pressed',b===el)
-   $('at').textContent=passed.length?'Passed at '+n+' min · '+passed.map(r=>r.task).join(', '):'No passing repairs at '+n+' min.'
-  }
-  return el
- }))
- $('bars').lastChild.click()
-}
 function board(){
  const rows=active.map(model=>{
  const a=[...groups.values()].flat().filter(r=>r.model===model)
