@@ -20,7 +20,7 @@ function buttons(id,options,value,change){
  }))
 }
 function load(){
- active=models.slice(0,scope==='Baseline'?4:2)
+ active=models
  groups=new Map
  for(const row of data){
  if(!active.includes(row.model)||scope!=='All 60'&&row.suite!==scope)continue
@@ -29,13 +29,13 @@ function load(){
  }
  $('scope').textContent=scope==='All 60'?'All six suites':scope
  $('coverage').textContent=groups.size+' tasks  ·  '+active.length+' models  ·  v0.2'
- $('note').textContent=scope==='Baseline'?'All four agents passed every public task. Tied scores share a rank.':'Only Nano and SWE-2.1 have published results across the held-out tasks. Missing models are excluded.'
+ $('note').textContent=scope==='Baseline'?'All four agents passed every public task. Tied scores share a rank.':'All four configurations are scored on the same tasks. Tied scores share a rank.'
  board();matrix();chart()
 }
 const seconds=n=>n==null?'—':n.toFixed(n<10?3:1)+' s'
 const pct=(v,n)=>n?(100*v/n).toFixed(1).replace(/\.0$/,'')+'%':'—'
 function chart(){
- const sample=[...groups.values()].flat().filter(r=>r.checkpoints)
+ const sample=[...groups.values()].flat().filter(r=>r.model==='SWE-2.1 Medium'&&r.checkpoints)
  $('budget').hidden=!sample.length
  if(!sample.length)return
  $('sample').textContent=sample.length+' retries'
@@ -102,7 +102,7 @@ $('matrix').onclick=e=>{
  const a=groups.get(t)
  $('detail').innerHTML='<div class="eyebrow id">'+t+' · '+a[0].suite+'</div><h2>'+a[0].topic+'</h2><div class="scroll"><table><thead><tr><th>Model</th><th>Outcome</th><th>Agent</th><th>Scale median</th><th>Calls</th><th>Fresh</th><th>Cached</th><th>Output</th><th>Tokens</th><th>USD equiv.</th></tr></thead><tbody>'+a.map(r=>'<tr><td>'+r.model+'</td><td>'+badge(r)+'</td><td>'+seconds(r.seconds)+'</td><td>'+seconds(r.execution_seconds)+'</td>'+['calls','fresh','cached','output','tokens'].map(k=>'<td>'+flag(r)+fmt(r[k])+'</td>').join('')+'<td>'+flag(r)+'$'+r.usd.toFixed(9)+'</td></tr>').join('')+'</tbody></table></div><p class="small">'+(a.some(r=>r.partial)?'≥ Recorded usage only. ':'')+a.filter(r=>r.retry).map(r=>r.model+' · 45-minute retry ('+r.stop+'). Original files graded '+r.original.replaceAll('_',' ')+'.').join(' ')+'</p>'
  labelCells($('detail').querySelector('table'))
- for(const r of a.filter(r=>r.checkpoints)){
+ for(const r of a.filter(r=>r.model==='SWE-2.1 Medium'&&r.checkpoints)){
   const cells=Object.entries(r.checkpoints).map(([n,status])=>'<div><small>'+n+' min</small>'+badge({status})+'</div>').join('')
   $('detail').insertAdjacentHTML('beforeend','<h3 class="snap">'+r.model+' · saved files</h3><div class="trace">'+cells+'</div><p class="small">'+(r.completed?'Agent finished after ':'Deadline reached at ')+seconds(r.seconds)+'. '+(r.target_met===true?'Scale speed target met.':r.target_met===false?'Scale speed target missed.':'')+'</p>')
  }
@@ -121,7 +121,7 @@ function surface(){
 }
 surface()
 $('rates').innerHTML='Fresh / cached / output<br>'+models.map(m=>'<a href="'+meta[m][4]+'">'+m+'</a> '+meta[m][3]).join('<br>')
-fetch('./results.json?v=2').then(r=>r.json()).then(rows=>{
+fetch('./results.json?v=240').then(r=>r.json()).then(rows=>{
  data=rows
  buttons('tabs',[...new Set(rows.map(x=>x.suite)),'All 60'],scope,v=>{scope=v;$('query').value='';$('miss').checked=false;load()})
  buttons('views',['Results','Efficiency'],view,v=>{view=v;sort='score';dir=-1;board()})

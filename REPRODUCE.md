@@ -69,4 +69,4 @@ timeout 900 devin --process-model in-process --model swe-2-1-medium \
 | [Mistral 5 Nano](https://docs.mistral.ai/inference/pricing?currency=usd) | 0.105 | 0.0125 | 0.30 |
 | [SWE-2.1 Medium](https://docs.devin.ai/desktop/models) | 2 | 0.20 | 10 |
 
-These are standard list-price estimates, excluding Fast and long-context adjustments. They do not measure actual bills. Tokens are provider-specific. The additional 50 tasks are held out. Their separately labeled Nano and SWE scores are descriptive, with no public reproduction claim. A partial flag means recorded usage is a lower bound. The archived v0.1 score keeps the original timeout as a miss. No Grok Build scores on those tasks are included.
+These are standard list-price estimates, excluding Fast and long-context adjustments. They do not measure actual bills. Tokens are provider-specific. The additional 50 tasks are held out. The leaderboard reports all four configurations on those tasks. Their inputs and tests remain private, so independent reproduction is limited to Baseline. A partial flag means recorded usage is a lower bound. The archived v0.1 score keeps the original timeout as a miss.

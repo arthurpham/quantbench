@@ -2,8 +2,7 @@
 
 **[Open the interactive v0.2 leaderboard](https://www.arthurpham.com/quantbench/)** · [Reproduce the public baseline](REPRODUCE.md) · [Results CSV](docs/results.csv)
 
-Compare all four CLI configurations on the ten public tasks. The extended
-view includes only the two configurations with published scores on all 60.
+Compare all four CLI configurations across 60 tasks. The ten Baseline tasks are reproducible publicly. The other 50 have public results and private test cases.
 [Browse v0.1](https://www.arthurpham.com/quantbench/v0.1/) for the original strict deadline scores.
 Version 0.2 regrades saved files and uses fresh 45-minute retries for interrupted attempts.
 [Scoring and time budgets](REPRODUCE.md#version-02) explain which attempts count.
