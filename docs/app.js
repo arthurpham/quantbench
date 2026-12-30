@@ -57,6 +57,7 @@ function board(){
  target:scale.length?scale.filter(r=>r.target_met).length:null,
  tpp:score?sum('tokens')/score:null,cpp:score?sum('usd')/score:null}
  })
+ charts(rows)
  const cols=view==='Results'?{score:'Correct',tokens:'Tokens',usd:'API equiv.'}:{score:'Correct',speed:'Median agent',...(['All 140','Shared 104','Scale','Extreme'].includes(scope)?{target:'≤10s target'}:{}),tpp:'Tokens / pass',cpp:'USD / pass'}
  if(!(sort in cols)){sort='score';dir=-1}
  rows.sort((a,b)=>b.full-a.full||(a[sort]==null)-(b[sort]==null)||(a[sort]-b[sort])*dir||a.usd-b.usd)
@@ -121,6 +122,157 @@ function surface(){
  for(let i=0;i<=50;i++)paths+='<path opacity=".26" d="M'+Array.from({length:31},(_,j)=>point(i,j)).join(' L')+'"/>'
  $('surface').innerHTML='<defs><linearGradient id="wave"><stop stop-color="#60ebc4" stop-opacity="0"/><stop offset=".5" stop-color="#60ebc4"/><stop offset="1" stop-color="#b3ffdf"/></linearGradient></defs><g fill="none" stroke="url(#wave)" stroke-width="1">'+paths+'</g>'
 }
+// Charts consume the same scoped aggregates as the leaderboard.
+const charts = (() => {
+  const short = ['Astra', 'Sol', 'Luna', 'Nano', 'SWE-2.1', 'Composer', 'Grok 4.7']
+  const symbols = ['A', 'S', 'L', 'N', 'W', 'C', 'G']
+  const compact = new Intl.NumberFormat('en-US', {notation:'compact', maximumFractionDigits:1})
+  const specs = {
+    rate: ['Pass rate', 'Higher is better', v => pct(v, 1)],
+    cost: ['Cost per task', 'API equivalent · lower is better', v => '$' + v.toFixed(4)],
+    time: ['Median time', 'Completed attempts · lower is better', v => {
+      const sec = Math.round(v)
+      return sec < 60 ? sec + 's' : Math.floor(sec/60) + 'm ' + String(sec%60).padStart(2,'0') + 's'
+    }],
+    usage: ['Tokens per task', 'Includes cache reads', v => fmt(Math.round(v))]
+  }
+  let rows = [], axis = 'cost', selected = null
+  function value(r, key) {
+    if (r[key] == null) return '—'
+    const lower = r.partial && (key === 'cost' || key === 'usage')
+    return (lower ? '≥' : '') + specs[key][2](r[key])
+  }
+  function summary(r) {
+    return r.model + ' · ' + r.score + '/' + r.n + ' passed · ' +
+      value(r,'cost') + ' per task · ' + value(r,'time') + ' median · ' +
+      value(r,'usage') + ' tokens per task' + (r.full ? '' : ' · partial coverage')
+  }
+  function button(r, kind, contents, style='') {
+    return '<button type="button" class="' + kind + (r.full?'':' incomplete') +
+      '" data-series="' + r.id + '" style="' + styles(r.model) + ';' + style +
+      '" aria-label="' + summary(r) + '" title="' + summary(r) + '">' + contents + '</button>'
+  }
+  function bars(key) {
+    const [title, sub] = specs[key]
+    const max = key === 'rate' ? 1 : Math.max(...rows.map(r => r[key])) || 1
+    const sorted = [...rows].sort((a,b) => b.full-a.full ||
+      (a[key]==null)-(b[key]==null) || (key==='rate' ? b[key]-a[key] : a[key]-b[key]) || a.usd-b.usd)
+    return '<section class="barcard"><h3>'+title+'</h3><p>'+sub+'</p>'+
+      sorted.map(r => button(r,'barrow',
+        '<span>'+short[r.id]+(r.full?'':' *')+'</span><span class="rail"><i style="width:'+
+        (100*r[key]/max)+'%"></i></span><strong>'+value(r,key)+'</strong>')).join('')+'</section>'
+  }
+  // Keep a small anchor at the exact coordinates when nearby labels collide.
+  function positionLabels() {
+    const plot = $('plot')
+    const dots = [...plot.querySelectorAll('.dot')]
+    const positions = dots.map(dot => ({
+      x: parseFloat(dot.style.left)*plot.clientWidth/100,
+      y: parseFloat(dot.style.bottom)*plot.clientHeight/100
+    }))
+    const placed = []
+    positions.forEach(({x,y}, i) => {
+      const dot = dots[i]
+      let dx=0, dy=0
+      const clear = (u,v) => Math.hypot(u-x,v-y) >= 30
+      if (!positions.every((p,j) => i===j || clear(p.x,p.y))) {
+        const choices = []
+        for (const distance of [22,38,56,74,92]) {
+          for (const angle of [90,-90,0,180,45,135,-45,-135]) {
+            const a = distance*Math.cos(angle*Math.PI/180)
+            const b = distance*Math.sin(angle*Math.PI/180)
+            if (x+a<0 || y+b<0 || x+a>plot.clientWidth || y+b>plot.clientHeight) continue
+            if (positions.some(p => Math.hypot(x+a-p.x,y+b-p.y)<18)) continue
+            if (placed.some(p => Math.hypot(x+a-p.x,y+b-p.y)<29)) continue
+            choices.push([a,b])
+          }
+        }
+        if (choices.length) [dx,dy] = choices[0]
+      }
+      placed.push({x:x+dx,y:y+dy})
+      dot.style.setProperty('--dx', dx+'px')
+      dot.style.setProperty('--dy', -dy+'px')
+      dot.style.setProperty('--line', Math.hypot(dx,dy)+'px')
+      dot.style.setProperty('--angle', Math.atan2(dy,-dx)+'rad')
+      dot.classList.toggle('offset',!!(dx || dy))
+    })
+  }
+  new ResizeObserver(positionLabels).observe($('plot'))
+  function scatter() {
+    const points = rows.filter(r => r[axis] > 0)
+    if (!points.length) {
+      $('plot').textContent='No measurements available.'
+      $('xlabel').textContent=''
+      $('key').replaceChildren()
+      return
+    }
+    const logs = points.map(r => Math.log10(r[axis]))
+    const lo = Math.floor(Math.min(...logs)*2)/2
+    const hi = Math.max(lo+0.5, Math.ceil(Math.max(...logs)*2)/2)
+    const x = log => (log-lo)/(hi-lo)*100
+    const tick = v => axis==='cost' ? '$'+Number(v.toPrecision(2)) :
+      axis==='usage' ? compact.format(v) : Number(v.toPrecision(2))+'s'
+    let grid = ''
+    for(let i=0; i<=4; i++) {
+      grid += '<div class="hline" style="bottom:'+25*i+'%"><span>'+25*i+'%</span></div>'
+    }
+    const steps = Math.min(4, Math.round((hi-lo)*2))
+    for(let i=0; i<=steps; i++) {
+      const log = lo + (hi-lo)*i/steps
+      grid += '<div class="vline" style="left:'+x(log)+'%"><span>'+tick(10**log)+'</span></div>'
+    }
+    $('plot').innerHTML = grid + points.map(r => button(r,'dot',symbols[r.id],
+      'left:'+x(Math.log10(r[axis]))+'%;bottom:'+100*r.rate+'%')).join('')
+    positionLabels()
+    $('xlabel').textContent = specs[axis][0] + ' · log scale'
+    $('key').innerHTML = rows.map(r => button(r,'keyrow',
+      '<b>'+symbols[r.id]+'</b><span>'+short[r.id]+(r.full?'':' *')+'</span><span>'+
+      value(r,axis)+'</span><strong>'+value(r,'rate')+'</strong>')).join('')
+    highlight(selected)
+  }
+  function highlight(id) {
+    for (const b of document.querySelectorAll('[data-series]')) {
+      b.classList.toggle('lit', +b.dataset.series===id)
+      b.classList.toggle('dim', id!==null && +b.dataset.series!==id)
+      b.setAttribute('aria-pressed', +b.dataset.series===selected)
+    }
+    const r = rows.find(r => r.id===id)
+    $('reading').textContent = r ? summary(r) :
+      'Select a model to highlight it across charts. Upper left favors higher pass rates and lower resource use.'
+  }
+  for (const area of [$('bars'), $('trade')]) {
+    const target = e => e.target.closest('[data-series]')
+    area.onpointerover = area.onfocusin = e => {
+      const b = target(e)
+      if (b) highlight(+b.dataset.series)
+    }
+    area.onpointerleave = area.onfocusout = () => highlight(selected)
+    area.onclick = e => {
+      const b = target(e)
+      if (!b) return
+      const id = +b.dataset.series
+      selected = selected===id ? null : id
+      highlight(selected)
+    }
+  }
+  const choices = {Cost:'cost', Time:'time', Tokens:'usage'}
+  buttons('axes',Object.keys(choices),'Cost',k => {axis=choices[k];scatter()})
+  return data => {
+    rows = data.filter(r => r.n).map(r => ({
+      ...r, id:models.indexOf(r.model), rate:r.score/r.n,
+      cost:r.usd/r.n, time:r.speed, usage:r.tokens/r.n
+    }))
+    if (!rows.some(r => r.id===selected)) selected = null
+    $('bars').innerHTML = ['rate','cost','time'].map(bars).join('')
+    $('chartnote').textContent = [
+      rows.some(r=>!r.full) ? '* Partial coverage. The striped bars use only attempted tasks.' : '',
+      rows.some(r=>r.partial) ? '≥ Lower bound from incomplete usage records.' : '',
+      'Costs include failed attempts. Time excludes interrupted attempts.'
+    ].filter(Boolean).join(' ')
+    scatter()
+  }
+})()
+
 surface()
 $('rates').innerHTML='Fresh / cached / output<br>'+models.map(m=>'<a href="'+meta[m][4]+'">'+m+'</a> '+meta[m][3]).join('<br>')
 fetch('./results.json?v=944').then(r=>r.json()).then(rows=>{

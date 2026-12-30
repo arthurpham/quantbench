@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>QuantBench v0.2 · Quantitative finance coding leaderboard</title>
 <meta name="description" content="Explore pass rates, token counts and estimated API costs for coding agents repairing numerical finance software.">
-<link rel="stylesheet" href="style.css?v=944"><script defer src="app.js?v=944"></script></head>
+<link rel="stylesheet" href="style.css?v=graphs1"><script defer src="app.js?v=graphs1"></script></head>
 <body>
 <header><nav class="wrap"><a class="brand" href="./"><svg width="34" height="32" viewBox="0 0 34 32" aria-hidden="true"><path fill="#087866" d="M1 25V15l6-4v14zm9 0V8l6-4v21zm9 0V13l6-4v16zm9 0V5l6-4v24z"/><path fill="currentColor" d="M16 22h8l10 9h-8z"/></svg>QuantBench</a><span class="version">v0.2</span><a href="v0.1/">v0.1 archive</a><a href="#method">Method</a><a href="https://github.com/arthurpham/quantbench">GitHub ↗</a></nav></header>
 <main>
@@ -13,9 +13,16 @@
 <div class="wrap body">
 <div class="actions"><div id="tabs" role="group" aria-label="Select suite"></div><a class="download" href="results.csv" download>↓ &nbsp;All results CSV</a></div>
 <div class="sectiontitle"><h2 id="scope">All 14 suites</h2><span class="mono" id="coverage" aria-live="polite">Loading results…</span></div>
-<div class="sectiontitle"><p id="note"></p><div class="switch" id="views" role="group" aria-label="Leaderboard metrics"></div></div>
+<p id="note"></p>
+<div id="bars" aria-label="Model comparisons"></div><p class="small" id="chartnote"></p>
+<div class="sectiontitle"><h2>Rankings</h2><div class="switch" id="views" role="group" aria-label="Leaderboard metrics"></div></div>
 <div class="scroll"><table id="board" aria-label="Leaderboard"><thead></thead><tbody></tbody></table></div>
 <p id="fine" class="small"></p>
+<section id="trade">
+<div class="sectiontitle"><h3>Pass rate vs. resources</h3><div id="axes" class="switch" role="group" aria-label="Horizontal axis"></div></div>
+<div class="plotbody"><div><div id="ylabel">Pass rate ↑</div><div id="plot"></div><div id="xlabel"></div></div>
+<div id="key"></div></div><p id="reading" aria-live="polite"></p>
+</section>
 <div class="sectiontitle"><h2>Task explorer</h2><div class="switch" id="metrics" role="group" aria-label="Metric"></div></div>
 <div class="filters"><input type="search" id="query" placeholder="Search by task ID or topic" aria-label="Search by task ID or topic"><label><input type="checkbox" id="miss"> Only tasks with misses</label><span class="small" id="count" aria-live="polite"></span></div>
 <div class="scroll"><table id="matrix" aria-label="Task comparison"><thead></thead><tbody></tbody></table></div>
