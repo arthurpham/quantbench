@@ -1,7 +1,9 @@
 const $=id=>document.getElementById(id)
 const pricing='https://developers.openai.com/api/docs/pricing/'
-const opus='Claude Opus 5.6 · medium'
+const opus='Claude Opus 5.6 (Claude Code) · medium'
+const grokOpus='Claude Opus 5.6 (Grok Build) · medium'
 const meta={
+ [grokOpus]:['B','#006579','#d9f5fa','4 / 0.20 / 20','https://docs.grok.com/build/agents-window/models-and-pricing'],
  [opus]:['O','#9c4630','#fce7dd','4 / 0.20 / 20','https://platform.claude.com/docs/en/about-claude/pricing'],
  'GPT-6.3 Astra · medium':['A','#075985','#e0f2fe','8 / 0.40 / 40',pricing],
  'GPT-6.2 Sol · medium':['S','#9d174d','#fce7f3','2 / 0.10 / 10',pricing],
@@ -44,7 +46,7 @@ function load(){
  const gaps=models.map(m=>[m,groups.size-shown.filter(r=>r.model===m).length]).filter(([,n])=>n)
  $('scope').textContent=scope==='All 140'?'All 14 suites':cohorts.has(scope)?scope+' · QL-001–'+String(cohorts.get(scope)).padStart(3,'0'):scope
  $('coverage').textContent=groups.size+' tasks  ·  '+models.length+' configurations  ·  '+shown.length+' grades'
- $('note').textContent=gaps.length ? 'Unscored tasks in this view — '+gaps.map(([m,n])=>m.split(' · ')[0]+' ('+n+')').join(', ')+'. Choose '+shared+' to rank all eight on the same tasks.' : 'All eight configurations attempted these tasks. Tied scores share a rank.'
+ $('note').textContent=gaps.length ? 'Unscored tasks in this view — '+gaps.map(([m,n])=>m.split(' · ')[0]+' ('+n+')').join(', ')+'. Choose '+shared+' to rank all nine on the same tasks.' : 'All nine configurations attempted these tasks. Tied scores share a rank.'
  board();matrix()
 }
 const seconds=n=>n==null?'—':n.toFixed(n<10?3:1)+' s'
@@ -92,7 +94,7 @@ function matrix(){
  const k=metric==='Tokens'?'tokens':'usd'
  const max=Math.max(1,...a.map(r=>r[k]??0))
  return '<tr data-task="'+t+'"><td><button class="task"><span class="id">'+t+'</span>'+a[0].topic+'</button></td>'+a.map(r=>r.absent?'<td class="na">Unscored</td>':metric==='Result'?'<td>'+badge(r)+'</td>':r[k]==null?'<td class="na">Unknown</td>':'<td style="background:rgba(0,149,122,'+(.03+.19*r[k]/max)+')">'+flag(r)+(k==='tokens'?fmt(r.tokens):usd(r.usd))+'</td>').join('')+'</tr>'
- }).join('')||'<tr><td colspan="9">No matching tasks. Try clearing the search or the misses filter.</td></tr>'
+ }).join('')||'<tr><td colspan="10">No matching tasks. Try clearing the search or the misses filter.</td></tr>'
  labelCells($('matrix'))
 }
 $('matrix').onclick=e=>{
@@ -100,7 +102,7 @@ $('matrix').onclick=e=>{
  if(!t)return
  const group=groups.get(t)
  const a=group.filter(r=>!r.absent)
- $('detail').innerHTML='<div class="eyebrow id">'+t+' · '+a[0].suite+'</div><h2>'+a[0].topic+'</h2><div class="scroll"><table><thead><tr><th>Model</th><th>Outcome</th><th>Agent</th><th>'+(t>='QL-071'?'CPU median':'Run median')+'</th><th>Calls</th><th>Fresh</th><th>Cache read</th><th>Write 5m</th><th>Write 1h</th><th>Output</th><th>Tokens</th><th>USD equiv.</th></tr></thead><tbody>'+a.map(r=>'<tr><td>'+r.model+'</td><td>'+badge(r)+'</td><td>'+seconds(r.seconds)+'</td><td>'+seconds(r.execution_seconds)+'</td>'+['calls','fresh','cached','cache_write_5m','cache_write_1h','output','tokens'].map(k=>'<td>'+flag(r)+fmt(r[k])+'</td>').join('')+'<td>'+(r.usd==null?'—':flag(r)+'$'+r.usd.toFixed(9))+'</td></tr>').join('')+'</tbody></table></div><p class="small">'+(a.some(r=>r.partial)?'≥ Recorded usage only. ':'')+a.filter(r=>r.retry).map(r=>r.model+' · 45-minute retry ('+r.stop+'). Original files graded '+r.original.replaceAll('_',' ')+'.').join(' ')+'</p>'
+ $('detail').innerHTML='<div class="eyebrow id">'+t+' · '+a[0].suite+'</div><h2>'+a[0].topic+'</h2><div class="scroll"><table><thead><tr><th>Model</th><th>Outcome</th><th>Agent</th><th>'+(t>='QL-071'?'CPU median':'Run median')+'</th><th>Calls</th><th>Fresh</th><th>Cache read</th><th>Cache write</th><th>Output</th><th>Tokens</th><th>USD equiv.</th></tr></thead><tbody>'+a.map(r=>'<tr><td>'+r.model+'</td><td>'+badge(r)+'</td><td>'+seconds(r.seconds)+'</td><td>'+seconds(r.execution_seconds)+'</td>'+['calls','fresh','cached','cache_write','output','tokens'].map(k=>'<td>'+flag(r)+fmt(r[k])+'</td>').join('')+'<td>'+(r.usd==null?'—':flag(r)+'$'+r.usd.toFixed(9))+'</td></tr>').join('')+'</tbody></table></div><p class="small">'+(a.some(r=>r.partial)?'≥ Recorded usage only. ':'')+a.filter(r=>r.retry).map(r=>r.original==null?r.model+' · Clean retry after interruption. Usage covers the scored attempt only.':r.model+' · 45-minute retry ('+r.stop+'). Original files graded '+r.original.replaceAll('_',' ')+'.').join(' ')+'</p>'
  for(const r of group.filter(r=>r.absent))$('detail').insertAdjacentHTML('beforeend','<p>'+r.model+' · No published grade or usage.</p>')
  for(const r of a.filter(r=>r.tokens==null))$('detail').insertAdjacentHTML('beforeend','<p>'+r.model+' timed out without usage counters. Its totals are lower bounds.</p>')
  if(t>='QL-071'){
@@ -109,6 +111,7 @@ $('matrix').onclick=e=>{
  }
  for(const r of a.filter(r=>!r.completed&&!r.retry))
   $('detail').insertAdjacentHTML('beforeend','<p class="small">'+r.model+' · CLI '+r.stop.replaceAll('_',' ')+'. Saved code graded.</p>')
+ for(const r of a.filter(r=>r.model===opus))$('detail').insertAdjacentHTML('beforeend','<p class="small">Claude Code cache writes included in the total · '+fmt(r.cache_write_5m)+' at 5 minutes and '+fmt(r.cache_write_1h)+' at 1 hour.</p>')
  labelCells($('detail').querySelector('table'))
  for(const r of a.filter(r=>r.model==='SWE-2.1 Medium'&&r.checkpoints)){
   const cells=Object.entries(r.checkpoints).map(([n,status])=>'<div><small>'+n+' min</small>'+badge({status})+'</div>').join('')
@@ -129,8 +132,8 @@ function surface(){
 }
 // Charts consume the same scoped aggregates as the leaderboard.
 const charts = (() => {
-  const short = ['Opus 5.6', 'Astra', 'Sol', 'Luna', 'Nano', 'SWE-2.1', 'Composer', 'Grok 4.7']
-  const symbols = ['O', 'A', 'S', 'L', 'N', 'W', 'C', 'G']
+  const short = ['Opus · Build', 'Opus · Code', 'Astra', 'Sol', 'Luna', 'Nano', 'SWE-2.1', 'Composer', 'Grok 4.7']
+  const symbols = ['B', 'O', 'A', 'S', 'L', 'N', 'W', 'C', 'G']
   const compact = new Intl.NumberFormat('en-US', {notation:'compact', maximumFractionDigits:1})
   const specs = {
     rate: ['Pass rate', 'Higher is better', v => pct(v, 1)],
@@ -280,7 +283,7 @@ const charts = (() => {
 
 surface()
 $('rates').innerHTML='Fresh / cache read / output<br>'+models.map(m=>'<a href="'+meta[m][4]+'">'+m+'</a> '+meta[m][3]).join('<br>')
-fetch('./results.json?v=opus56').then(r=>r.json()).then(rows=>{
+fetch('./results.json?v=build66').then(r=>r.json()).then(rows=>{
  data=rows
  const sizes=models.map(m=>rows.filter(r=>r.model===m).length)
  const common=Math.min(...sizes)
