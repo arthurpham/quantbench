@@ -1,6 +1,8 @@
 const $=id=>document.getElementById(id)
 const pricing='https://developers.openai.com/api/docs/pricing/'
+const opus='Claude Opus 5.6 · medium'
 const meta={
+ [opus]:['O','#9c4630','#fce7dd','4 / 0.20 / 20','https://platform.claude.com/docs/en/about-claude/pricing'],
  'GPT-6.3 Astra · medium':['A','#075985','#e0f2fe','8 / 0.40 / 40',pricing],
  'GPT-6.2 Sol · medium':['S','#9d174d','#fce7f3','2 / 0.10 / 10',pricing],
  'GPT-6 Luna · max':['L','#475569','#e2e8f0','0.10 / 0.01 / 0.50',pricing],
@@ -15,6 +17,8 @@ const usd=n=>'$'+n.toFixed(5)
 const flag=r=>r.partial&&r.tokens!=null?'≥':''
 const badge=r=>'<span class="badge '+(r.status==='passed'?'':'miss')+'">'+({passed:'Pass',failed:'Fail',agent_timeout:'Timeout',compile_error:'Compile error',over_budget:'Over 2s',performance_timeout:'Run timeout',unstable:'Unstable',runtime_error:'Runtime error',no_submission:'No files'}[r.status])+'</span>'
 const models=Object.keys(meta)
+const cohorts=new Map([['All 140',140]])
+let shared
 let view='Results',data,scope='All 140',metric='Result',sort='score',dir=-1,active,groups
 function buttons(id,options,value,change){
  $(id).replaceChildren(...options.map(v=>{
@@ -27,7 +31,7 @@ function load(){
  active=models
  groups=new Map
  for(const row of data){
- if(scope==='Shared 104'?row.task>'QL-104':scope!=='All 140'&&row.suite!==scope)continue
+ if(cohorts.has(scope) ? Number(row.task.slice(3))>cohorts.get(scope) : row.suite!==scope)continue
  if(!groups.has(row.task))groups.set(row.task,[])
  groups.get(row.task).push(row)
  }
@@ -36,10 +40,11 @@ function load(){
     {model,task:t,topic:a[0].topic,suite:a[0].suite,absent:true})
   groups.set(t,ordered)
  }
- const n=[...groups.values()].filter(a=>a.some(r=>r.absent)).length
- $('scope').textContent=scope==='All 140'?'All 14 suites':scope==='Shared 104'?'Shared tasks · QL-001–104':scope
- $('coverage').textContent=groups.size+' tasks  ·  7 configurations  ·  '+(groups.size*7-n)+' grades'
- $('note').textContent=n?'Nano’s allowance ended during QL-104. '+n+' unattempted tasks in this view carry no score or cost. Choose Shared 104 to rank all seven.':'All seven configurations attempted these tasks. Nano’s saved files count on QL-104.'
+ const shown=[...groups.values()].flat().filter(r=>!r.absent)
+ const gaps=models.map(m=>[m,groups.size-shown.filter(r=>r.model===m).length]).filter(([,n])=>n)
+ $('scope').textContent=scope==='All 140'?'All 14 suites':cohorts.has(scope)?scope+' · QL-001–'+String(cohorts.get(scope)).padStart(3,'0'):scope
+ $('coverage').textContent=groups.size+' tasks  ·  '+models.length+' configurations  ·  '+shown.length+' grades'
+ $('note').textContent=gaps.length ? 'Unscored tasks in this view — '+gaps.map(([m,n])=>m.split(' · ')[0]+' ('+n+')').join(', ')+'. Choose '+shared+' to rank all eight on the same tasks.' : 'All eight configurations attempted these tasks. Tied scores share a rank.'
  board();matrix()
 }
 const seconds=n=>n==null?'—':n.toFixed(n<10?3:1)+' s'
@@ -54,21 +59,21 @@ function board(){
  const score=a.filter(r=>r.status==='passed').length
  return {model,score,n:a.length,full:a.length===groups.size,tokens:sum('tokens'),usd:sum('usd'),partial:a.some(r=>r.partial),
  speed:times.length?(times[i]+times[times.length-1-i])/2:null,
- target:scale.length?scale.filter(r=>r.target_met).length:null,
+ targetCount:scale.length,target:scale.length?scale.filter(r=>r.target_met).length:null,
  tpp:score?sum('tokens')/score:null,cpp:score?sum('usd')/score:null}
  })
  charts(rows)
- const cols=view==='Results'?{score:'Correct',tokens:'Tokens',usd:'API equiv.'}:{score:'Correct',speed:'Median agent',...(['All 140','Shared 104','Scale','Extreme'].includes(scope)?{target:'≤10s target'}:{}),tpp:'Tokens / pass',cpp:'USD / pass'}
+ const cols=view==='Results'?{score:'Correct',tokens:'Tokens',usd:'API equiv.'}:{score:'Correct',speed:'Median agent',...(rows.some(r=>r.targetCount)?{target:'≤10s target'}:{}),tpp:'Tokens / pass',cpp:'USD / pass'}
  if(!(sort in cols)){sort='score';dir=-1}
  rows.sort((a,b)=>b.full-a.full||(a[sort]==null)-(b[sort]==null)||(a[sort]-b[sort])*dir||a.usd-b.usd)
  $('board').tHead.innerHTML='<tr><th>Rank</th><th>Model</th>'+Object.entries(cols).map(([k,v])=>'<th aria-sort="'+(k!==sort?'none':dir===1?'ascending':'descending')+'"><button data-key="'+k+'">'+v+(k!==sort?' ↕':dir===1?' ↑':' ↓')+'</button></th>').join('')+'</tr>'
  for(const b of $('board').querySelectorAll('button'))b.onclick=()=>{const k=b.dataset.key;dir=sort===k?-dir:['score','target'].includes(k)?-1:1;sort=k;board();$('board').querySelector('[data-key="'+k+'"]').focus({preventScroll:true})}
  function cell(r,k){
-  if(!r.n)return k==='score'?'Not run':'—'
+  if(!r.n)return k==='score'?'Unscored':'—'
   if(r[k]==null)return '—'
   if(k==='score')return pct(r.score,r.n)+' <small>('+r.score+'/'+r.n+')</small>'
   if(k==='speed')return seconds(r.speed)
-  if(k==='target')return pct(r.target,['All 140','Shared 104'].includes(scope)?20:10)
+  if(k==='target')return pct(r.target,r.targetCount)
   return flag(r)+(['usd','cpp'].includes(k)?usd(r[k]):fmt(Math.round(r[k])))+'<span class="bar"><i style="width:'+100*r[k]/Math.max(...rows.map(r=>r[k]))+'%"></i></span>'
  }
  $('board').tBodies[0].innerHTML=rows.map(r=>'<tr style="'+styles(r.model)+'"><td>'+(r.full?1+rows.filter(x=>x.full&&x.score>r.score).length:'—')+'</td><td><span class="model"><b>'+meta[r.model][0]+'</b>'+r.model+'</span>'+(!r.full?'<small>Unranked · '+r.n+'/'+groups.size+' attempted</small>':'')+'</td>'+Object.keys(cols).map(k=>'<td>'+cell(r,k)+'</td>').join('')+'</tr>').join('')
@@ -86,8 +91,8 @@ function matrix(){
  $('matrix').tBodies[0].innerHTML=rows.map(([t,a])=>{
  const k=metric==='Tokens'?'tokens':'usd'
  const max=Math.max(1,...a.map(r=>r[k]??0))
- return '<tr data-task="'+t+'"><td><button class="task"><span class="id">'+t+'</span>'+a[0].topic+'</button></td>'+a.map(r=>r.absent?'<td class="na">Not run</td>':metric==='Result'?'<td>'+badge(r)+'</td>':r[k]==null?'<td class="na">Unknown</td>':'<td style="background:rgba(0,149,122,'+(.03+.19*r[k]/max)+')">'+flag(r)+(k==='tokens'?fmt(r.tokens):usd(r.usd))+'</td>').join('')+'</tr>'
- }).join('')||'<tr><td colspan="8">No matching tasks. Try clearing the search or the misses filter.</td></tr>'
+ return '<tr data-task="'+t+'"><td><button class="task"><span class="id">'+t+'</span>'+a[0].topic+'</button></td>'+a.map(r=>r.absent?'<td class="na">Unscored</td>':metric==='Result'?'<td>'+badge(r)+'</td>':r[k]==null?'<td class="na">Unknown</td>':'<td style="background:rgba(0,149,122,'+(.03+.19*r[k]/max)+')">'+flag(r)+(k==='tokens'?fmt(r.tokens):usd(r.usd))+'</td>').join('')+'</tr>'
+ }).join('')||'<tr><td colspan="9">No matching tasks. Try clearing the search or the misses filter.</td></tr>'
  labelCells($('matrix'))
 }
 $('matrix').onclick=e=>{
@@ -95,9 +100,9 @@ $('matrix').onclick=e=>{
  if(!t)return
  const group=groups.get(t)
  const a=group.filter(r=>!r.absent)
- $('detail').innerHTML='<div class="eyebrow id">'+t+' · '+a[0].suite+'</div><h2>'+a[0].topic+'</h2><div class="scroll"><table><thead><tr><th>Model</th><th>Outcome</th><th>Agent</th><th>'+(t>='QL-071'?'CPU median':'Run median')+'</th><th>Calls</th><th>Fresh</th><th>Cached</th><th>Output</th><th>Tokens</th><th>USD equiv.</th></tr></thead><tbody>'+a.map(r=>'<tr><td>'+r.model+'</td><td>'+badge(r)+'</td><td>'+seconds(r.seconds)+'</td><td>'+seconds(r.execution_seconds)+'</td>'+['calls','fresh','cached','output','tokens'].map(k=>'<td>'+flag(r)+fmt(r[k])+'</td>').join('')+'<td>'+(r.usd==null?'—':flag(r)+'$'+r.usd.toFixed(9))+'</td></tr>').join('')+'</tbody></table></div><p class="small">'+(a.some(r=>r.partial)?'≥ Recorded usage only. ':'')+a.filter(r=>r.retry).map(r=>r.model+' · 45-minute retry ('+r.stop+'). Original files graded '+r.original.replaceAll('_',' ')+'.').join(' ')+'</p>'
- if(group.some(r=>r.absent))$('detail').insertAdjacentHTML('beforeend','<p>Mistral 5 Nano · Not run. No grade or usage.</p>')
- if(a.some(r=>r.tokens==null))$('detail').insertAdjacentHTML('beforeend','<p>Grok 4.7 timed out without usage counters. Its totals are lower bounds.</p>')
+ $('detail').innerHTML='<div class="eyebrow id">'+t+' · '+a[0].suite+'</div><h2>'+a[0].topic+'</h2><div class="scroll"><table><thead><tr><th>Model</th><th>Outcome</th><th>Agent</th><th>'+(t>='QL-071'?'CPU median':'Run median')+'</th><th>Calls</th><th>Fresh</th><th>Cache read</th><th>Write 5m</th><th>Write 1h</th><th>Output</th><th>Tokens</th><th>USD equiv.</th></tr></thead><tbody>'+a.map(r=>'<tr><td>'+r.model+'</td><td>'+badge(r)+'</td><td>'+seconds(r.seconds)+'</td><td>'+seconds(r.execution_seconds)+'</td>'+['calls','fresh','cached','cache_write_5m','cache_write_1h','output','tokens'].map(k=>'<td>'+flag(r)+fmt(r[k])+'</td>').join('')+'<td>'+(r.usd==null?'—':flag(r)+'$'+r.usd.toFixed(9))+'</td></tr>').join('')+'</tbody></table></div><p class="small">'+(a.some(r=>r.partial)?'≥ Recorded usage only. ':'')+a.filter(r=>r.retry).map(r=>r.model+' · 45-minute retry ('+r.stop+'). Original files graded '+r.original.replaceAll('_',' ')+'.').join(' ')+'</p>'
+ for(const r of group.filter(r=>r.absent))$('detail').insertAdjacentHTML('beforeend','<p>'+r.model+' · No published grade or usage.</p>')
+ for(const r of a.filter(r=>r.tokens==null))$('detail').insertAdjacentHTML('beforeend','<p>'+r.model+' timed out without usage counters. Its totals are lower bounds.</p>')
  if(t>='QL-071'){
   const changed=a.filter(r=>r.replay!==r.status)
   $('detail').insertAdjacentHTML('beforeend','<p class="small">This suite requires a median of at most 2 CPU seconds. The ranking uses the original grade. '+(changed.length?changed.map(r=>r.model+' changed on replay to '+badge({status:r.replay})+' ('+seconds(r.replay_seconds)+').').join(' '):'All grades matched on replay.')+'</p>')
@@ -124,8 +129,8 @@ function surface(){
 }
 // Charts consume the same scoped aggregates as the leaderboard.
 const charts = (() => {
-  const short = ['Astra', 'Sol', 'Luna', 'Nano', 'SWE-2.1', 'Composer', 'Grok 4.7']
-  const symbols = ['A', 'S', 'L', 'N', 'W', 'C', 'G']
+  const short = ['Opus 5.6', 'Astra', 'Sol', 'Luna', 'Nano', 'SWE-2.1', 'Composer', 'Grok 4.7']
+  const symbols = ['O', 'A', 'S', 'L', 'N', 'W', 'C', 'G']
   const compact = new Intl.NumberFormat('en-US', {notation:'compact', maximumFractionDigits:1})
   const specs = {
     rate: ['Pass rate', 'Higher is better', v => pct(v, 1)],
@@ -274,10 +279,15 @@ const charts = (() => {
 })()
 
 surface()
-$('rates').innerHTML='Fresh / cached / output<br>'+models.map(m=>'<a href="'+meta[m][4]+'">'+m+'</a> '+meta[m][3]).join('<br>')
-fetch('./results.json?v=944').then(r=>r.json()).then(rows=>{
+$('rates').innerHTML='Fresh / cache read / output<br>'+models.map(m=>'<a href="'+meta[m][4]+'">'+m+'</a> '+meta[m][3]).join('<br>')
+fetch('./results.json?v=opus56').then(r=>r.json()).then(rows=>{
  data=rows
- buttons('tabs',['All 140','Shared 104',...new Set(rows.map(x=>x.suite))],scope,v=>{scope=v;$('query').value='';$('miss').checked=false;load()})
+ const sizes=models.map(m=>rows.filter(r=>r.model===m).length)
+ const common=Math.min(...sizes)
+ shared='Shared '+common
+ cohorts.set(shared,common)
+ for(const n of new Set(sizes))if(n>common&&n<140)cohorts.set('First '+n,n)
+ buttons('tabs',[...cohorts.keys(),...new Set(rows.map(x=>x.suite))],scope,v=>{scope=v;$('query').value='';$('miss').checked=false;load()})
  buttons('views',['Results','Efficiency'],view,v=>{view=v;sort='score';dir=-1;board()})
  buttons('metrics',['Result','Tokens','API cost'],metric,v=>{metric=v;matrix()})
  $('query').oninput=matrix;$('miss').onchange=matrix;load()

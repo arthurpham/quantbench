@@ -2,7 +2,7 @@
 
 **[Open the interactive v0.2 leaderboard](https://www.arthurpham.com/quantbench/)** · [Reproduce the public baseline](REPRODUCE.md) · [Results CSV](docs/results.csv)
 
-Compare seven CLI configurations across 140 tasks. Six completed all 140. Mistral 5 Nano scored 93/104 before its allowance ran out. **Shared 104** ranks all seven on identical tasks. The other 36 Nano tasks are unscored. The ten Baseline tasks are publicly reproducible. The remaining 130 have public metrics and private tests.
+Compare eight CLI configurations across 140 tasks. Six completed all 140. Mistral 5 Nano scored 93/104 before its allowance ran out. Claude Opus 5.6 passed the first six tasks through Claude Code before sign-in failed. **Shared 6** compares all eight on identical tasks. **First 104** ranks seven configurations. Missing tasks are unscored. The ten Baseline tasks are publicly reproducible. The remaining 130 have public metrics and private tests.
 [Browse v0.1](https://www.arthurpham.com/quantbench/v0.1/) for the original strict deadline scores.
 Version 0.2 regrades saved files and uses fresh 45-minute retries for interrupted attempts.
 [Scoring and time budgets](REPRODUCE.md#version-02) explain which attempts count.
