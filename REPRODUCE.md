@@ -1,6 +1,6 @@
 # Replicating the QuantBench public baseline
 
-The [leaderboard](https://www.arthurpham.com/quantbench/) covers QL-001 through QL-010 for eight configurations and QL-001 through QL-006 for Claude Code. The public baseline grades the selected submissions on the **12 public markets only**. It excludes all private checks. Every model received the same two starter files and task request for a given task. Each trial starts from a single injected regression in QuantLib 1.38 at commit `0eef52ee6f33c83d3bb92ffea093f94895aa5826`. The mutations, formulas, tolerances, markets and output order are in [bench.py](bench.py). The baseline code was unchanged from `309bfb5ffc58056f3b9f538f33950b731f57311f`.
+The [leaderboard](https://www.arthurpham.com/quantbench/) covers QL-001 through QL-010 for eight configurations. The public baseline grades the selected submissions on the **12 public markets only**. It excludes all private checks. Every model received the same two starter files and task request for a given task. Each trial starts from a single injected regression in QuantLib 1.38 at commit `0eef52ee6f33c83d3bb92ffea093f94895aa5826`. The mutations, formulas, tolerances, markets and output order are in [bench.py](bench.py). The baseline code was unchanged from `309bfb5ffc58056f3b9f538f33950b731f57311f`.
 
 ## Version 0.2
 
@@ -66,36 +66,21 @@ timeout 900 devin --process-model in-process --model swe-2-1-medium \
 
 Codex CLI 0.177.4 used subscription login with `gpt-6.3-astra` medium, `gpt-6.2-sol` medium and `gpt-6-luna` max. Each fresh 2,700-second attempt received the starter files inline and could edit via patches. Shell, search, plug-ins and delegation were disabled. Other CLIs had native file tools. Research through Coupling use the Discovery timing rules. Later tasks were designed in response to earlier scores.
 
-All 944 earlier grades were replayed using saved files. Only the historical Composer QL-077 result changed on replay. Nano reached its included allowance during QL-104. The saved submission counts as a miss. Its 36 unstarted tasks have no rows, score or cost. Claude Code returned an authentication error on QL-007 before any model usage. Only QL-001 through QL-006 have Claude Code submissions. Shared 6 covers those tasks for all nine configurations. First 66 ranks eight configurations including Opus via Grok Build. First 104 ranks the seven configurations that completed QL-001 through QL-104. Incomplete entries remain visible without a rank in other views.
+All 944 earlier grades were replayed using saved files. Only the historical Composer QL-077 result changed on replay. Nano reached its included allowance during QL-104. The saved submission counts as a miss. Its 36 unstarted tasks have no rows, score or cost. Shared 66 ranks all eight configurations on QL-001 through QL-066. First 104 ranks the seven configurations that completed QL-001 through QL-104. Incomplete entries remain visible without a rank in other views.
 
-### Claude Opus 5.6 medium via Grok Build
+### Claude Opus 5.6 medium
 
 Use the Grok Build command above with `model=claude-opus-5-6`, a 2700-second timeout and `--reasoning-effort medium` immediately before `--model`. Both the headless output and session ledger must identify only this model and agree on calls and token counts.
 
 The 66 graded submissions passed replay. QL-008 restarted from clean files after an interruption. The first attempt had no final counters or grade. Totals include only scored attempts. The Opus allowance stopped the run at QL-067 before submission. QL-067 through QL-140 remain unscored.
 
-### Claude Opus 5.6 medium via Claude Code
-
-Opus ran through Claude Code 2.1.346 with a Claude Pro subscription. Each task used an isolated workspace and a fresh home. For Baseline use the same starter and prompt above, with only scoped read and edit permissions.
-
-```sh
-timeout 2700 claude --safe-mode --restricted --strict-mcp-config --no-chrome \
-  --no-session-persistence --model claude-opus-5-6 --effort medium \
-  --permission-mode dontAsk --tools Read,Edit --allowedTools \
-  'Read(./blackcalculator.cpp)' 'Read(./blackcalculator.hpp)' 'Edit(./blackcalculator.cpp)' \
-  --output-format json -p -- "$prompt"
-```
-
-This CLI version logged an unrecognized-model diagnostic for the new ID. We required the result to report only `claude-opus-5-6` as both the model and canonical model, with first-party routing. Medium is the requested effort. The result does not separately attest the server's effort level. We report Claude Code and Grok Build separately. The CLI reports turns without a verified model call count, so the calls field is blank.
-
 ## Accounting and scope
 
-[CSV](docs/results.csv) and [JSON](docs/results.json) include fresh input, cache read, cache write and output counts when available. Grok QL-128 timed out without counters. Its usage and cost are unknown. For Grok Build headless totals the input field excludes cache reads. For Vibe exports and Devin final metrics subtract cache reads from inclusive input. Sum all calls once, including tool rounds. The initial seven configurations recorded no cache writes. Grok Build Opus reports aggregate cache writes without a duration. We use $5 per million for `cache_write` and leave both duration fields blank. For Claude Code Opus, the write cost per million tokens is $5 for five-minute writes and $8 for one-hour writes. The two write columns sum to `cache_write`. Count those tokens once. For Grok Build session totals, subtract both cache reads and writes from inclusive input. Reasoning is included in output. USD equivalent is (fresh × fresh rate + cached × cache rate + cache_write × write rate + output × output rate) / 1,000,000. Use unrounded counts to aggregate.
+[CSV](docs/results.csv) and [JSON](docs/results.json) include fresh input, cache read, cache write and output counts when available. Grok QL-128 timed out without counters. Its usage and cost are unknown. For Grok Build headless totals the input field excludes cache reads. For Vibe exports and Devin final metrics subtract cache reads from inclusive input. Sum all calls once, including tool rounds. The initial seven configurations recorded no cache writes. Grok Build Opus reports aggregate cache writes without a duration. We use $5 per million for `cache_write` and leave both duration fields blank. For Grok Build session totals, subtract both cache reads and writes from inclusive input. Reasoning is included in output. USD equivalent is (fresh × fresh rate + cached × cache rate + cache_write × write rate + output × output rate) / 1,000,000. Use unrounded counts to aggregate.
 
 | Configuration | Fresh | Cache read | Output |
 |---|---:|---:|---:|
-| [Claude Opus 5.6 (Grok Build) · medium](https://docs.grok.com/build/agents-window/models-and-pricing) | 4 | 0.20 | 20 |
-| [Claude Opus 5.6 (Claude Code) · medium](https://platform.claude.com/docs/en/about-claude/pricing) | 4 | 0.20 | 20 |
+| [Claude Opus 5.6 · medium](https://docs.grok.com/build/agents-window/models-and-pricing) | 4 | 0.20 | 20 |
 | [Grok 4.7](https://docs.grok.com/build/agents-window/models/grok-4-7) | 2 | 0.50 | 6 |
 | [Composer 2.5](https://docs.grok.com/build/agents-window/models/cursor-composer-2-5) | 0.50 | 0.20 | 2.50 |
 | [Mistral 5 Nano](https://docs.mistral.ai/inference/pricing?currency=usd) | 0.105 | 0.0125 | 0.30 |
@@ -104,4 +89,4 @@ This CLI version logged an unrecognized-model diagnostic for the new ID. We requ
 | GPT-6.2 Sol · medium | 2 | 0.10 | 10 |
 | GPT-6 Luna · max | 0.10 | 0.01 | 0.50 |
 
-These are standard list-price estimates, excluding Fast and long-context adjustments. They do not measure actual bills. Tokens are provider-specific. The additional 130 tasks are held out. The leaderboard reports available grades for all nine configurations. Their inputs and tests remain private, so independent reproduction is limited to Baseline. A partial flag means recorded usage is a lower bound. The archived v0.1 score keeps the original timeout as a miss.
+These are standard list-price estimates, excluding Fast and long-context adjustments. They do not measure actual bills. Tokens are provider-specific. The additional 130 tasks are held out. The leaderboard reports available grades for all eight configurations. Their inputs and tests remain private, so independent reproduction is limited to Baseline. A partial flag means recorded usage is a lower bound. The archived v0.1 score keeps the original timeout as a miss.
