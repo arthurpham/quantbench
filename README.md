@@ -2,7 +2,7 @@
 
 **[Open the interactive v0.2 leaderboard](https://www.arthurpham.com/quantbench/)** · [Reproduce the public baseline](REPRODUCE.md) · [Results CSV](docs/results.csv)
 
-Compare all four CLI configurations across 80 tasks. The ten Baseline tasks are reproducible publicly. The other 70 have public results and private test cases.
+Compare seven CLI configurations across 140 tasks. Six completed all 140. Mistral 5 Nano scored 93/104 before its allowance ran out. **Shared 104** ranks all seven on identical tasks. The other 36 Nano tasks are unscored. The ten Baseline tasks are publicly reproducible. The remaining 130 have public metrics and private tests.
 [Browse v0.1](https://www.arthurpham.com/quantbench/v0.1/) for the original strict deadline scores.
 Version 0.2 regrades saved files and uses fresh 45-minute retries for interrupted attempts.
 [Scoring and time budgets](REPRODUCE.md#version-02) explain which attempts count.
@@ -24,6 +24,12 @@ without an AI account.
 | Scale | QL-051–060 | Complete missing algorithms in a nine-file C++17 trade analytics service under time and memory limits | Held out |
 | Extreme | QL-061–070 | Repair a multi-product pricing service across base and shocked markets | Held out |
 | Discovery | QL-071–080 | Choose algorithms from financial specifications and meet a two-second median CPU budget | Held out |
+| Research | QL-081–090 | Inverse problems and risk sensitivities | Held out |
+| Boundary | QL-091–100 | One-sided risk at changing constraints | Held out |
+| Paths | QL-101–110 | Monitoring and path-dependent pricing | Held out |
+| Spectral | QL-111–120 | Singular limits and spectral risk | Held out |
+| Resolution | QL-121–130 | Rare losses and interacting constraints | Held out |
+| Coupling | QL-131–140 | Interacting financial processes and controls | Held out |
 
 Baseline and Advanced use the same class from
 [QuantLib 1.38](https://github.com/lballabio/QuantLib/tree/0eef52ee6f33c83d3bb92ffea093f94895aa5826).

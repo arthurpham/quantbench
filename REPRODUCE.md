@@ -1,10 +1,10 @@
 # Replicating the QuantBench public baseline
 
-The [leaderboard](https://www.arthurpham.com/quantbench/) compares four agent configurations on QL-001 through QL-010. The public baseline is a fresh offline grade of the original trial submissions on the **12 public markets only**. It excludes all private checks. Every model received the same two files and prompt for a given task. Each trial starts from a single injected regression in QuantLib 1.38 at commit `0eef52ee6f33c83d3bb92ffea093f94895aa5826`. The mutations, formulas, tolerances, markets and output order are in [bench.py](bench.py). The baseline code was unchanged from `309bfb5ffc58056f3b9f538f33950b731f57311f`.
+The [leaderboard](https://www.arthurpham.com/quantbench/) compares seven agent configurations on QL-001 through QL-010. The public baseline grades the selected submissions on the **12 public markets only**. It excludes all private checks. Every model received the same two starter files and task request for a given task. Each trial starts from a single injected regression in QuantLib 1.38 at commit `0eef52ee6f33c83d3bb92ffea093f94895aa5826`. The mutations, formulas, tolerances, markets and output order are in [bench.py](bench.py). The baseline code was unchanged from `309bfb5ffc58056f3b9f538f33950b731f57311f`.
 
 ## Version 0.2
 
-The [archive](https://www.arthurpham.com/quantbench/v0.1/) retains v0.1 [JSON](docs/v0.1/results.json) and [CSV](docs/v0.1/results.csv). All four public Baseline trials completed under the original 900-second limit. We regraded those same 40 submissions, using only public cases. The original commands below reproduce the generation conditions.
+The [archive](https://www.arthurpham.com/quantbench/v0.1/) retains v0.1 [JSON](docs/v0.1/results.json) and [CSV](docs/v0.1/results.csv). The original four configurations’ public Baseline trials completed under the original 900-second limit. We regraded those same 40 submissions, using only public cases. The original commands below reproduce the generation conditions.
 
 For new v0.2 trials allow 2,700 seconds per agent. Keep the working files at the deadline and score them even when the agent has not finished. For this transition only, fresh attempts replace every original timeout, cancellation or unconfirmed completion, irrespective of either score. Completed attempts carry forward, including failures. Usage covers the selected attempt. Median agent duration excludes interrupted attempts. Divide total tokens or estimated USD including failures by the pass count for efficiency. Zero passes yield an undefined ratio.
 
@@ -39,7 +39,7 @@ Repeat independently for each task and model. One scored attempt per pair, 900 w
 
 ## Agent settings
 
-Use the official CLI only if permitted under your terms. These commands can consume quota or incur charges. The original trial used signed-in subscriptions without API keys. Start a fresh process with no project history, custom rules or plugins. Do not supply hidden cases or solutions. Default model settings apply, with no seed, temperature, speed or reasoning override. Models and CLIs can change, so new runs may yield different repairs and token counts.
+Use the official CLI only if permitted under your terms. These commands can consume quota or incur charges. The original trial used signed-in subscriptions without API keys. Start a fresh process with no project history, custom rules or plugins. Do not supply hidden cases or solutions. For the original four configurations, default model settings apply, with no seed, temperature, speed or reasoning override. Models and CLIs can change, so new runs may yield different repairs and token counts.
 
 For Grok Build 2.0.25 (d45bc0d81417, public 1.0.116, unified), select `grok-4.7` or `composer-2.5`. From the isolated task directory, with the prompt produced above, run the following command once. Save output outside the task workspace.
 
@@ -62,9 +62,15 @@ timeout 900 devin --process-model in-process --model swe-2-1-medium \
   --permission-mode accept-edits --export /tmp/quantbench-export.json -p "$prompt"
 ```
 
+### Additional v0.2 runs
+
+Codex CLI 0.177.4 used subscription login with `gpt-6.3-astra` medium, `gpt-6.2-sol` medium and `gpt-6-luna` max. Each fresh 2,700-second attempt received the starter files inline and could edit via patches. Shell, search, plug-ins and delegation were disabled. Other CLIs had native file tools. Research through Coupling use the Discovery timing rules. Later tasks were designed in response to earlier scores.
+
+All 944 grades were replayed using saved files. Only the historical Composer QL-077 result changed on replay. Nano reached its included allowance during QL-104. The saved submission counts as a miss. Its 36 unstarted tasks have no rows, score or cost. Shared 104 uses QL-001 through QL-104 for every configuration. Incomplete entries remain visible without a rank in other views.
+
 ## Accounting and scope
 
-[CSV](docs/results.csv) and [JSON](docs/results.json) include fresh, cached and output counts for each scored attempt. For Grok Build headless totals the input field excludes cache reads. For persisted Grok sessions, Vibe exports and Devin final metrics subtract cache reads from inclusive input. Sum all calls once, including tool rounds. All observed cache writes were zero. Reasoning is included in output. USD equivalent is (fresh × fresh rate + cached × cache rate + output × output rate) / 1,000,000. Use unrounded counts to aggregate.
+[CSV](docs/results.csv) and [JSON](docs/results.json) include fresh, cached and output counts when available. Grok QL-128 timed out without counters. Its usage and cost are unknown. For Grok Build headless totals the input field excludes cache reads. For persisted Grok sessions, Vibe exports and Devin final metrics subtract cache reads from inclusive input. Sum all calls once, including tool rounds. All observed cache writes were zero. Reasoning is included in output. USD equivalent is (fresh × fresh rate + cached × cache rate + output × output rate) / 1,000,000. Use unrounded counts to aggregate.
 
 | Configuration | Fresh | Cache read | Output |
 |---|---:|---:|---:|
@@ -72,5 +78,8 @@ timeout 900 devin --process-model in-process --model swe-2-1-medium \
 | [Composer 2.5](https://docs.grok.com/build/agents-window/models/cursor-composer-2-5) | 0.50 | 0.20 | 2.50 |
 | [Mistral 5 Nano](https://docs.mistral.ai/inference/pricing?currency=usd) | 0.105 | 0.0125 | 0.30 |
 | [SWE-2.1 Medium](https://docs.devin.ai/desktop/models) | 2 | 0.20 | 10 |
+| GPT-6.3 Astra · medium | 8 | 0.40 | 40 |
+| GPT-6.2 Sol · medium | 2 | 0.10 | 10 |
+| GPT-6 Luna · max | 0.10 | 0.01 | 0.50 |
 
-These are standard list-price estimates, excluding Fast and long-context adjustments. They do not measure actual bills. Tokens are provider-specific. The additional 70 tasks are held out. The leaderboard reports all four configurations on those tasks. Their inputs and tests remain private, so independent reproduction is limited to Baseline. A partial flag means recorded usage is a lower bound. The archived v0.1 score keeps the original timeout as a miss.
+These are standard list-price estimates, excluding Fast and long-context adjustments. They do not measure actual bills. Tokens are provider-specific. The additional 130 tasks are held out. The leaderboard reports available grades for all seven configurations. Their inputs and tests remain private, so independent reproduction is limited to Baseline. A partial flag means recorded usage is a lower bound. The archived v0.1 score keeps the original timeout as a miss.

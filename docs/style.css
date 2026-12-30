@@ -34,3 +34,20 @@
 .snap{margin:22px 0 10px;font-size:15px}
 .trace{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px}
 .trace div{display:grid;justify-items:start;gap:6px;padding:10px;background:#f4f8f8;border-radius:6px}
+
+.actions{align-items:flex-start;padding:12px 0}
+#tabs{flex-wrap:wrap;gap:2px 20px}
+#tabs button{height:36px}
+.download{flex-shrink:0;margin-top:6px}
+.na{color:var(--muted);font-style:italic}
+#board td:nth-child(2) small{display:block;color:var(--muted);margin-top:3px}
+#note{max-width:78ch}
+@media(min-width:651px){
+ #matrix :is(td,th):first-child{position:sticky;left:0;background:white;z-index:1;box-shadow:1px 0 var(--line)}
+ #matrix .task{width:215px}
+}
+@media(max-width:650px){
+ #tabs{gap:0 13px}
+ #board td:nth-child(2) small{font-size:10px}
+ #note{font-size:14px}
+}
