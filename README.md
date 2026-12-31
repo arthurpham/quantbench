@@ -2,7 +2,12 @@
 
 **[Open the interactive v0.2 leaderboard](https://www.arthurpham.com/quantbench/)** · [Reproduce the public baseline](REPRODUCE.md) · [Results CSV](docs/results.csv)
 
-Compare eight CLI configurations across 140 tasks. Six completed all 140. Mistral 5 Nano scored 93/104 before its allowance ran out. Claude Opus 5.6 medium passed 66/66 through Grok Build before reaching its allowance. **Shared 66** ranks eight configurations on the same tasks. **First 104** ranks seven configurations. Missing tasks are unscored. The ten Baseline tasks are publicly reproducible. The remaining 130 have public metrics and private tests.
+Compare eight CLI configurations across **150 tasks in 15 suites**. Six have a grade on every task. The 1,070 public grades include 104 submissions from Mistral 5 Nano and 66 from Claude Opus 5.6 medium through Grok Build. Missing results are unscored.
+
+[Dislocation](https://www.arthurpham.com/quantbench/?suite=Dislocation) adds QL-141 through QL-150. Astra passed all ten, Sol passed six and Luna passed one. Grok, Composer and SWE had no passes. All 60 published grades matched on replay. Select a task to see the outcome, token breakdown and API-equivalent cost for each attempt.
+
+[Shared 66](https://www.arthurpham.com/quantbench/?suite=Shared+66) compares all eight configurations on the same tasks. [First 104](https://www.arthurpham.com/quantbench/?suite=First+104) ranks seven configurations. [First 140](https://www.arthurpham.com/quantbench/?suite=First+140) preserves the previous comparison. The ten Baseline tasks are publicly reproducible. The remaining 140 have public metrics and private tests.
+
 [Browse v0.1](https://www.arthurpham.com/quantbench/v0.1/) for the original strict deadline scores.
 Version 0.2 regrades saved files and uses fresh 45-minute retries for interrupted attempts.
 [Scoring and time budgets](REPRODUCE.md#version-02) explain which attempts count.
@@ -30,6 +35,7 @@ without an AI account.
 | Spectral | QL-111–120 | Singular limits and spectral risk | Held out |
 | Resolution | QL-121–130 | Rare losses and interacting constraints | Held out |
 | Coupling | QL-131–140 | Interacting financial processes and controls | Held out |
+| [Dislocation](https://www.arthurpham.com/quantbench/?suite=Dislocation) | QL-141–150 | Rare settlement events, constrained decisions and nonlinear risk | Held out |
 
 Baseline and Advanced use the same class from
 [QuantLib 1.38](https://github.com/lballabio/QuantLib/tree/0eef52ee6f33c83d3bb92ffea093f94895aa5826).
@@ -101,6 +107,12 @@ cached input and output tokens and record the price schedule used. Count
 reasoning tokens only once when they are part of the output total. Identify
 missing usage explicitly. An API-equivalent estimate can differ from the
 amount charged under a subscription.
+
+## Check the leaderboard
+
+Run `python3 -Bm unittest test_leaderboard` to verify coverage, replay outcomes,
+token counts, list-price calculations and agreement between the CSV and JSON.
+This check uses only the public downloads and the Python standard library.
 
 ## Build the grader
 

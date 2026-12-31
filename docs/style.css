@@ -92,3 +92,27 @@
 .dot.offset:before,.dot.offset:after{content:"";position:absolute;left:50%;top:50%;background:var(--c);pointer-events:none}
 .dot.offset:before{width:calc(var(--line) - 11px);height:1px;transform-origin:left center;transform:rotate(var(--angle)) translateX(11px)}
 .dot.offset:after{width:7px;height:7px;border-radius:50%;transform:translate(calc(-50% - var(--dx)),calc(-50% - var(--dy)))}
+
+/* Distinguish benchmark ranges from individual ten-task suites. */
+#tabs{gap:5px 18px}
+#tabs button.cohort{background:#eff5f4;border:0;border-radius:7px;padding:0 11px;height:32px}
+#tabs button.cohort[aria-pressed=true]{color:white;background:var(--green)}
+#tabs .latest:after{content:"";display:inline-block;vertical-align:middle;width:7px;height:7px;margin-left:6px;border-radius:50%;background:#00a884}
+#matrix .stop{display:block;color:var(--muted);font:11px system-ui;margin-top:5px}
+@media(max-width:650px){
+ #tabs{gap:1px 12px}
+ #tabs button.cohort{height:32px;padding:0 7px;font-size:12px}
+ #matrix .stop{flex-basis:100%;margin-top:0;text-align:right}
+}
+
+@media(min-width:651px){
+ #matrix{table-layout:fixed;min-width:1050px}
+ #matrix :is(td,th){padding-inline:6px;font-size:13px;text-align:center}
+ #matrix th{white-space:normal;text-wrap:balance;font-size:12px}
+ #matrix :is(td,th):first-child{width:230px;text-align:left;padding-left:13px}
+ #matrix .task{width:210px}
+ #matrix .badge{padding-inline:6px;font-size:11px}
+ dialog{width:min(1240px,96vw)}
+ dialog :is(td,th){font-size:13px;padding-inline:8px}
+ dialog td:nth-child(3),dialog td:nth-child(4){font-weight:600}
+}

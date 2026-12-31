@@ -15,11 +15,50 @@ const styles=m=>'--c:'+meta[m][1]+';--tint:'+meta[m][2]
 const fmt=n=>n==null?'—':n.toLocaleString('en-US')
 const usd=n=>'$'+n.toFixed(5)
 const flag=r=>r.partial&&r.tokens!=null?'≥':''
-const badge=r=>'<span class="badge '+(r.status==='passed'?'':'miss')+'">'+({passed:'Pass',failed:'Fail',agent_timeout:'Timeout',compile_error:'Compile error',over_budget:'Over 2s',performance_timeout:'Run timeout',unstable:'Unstable',runtime_error:'Runtime error',no_submission:'No files'}[r.status])+'</span>'
+// Grok Build stopped before an edit. The unchanged starter failed the grader.
+const unchanged=r=>r.task==='QL-150'&&r.model==='Composer 2.5'&&r.stop==='cancelled'
+const badge=r=>'<span class="badge '+(r.status==='passed'?'':'miss')+'">'+(unchanged(r)?'No edit':{passed:'Pass',failed:'Fail',agent_timeout:'Timeout',compile_error:'Compile error',over_budget:'Over 2s',performance_timeout:'Run timeout',unstable:'Unstable',runtime_error:'Runtime error',no_submission:'No files'}[r.status])+'</span>'
 const models=Object.keys(meta)
-const cohorts=new Map([['All 140',140]])
-let shared
-let view='Results',data,scope='All 140',metric='Result',sort='score',dir=-1,active,groups
+const cohorts=new Map()
+let all, shared, suites, scope
+let view='Results',data,metric='Result',sort='score',dir=-1,active,groups
+function defineScopes(rows){
+ const byTask=new Map()
+ for(const row of rows){
+  if(!models.includes(row.model))throw Error('Unknown model')
+  if(!byTask.has(row.task))byTask.set(row.task,new Set())
+  const seen=byTask.get(row.task)
+  if(seen.has(row.model))throw Error('Duplicate grade')
+  seen.add(row.model)
+ }
+ const ids=[...byTask.keys()].sort()
+ const common=ids.filter(t=>byTask.get(t).size===models.length)
+ all='All '+ids.length
+ shared='Shared '+common.length
+ cohorts.set(all,new Set(ids))
+ cohorts.set(shared,new Set(common))
+ // Keep the historical cohorts stable even if a model has gaps in later suites.
+ for(const n of [104,140])cohorts.set('First '+n,new Set(ids.slice(0,n)))
+ suites=[...new Set(rows.map(row=>row.suite))]
+}
+function scopeTitle(){
+ if(scope===all)return 'All '+suites.length+' suites'
+ if(!cohorts.has(scope))return scope
+ const ids=[...cohorts.get(scope)]
+ if(!ids.every((t,i)=>Number(t.slice(3))===i+1))return scope
+ return scope+' · QL-001–'+ids.at(-1).slice(3)
+}
+function scopeFromUrl(){
+ const request=new URL(location.href).searchParams.get('suite')
+ return cohorts.has(request)||suites.includes(request)?request:all
+}
+function choose(next){
+ scope=next
+ $('query').value=''
+ $('miss').checked=false
+ for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.textContent===scope)
+ load()
+}
 function buttons(id,options,value,change){
  $(id).replaceChildren(...options.map(v=>{
  const b=document.createElement('button');b.textContent=v;b.setAttribute('aria-pressed',v===value)
@@ -31,7 +70,7 @@ function load(){
  active=models
  groups=new Map
  for(const row of data){
- if(cohorts.has(scope) ? Number(row.task.slice(3))>cohorts.get(scope) : row.suite!==scope)continue
+ if(cohorts.has(scope) ? !cohorts.get(scope).has(row.task) : row.suite!==scope)continue
  if(!groups.has(row.task))groups.set(row.task,[])
  groups.get(row.task).push(row)
  }
@@ -41,10 +80,14 @@ function load(){
   groups.set(t,ordered)
  }
  const shown=[...groups.values()].flat().filter(r=>!r.absent)
- const gaps=models.map(m=>[m,groups.size-shown.filter(r=>r.model===m).length]).filter(([,n])=>n)
- $('scope').textContent=scope==='All 140'?'All 14 suites':cohorts.has(scope)?scope+' · QL-001–'+String(cohorts.get(scope)).padStart(3,'0'):scope
- $('coverage').textContent=groups.size+' tasks  ·  '+models.length+' configurations  ·  '+shown.length+' grades'
- $('note').textContent=gaps.length ? 'Unscored tasks in this view — '+gaps.map(([m,n])=>m.split(' · ')[0]+' ('+n+')').join(', ')+'. Choose '+shared+' to rank all eight on the same tasks.' : 'All eight configurations attempted these tasks. Tied scores share a rank.'
+ const n=new Set(shown.map(r=>r.model)).size
+ const gaps=models.map(m=>[m,groups.size-shown.filter(r=>r.model===m).length]).filter(([,count])=>count)
+ $('scope').textContent=scopeTitle()
+ $('coverage').textContent=groups.size+' tasks  ·  '+n+' configurations  ·  '+fmt(shown.length)+' grades'
+ const missing=gaps.map(([m,count])=>m.split(' · ')[0]+' ('+count+')').join(', ')
+ $('note').textContent=gaps.length
+   ? 'Unscored tasks in this view — '+missing+'. Choose '+shared+' to rank all eight on the same tasks.'
+   : 'All eight configurations attempted these tasks. Tied scores share a rank.'
  board();matrix()
 }
 const seconds=n=>n==null?'—':n.toFixed(n<10?3:1)+' s'
@@ -74,7 +117,7 @@ function board(){
   if(k==='score')return pct(r.score,r.n)+' <small>('+r.score+'/'+r.n+')</small>'
   if(k==='speed')return seconds(r.speed)
   if(k==='target')return pct(r.target,r.targetCount)
-  return flag(r)+(['usd','cpp'].includes(k)?usd(r[k]):fmt(Math.round(r[k])))+'<span class="bar"><i style="width:'+100*r[k]/Math.max(...rows.map(r=>r[k]))+'%"></i></span>'
+  return flag(r)+(['usd','cpp'].includes(k)?usd(r[k]):fmt(Math.round(r[k])))+'<span class="bar"><i style="width:'+100*r[k]/(Math.max(...rows.map(r=>r[k]))||1)+'%"></i></span>'
  }
  $('board').tBodies[0].innerHTML=rows.map(r=>'<tr style="'+styles(r.model)+'"><td>'+(r.full?1+rows.filter(x=>x.full&&x.score>r.score).length:'—')+'</td><td><span class="model"><b>'+meta[r.model][0]+'</b>'+r.model+'</span>'+(!r.full?'<small>Unranked · '+r.n+'/'+groups.size+' attempted</small>':'')+'</td>'+Object.keys(cols).map(k=>'<td>'+cell(r,k)+'</td>').join('')+'</tr>').join('')
  $('fine').textContent=(view==='Results'?'Only complete entries rank. Totals cover attempted tasks. USD values are standard list-price estimates. ':'Agent time covers completed attempts. Usage per pass includes failed attempts. Scale and Extreme report a separate 10 s target. Discovery and later suites require a median ≤2 CPU seconds. ')+(rows.some(r=>r.partial)?'≥ marks incomplete usage.':'')
@@ -91,7 +134,7 @@ function matrix(){
  $('matrix').tBodies[0].innerHTML=rows.map(([t,a])=>{
  const k=metric==='Tokens'?'tokens':'usd'
  const max=Math.max(1,...a.map(r=>r[k]??0))
- return '<tr data-task="'+t+'"><td><button class="task"><span class="id">'+t+'</span>'+a[0].topic+'</button></td>'+a.map(r=>r.absent?'<td class="na">Unscored</td>':metric==='Result'?'<td>'+badge(r)+'</td>':r[k]==null?'<td class="na">Unknown</td>':'<td style="background:rgba(0,149,122,'+(.03+.19*r[k]/max)+')">'+flag(r)+(k==='tokens'?fmt(r.tokens):usd(r.usd))+'</td>').join('')+'</tr>'
+ return '<tr data-task="'+t+'"><td><button class="task"><span class="id">'+t+'</span>'+a[0].topic+'</button></td>'+a.map(r=>r.absent?'<td class="na">Unscored</td>':metric==='Result'?'<td>'+badge(r)+(r.suite==='Dislocation'&&!r.completed?'<small class="stop">'+(r.stop==='timeout'?'45 min limit':'Cancelled')+'</small>':'')+'</td>':r[k]==null?'<td class="na">Unknown</td>':'<td style="background:rgba(0,149,122,'+(.03+.19*r[k]/max)+')">'+flag(r)+(k==='tokens'?fmt(r.tokens):usd(r.usd))+'</td>').join('')+'</tr>'
  }).join('')||'<tr><td colspan="9">No matching tasks. Try clearing the search or the misses filter.</td></tr>'
  labelCells($('matrix'))
 }
@@ -100,7 +143,20 @@ $('matrix').onclick=e=>{
  if(!t)return
  const group=groups.get(t)
  const a=group.filter(r=>!r.absent)
- $('detail').innerHTML='<div class="eyebrow id">'+t+' · '+a[0].suite+'</div><h2>'+a[0].topic+'</h2><div class="scroll"><table><thead><tr><th>Model</th><th>Outcome</th><th>Agent</th><th>'+(t>='QL-071'?'CPU median':'Run median')+'</th><th>Calls</th><th>Fresh</th><th>Cache read</th><th>Cache write</th><th>Output</th><th>Tokens</th><th>USD equiv.</th></tr></thead><tbody>'+a.map(r=>'<tr><td>'+r.model+'</td><td>'+badge(r)+'</td><td>'+seconds(r.seconds)+'</td><td>'+seconds(r.execution_seconds)+'</td>'+['calls','fresh','cached','cache_write','output','tokens'].map(k=>'<td>'+flag(r)+fmt(r[k])+'</td>').join('')+'<td>'+(r.usd==null?'—':flag(r)+'$'+r.usd.toFixed(9))+'</td></tr>').join('')+'</tbody></table></div><p class="small">'+(a.some(r=>r.partial)?'≥ Recorded usage only. ':'')+a.filter(r=>r.retry).map(r=>r.original==null?r.model+' · Clean retry after interruption. Usage covers the scored attempt only.':r.model+' · 45-minute retry ('+r.stop+'). Original files graded '+r.original.replaceAll('_',' ')+'.').join(' ')+'</p>'
+ const fields=['Model','Outcome','Tokens','USD equiv.','Agent',t>='QL-071'?'CPU median':'Run median','Calls','Fresh','Cache read','Cache write','Output']
+ const details=a.map(r=>{
+  const cost=r.usd==null?'—':flag(r)+'$'+r.usd.toFixed(9)
+  const cells=[r.model,badge(r),flag(r)+fmt(r.tokens),cost,seconds(r.seconds),seconds(r.execution_seconds),
+    ...['calls','fresh','cached','cache_write','output'].map(k=>flag(r)+fmt(r[k]))]
+  return '<tr>'+cells.map(value=>'<td>'+value+'</td>').join('')+'</tr>'
+ }).join('')
+ const retries=a.filter(r=>r.retry).map(r=>r.original==null
+  ? r.model+' · Clean retry after interruption. Usage covers the scored attempt only.'
+  : r.model+' · 45-minute retry ('+r.stop+'). Original files graded '+r.original.replaceAll('_',' ')+'.').join(' ')
+ $('detail').innerHTML='<div class="eyebrow id">'+t+' · '+a[0].suite+'</div><h2>'+a[0].topic+'</h2>'+
+  '<div class="scroll"><table><thead><tr>'+fields.map(k=>'<th>'+k+'</th>').join('')+
+  '</tr></thead><tbody>'+details+'</tbody></table></div><p class="small">'+
+  (a.some(r=>r.partial)?'≥ Recorded usage only. ':'')+retries+'</p>'
  for(const r of group.filter(r=>r.absent))$('detail').insertAdjacentHTML('beforeend','<p>'+r.model+' · No published grade or usage.</p>')
  for(const r of a.filter(r=>r.tokens==null))$('detail').insertAdjacentHTML('beforeend','<p>'+r.model+' timed out without usage counters. Its totals are lower bounds.</p>')
  if(t>='QL-071'){
@@ -108,7 +164,7 @@ $('matrix').onclick=e=>{
   $('detail').insertAdjacentHTML('beforeend','<p class="small">This suite requires a median of at most 2 CPU seconds. The ranking uses the original grade. '+(changed.length?changed.map(r=>r.model+' changed on replay to '+badge({status:r.replay})+' ('+seconds(r.replay_seconds)+').').join(' '):'All grades matched on replay.')+'</p>')
  }
  for(const r of a.filter(r=>!r.completed&&!r.retry))
-  $('detail').insertAdjacentHTML('beforeend','<p class="small">'+r.model+' · CLI '+r.stop.replaceAll('_',' ')+'. Saved code graded.</p>')
+  $('detail').insertAdjacentHTML('beforeend','<p class="small">'+r.model+' · CLI '+r.stop.replaceAll('_',' ')+'. '+(unchanged(r)?'The unchanged starter failed the grader.':'Saved code graded.')+'</p>')
  labelCells($('detail').querySelector('table'))
  for(const r of a.filter(r=>r.model==='SWE-2.1 Medium'&&r.checkpoints)){
   const cells=Object.entries(r.checkpoints).map(([n,status])=>'<div><small>'+n+' min</small>'+badge({status})+'</div>').join('')
@@ -280,14 +336,30 @@ const charts = (() => {
 
 surface()
 $('rates').innerHTML='Fresh / cache read / output<br>'+models.map(m=>'<a href="'+meta[m][4]+'">'+m+'</a> '+meta[m][3]).join('<br>')
-fetch('./results.json?v=opus66').then(r=>r.json()).then(rows=>{
+fetch('./results.json?v=dislocation150').then(r=>{
+ if(!r.ok)throw Error('Missing results')
+ return r.json()
+}).then(rows=>{
  data=rows
- const sizes=models.map(m=>rows.filter(r=>r.model===m).length)
- const common=Math.min(...sizes)
- shared='Shared '+common
- cohorts.set(shared,common)
- for(const n of new Set(sizes))if(n>common&&n<140)cohorts.set('First '+n,n)
- buttons('tabs',[...cohorts.keys(),...new Set(rows.map(x=>x.suite))],scope,v=>{scope=v;$('query').value='';$('miss').checked=false;load()})
+ defineScopes(rows)
+ scope=scopeFromUrl()
+ buttons('tabs',[...cohorts.keys(),...suites],scope,next=>{
+  if(next===scope)return
+  const url=new URL(location.href)
+  if(next===all)url.searchParams.delete('suite')
+  else url.searchParams.set('suite',next)
+  url.hash=''
+  history.pushState(null,'',url)
+  choose(next)
+ })
+ for(const b of $('tabs').children){
+  if(cohorts.has(b.textContent))b.classList.add('cohort')
+  if(b.textContent==='Dislocation')b.classList.add('latest')
+ }
+ window.addEventListener('popstate',()=>{
+  const next=scopeFromUrl()
+  if(next!==scope)choose(next)
+ })
  buttons('views',['Results','Efficiency'],view,v=>{view=v;sort='score';dir=-1;board()})
  buttons('metrics',['Result','Tokens','API cost'],metric,v=>{metric=v;matrix()})
  $('query').oninput=matrix;$('miss').onchange=matrix;load()

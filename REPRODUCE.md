@@ -64,15 +64,21 @@ timeout 900 devin --process-model in-process --model swe-2-1-medium \
 
 ### Additional v0.2 runs
 
-Codex CLI 0.177.4 used subscription login with `gpt-6.3-astra` medium, `gpt-6.2-sol` medium and `gpt-6-luna` max. Each fresh 2,700-second attempt received the starter files inline and could edit via patches. Shell, search, plug-ins and delegation were disabled. Other CLIs had native file tools. Research through Coupling use the Discovery timing rules. Later tasks were designed in response to earlier scores.
+Codex CLI 0.177.4 used subscription login with `gpt-6.3-astra` medium, `gpt-6.2-sol` medium and `gpt-6-luna` max. Each fresh 2,700-second attempt received the starter files inline and could edit via patches. Shell, search, plug-ins and delegation were disabled. Other CLIs had native file tools. Research through Dislocation use the Discovery timing rules. Later tasks were designed in response to earlier scores.
 
-All 944 earlier grades were replayed using saved files. Only the historical Composer QL-077 result changed on replay. Nano reached its included allowance during QL-104. The saved submission counts as a miss. Its 36 unstarted tasks have no rows, score or cost. Shared 66 ranks all eight configurations on QL-001 through QL-066. First 104 ranks the seven configurations that completed QL-001 through QL-104. Incomplete entries remain visible without a rank in other views.
+The public release contains 1,070 grades across 150 tasks. Every submission was replayed using the saved files. Only the historical Composer QL-077 result changed on replay. Nano reached its included allowance during QL-104. The saved submission counts as a miss. Its 46 unstarted tasks have no rows, score or cost. Shared 66 ranks all eight configurations on QL-001 through QL-066. First 104 ranks the seven configurations with grades on QL-001 through QL-104. First 140 reproduces the previous 1,010-grade comparison. Incomplete entries remain visible without a rank in other views.
 
 ### Claude Opus 5.6 medium
 
 Use the Grok Build command above with `model=claude-opus-5-6`, a 2700-second timeout and `--reasoning-effort medium` immediately before `--model`. Both the headless output and session ledger must identify only this model and agree on calls and token counts.
 
-The 66 graded submissions passed replay. QL-008 restarted from clean files after an interruption. The first attempt had no final counters or grade. Totals include only scored attempts. The Opus allowance stopped the run at QL-067 before submission. QL-067 through QL-140 remain unscored.
+The 66 graded submissions passed replay. QL-008 restarted from clean files after an interruption. The first attempt had no final counters or grade. Totals include only scored attempts. The Opus allowance stopped the run at QL-067 before submission. QL-067 through QL-150 remain unscored for this configuration.
+
+### Dislocation
+
+[QL-141 through QL-150](https://www.arthurpham.com/quantbench/?suite=Dislocation) add 60 published grades across six configurations. All matched on replay. The task explorer reports the original grades. All submissions use the same 45-minute generation budget and Discovery execution limits. The two-second median CPU target and the hard execution cutoffs apply to submitted programs.
+
+Seven SWE attempts reached the generation deadline. Their saved files were graded and their usage is a lower bound. Grok Build cancelled three Composer attempts on QL-143, QL-145 and QL-150. The last retained the original starter. The explorer labels that numerical failure “No edit”. Grok QL-141 restarted after a host interruption. Only the scored attempt has final usage counters. Grok QL-144 passed the numerical checks but exceeded the median CPU target.
 
 ## Accounting and scope
 
@@ -89,4 +95,4 @@ The 66 graded submissions passed replay. QL-008 restarted from clean files after
 | GPT-6.2 Sol · medium | 2 | 0.10 | 10 |
 | GPT-6 Luna · max | 0.10 | 0.01 | 0.50 |
 
-These are standard list-price estimates, excluding Fast and long-context adjustments. They do not measure actual bills. Tokens are provider-specific. The additional 130 tasks are held out. The leaderboard reports available grades for all eight configurations. Their inputs and tests remain private, so independent reproduction is limited to Baseline. A partial flag means recorded usage is a lower bound. The archived v0.1 score keeps the original timeout as a miss.
+These are standard list-price estimates, excluding Fast and long-context adjustments. They do not measure actual bills. Tokens are provider-specific. The additional 140 tasks are held out. The leaderboard reports available grades for all eight configurations. Their inputs and tests remain private, so independent reproduction is limited to Baseline. A partial flag means recorded usage is a lower bound. The archived v0.1 score keeps the original timeout as a miss.
