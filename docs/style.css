@@ -107,7 +107,7 @@
 
 @media(min-width:651px){
  #matrix{table-layout:fixed;min-width:1050px}
- #matrix :is(td,th){padding-inline:6px;font-size:13px;text-align:center}
+ #matrix :is(td,th){padding-inline:4px;font-size:12px;text-align:center}
  #matrix th{white-space:normal;text-wrap:balance;font-size:12px}
  #matrix :is(td,th):first-child{width:230px;text-align:left;padding-left:13px}
  #matrix .task{width:210px}

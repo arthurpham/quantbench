@@ -66,7 +66,7 @@ timeout 900 devin --process-model in-process --model swe-2-1-medium \
 
 Codex CLI 0.177.4 used subscription login with `gpt-6.3-astra` medium, `gpt-6.2-sol` medium and `gpt-6-luna` max. Each fresh 2,700-second attempt received the starter files inline and could edit via patches. Shell, search, plug-ins and delegation were disabled. Other CLIs had native file tools. Research through Dislocation use the Discovery timing rules. Later tasks were designed in response to earlier scores.
 
-The public release contains 1,070 grades across 150 tasks. Every submission was replayed using the saved files. Only the historical Composer QL-077 result changed on replay. Nano reached its included allowance during QL-104. The saved submission counts as a miss. Its 46 unstarted tasks have no rows, score or cost. Shared 66 ranks all eight configurations on QL-001 through QL-066. First 104 ranks the seven configurations with grades on QL-001 through QL-104. First 140 reproduces the previous 1,010-grade comparison. Incomplete entries remain visible without a rank in other views.
+The public release contains 1,116 grades across 150 tasks. Every submission was replayed using the saved files. Only the historical Composer QL-077 result changed on replay. Nano reached its included allowance during QL-104. The saved submission counts as a miss. After the allowance reset, Vibe 3.2.9 resumed at QL-105 with `--model mistral-5-0-nano --thinking high` and the original read and edit tools. The first 104 grades used the same high setting. QL-120 and QL-148 reached the deadline. Tokens and costs include completed calls through the last recorded Vibe counters. The unfinished calls make those totals lower bounds. Shared 66 ranks all eight configurations on QL-001 through QL-066. First 104 ranks the seven configurations with grades on QL-001 through QL-104. First 140 covers the first 14 suites. Incomplete entries remain visible without a rank in other views.
 
 ### Claude Opus 5.6 medium
 
@@ -76,9 +76,9 @@ The 66 graded submissions passed replay. QL-008 restarted from clean files after
 
 ### Dislocation
 
-[QL-141 through QL-150](https://www.arthurpham.com/quantbench/?suite=Dislocation) add 60 published grades across six configurations. All matched on replay. The task explorer reports the original grades. All submissions use the same 45-minute generation budget and Discovery execution limits. The two-second median CPU target and the hard execution cutoffs apply to submitted programs.
+[QL-141 through QL-150](https://www.arthurpham.com/quantbench/?suite=Dislocation) add 70 published grades across seven configurations. All matched on replay. The task explorer reports the original grades. All submissions use the same 45-minute generation budget and Discovery execution limits. The two-second median CPU target and the hard execution cutoffs apply to submitted programs.
 
-Seven SWE attempts reached the generation deadline. Their saved files were graded and their usage is a lower bound. Grok Build cancelled three Composer attempts on QL-143, QL-145 and QL-150. The last retained the original starter. The explorer labels that numerical failure “No edit”. Grok QL-141 restarted after a host interruption. Only the scored attempt has final usage counters. Grok QL-144 passed the numerical checks but exceeded the median CPU target.
+Seven SWE attempts and one Nano attempt reached the generation deadline. Their saved files were graded and their usage is a lower bound. Grok Build cancelled three Composer attempts on QL-143, QL-145 and QL-150. The last retained the original starter. The explorer labels that numerical failure “No edit”. Grok QL-141 restarted after a host interruption. Only the scored attempt has final usage counters. Grok QL-144 passed the numerical checks but exceeded the median CPU target.
 
 ## Accounting and scope
 

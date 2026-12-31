@@ -20,7 +20,7 @@ RATES = {
     "Composer 2.5": (0.5, 0.2, 0, 2.5),
     "Grok 4.7": (2, 0.5, 0, 6),
 }
-LIMITS = {"Claude Opus 5.6 · medium": 66, "Mistral 5 Nano": 104}
+LIMITS = {"Claude Opus 5.6 · medium": 66}
 
 
 class LeaderboardTests(TestCase):
@@ -33,7 +33,7 @@ class LeaderboardTests(TestCase):
             (m, f"QL-{n:03d}") for m in RATES for n in range(1, LIMITS.get(m, 150) + 1)
         }
         keys = [(r["model"], r["task"]) for r in self.rows]
-        self.assertEqual(len(keys), 1070)
+        self.assertEqual(len(keys), 1116)
         self.assertEqual(len(keys), len(set(keys)))
         self.assertEqual(set(keys), expected)
         suites = defaultdict(set)
@@ -48,12 +48,12 @@ class LeaderboardTests(TestCase):
         self.assertEqual(suites["Dislocation"], {f"QL-{i}" for i in range(141, 151)})
 
     def test_history(self):
-        old = [r for r in self.rows if r["task"] <= "QL-140"]
-        self.assertEqual(len(old), 1010)
+        old = self.rows[:1070]
+        self.assertEqual(len(old), 1070)
         raw = (json.dumps(old, indent=2, allow_nan=False) + "\n").encode()
         self.assertEqual(
             sha256(raw).hexdigest(),
-            "973cbc96b3cfe803bb7c771591974de9cb7ac7cbf8b5451337cca705646a57fd",
+            "b5c1ee5e2c5f632ffc93cc838e5328147f2cf4d203205352c84afbc507f35102",
         )
         self.assertEqual(
             [(r["model"], r["task"]) for r in self.rows if r["status"] != r["replay"]],
@@ -62,10 +62,10 @@ class LeaderboardTests(TestCase):
 
     def test_dislocation(self):
         new = [r for r in self.rows if r["suite"] == "Dislocation"]
-        self.assertEqual(len(new), 60)
+        self.assertEqual(len(new), 70)
         self.assertEqual(
             Counter(r["stop"] for r in new),
-            {"completed": 50, "timeout": 7, "cancelled": 3},
+            {"completed": 59, "timeout": 8, "cancelled": 3},
         )
         self.assertEqual(
             Counter(r["model"] for r in new if r["status"] == "passed"),
@@ -73,6 +73,7 @@ class LeaderboardTests(TestCase):
                 "GPT-6.3 Astra · medium": 10,
                 "GPT-6.2 Sol · medium": 6,
                 "GPT-6 Luna · max": 1,
+                "Mistral 5 Nano": 1,
             },
         )
         self.assertEqual(
@@ -85,6 +86,12 @@ class LeaderboardTests(TestCase):
             self.assertEqual(r["completed"], r["stop"] == "completed")
             self.assertEqual(r["partial"], r["stop"] == "timeout")
             self.assertTrue(0 <= r["seconds"] <= 2700)
+
+    def test_nano(self):
+        rows = [r for r in self.rows if r["model"] == "Mistral 5 Nano"]
+        self.assertEqual(sum(r["status"] == "passed" for r in rows), 101)
+        self.assertEqual(sum(r["tokens"] for r in rows), 467506948)
+        self.assertEqual([r["task"] for r in rows if r["partial"]], ["QL-120", "QL-148"])
 
     def test_counters(self):
         missing = []

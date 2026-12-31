@@ -18,6 +18,7 @@ const flag=r=>r.partial&&r.tokens!=null?'≥':''
 // Grok Build stopped before an edit. The unchanged starter failed the grader.
 const unchanged=r=>r.task==='QL-150'&&r.model==='Composer 2.5'&&r.stop==='cancelled'
 const badge=r=>'<span class="badge '+(r.status==='passed'?'':'miss')+'">'+(unchanged(r)?'No edit':{passed:'Pass',failed:'Fail',agent_timeout:'Timeout',compile_error:'Compile error',over_budget:'Over 2s',performance_timeout:'Run timeout',unstable:'Unstable',runtime_error:'Runtime error',no_submission:'No files'}[r.status])+'</span>'
+const display=m=>m.startsWith('Mistral 5 ')?m+' · high':m
 const models=Object.keys(meta)
 const cohorts=new Map()
 let all, shared, suites, scope
@@ -119,7 +120,7 @@ function board(){
   if(k==='target')return pct(r.target,r.targetCount)
   return flag(r)+(['usd','cpp'].includes(k)?usd(r[k]):fmt(Math.round(r[k])))+'<span class="bar"><i style="width:'+100*r[k]/(Math.max(...rows.map(r=>r[k]))||1)+'%"></i></span>'
  }
- $('board').tBodies[0].innerHTML=rows.map(r=>'<tr style="'+styles(r.model)+'"><td>'+(r.full?1+rows.filter(x=>x.full&&x.score>r.score).length:'—')+'</td><td><span class="model"><b>'+meta[r.model][0]+'</b>'+r.model+'</span>'+(!r.full?'<small>Unranked · '+r.n+'/'+groups.size+' attempted</small>':'')+'</td>'+Object.keys(cols).map(k=>'<td>'+cell(r,k)+'</td>').join('')+'</tr>').join('')
+ $('board').tBodies[0].innerHTML=rows.map(r=>'<tr style="'+styles(r.model)+'"><td>'+(r.full?1+rows.filter(x=>x.full&&x.score>r.score).length:'—')+'</td><td><span class="model"><b>'+meta[r.model][0]+'</b>'+display(r.model)+'</span>'+(!r.full?'<small>Unranked · '+r.n+'/'+groups.size+' attempted</small>':'')+'</td>'+Object.keys(cols).map(k=>'<td>'+cell(r,k)+'</td>').join('')+'</tr>').join('')
  $('fine').textContent=(view==='Results'?'Only complete entries rank. Totals cover attempted tasks. USD values are standard list-price estimates. ':'Agent time covers completed attempts. Usage per pass includes failed attempts. Scale and Extreme report a separate 10 s target. Discovery and later suites require a median ≤2 CPU seconds. ')+(rows.some(r=>r.partial)?'≥ marks incomplete usage.':'')
 }
 function labelCells(table){
@@ -130,7 +131,7 @@ function labelCells(table){
 function matrix(){
  let rows=[...groups].filter(([t,a])=>(t+' '+a[0].topic).toLowerCase().includes($('query').value.trim().toLowerCase())&&(!$('miss').checked||a.some(r=>!r.absent&&r.status!=='passed')))
  $('count').textContent=rows.length+' of '+groups.size+' tasks'
- $('matrix').tHead.innerHTML='<tr><th>Task</th>'+active.map(m=>'<th>'+m+'</th>').join('')+'</tr>'
+ $('matrix').tHead.innerHTML='<tr><th>Task</th>'+active.map(m=>'<th>'+display(m)+'</th>').join('')+'</tr>'
  $('matrix').tBodies[0].innerHTML=rows.map(([t,a])=>{
  const k=metric==='Tokens'?'tokens':'usd'
  const max=Math.max(1,...a.map(r=>r[k]??0))
@@ -146,7 +147,7 @@ $('matrix').onclick=e=>{
  const fields=['Model','Outcome','Tokens','USD equiv.','Agent',t>='QL-071'?'CPU median':'Run median','Calls','Fresh','Cache read','Cache write','Output']
  const details=a.map(r=>{
   const cost=r.usd==null?'—':flag(r)+'$'+r.usd.toFixed(9)
-  const cells=[r.model,badge(r),flag(r)+fmt(r.tokens),cost,seconds(r.seconds),seconds(r.execution_seconds),
+  const cells=[display(r.model),badge(r),flag(r)+fmt(r.tokens),cost,seconds(r.seconds),seconds(r.execution_seconds),
     ...['calls','fresh','cached','cache_write','output'].map(k=>flag(r)+fmt(r[k]))]
   return '<tr>'+cells.map(value=>'<td>'+value+'</td>').join('')+'</tr>'
  }).join('')
@@ -336,7 +337,7 @@ const charts = (() => {
 
 surface()
 $('rates').innerHTML='Fresh / cache read / output<br>'+models.map(m=>'<a href="'+meta[m][4]+'">'+m+'</a> '+meta[m][3]).join('<br>')
-fetch('./results.json?v=dislocation150').then(r=>{
+fetch('./results.json?v=nanohigh150').then(r=>{
  if(!r.ok)throw Error('Missing results')
  return r.json()
 }).then(rows=>{
