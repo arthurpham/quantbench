@@ -1,0 +1,151 @@
+task,suite,topic,nano_status,nano_tokens,nano_usd,nano_partial,nano_seconds,nano_stop,nano_retry,nano_replay,flash_status,flash_tokens,flash_usd,flash_partial,flash_seconds,flash_stop,flash_retry,flash_replay
+QL-001,Baseline,Value,passed,148781,0.00842588,False,59.367,completed,False,passed,passed,100528,0.00660567,False,29.222,completed,False,passed
+QL-002,Baseline,Spot delta,passed,225966,0.014035455,False,100.937,completed,False,passed,passed,133686,0.00912131,False,54.173,completed,False,passed
+QL-003,Baseline,Forward delta,passed,91536,0.00341409,False,28.623,completed,False,passed,passed,129622,0.00722034,False,39.391,completed,False,passed
+QL-004,Baseline,Spot gamma,passed,184982,0.00723547,False,52.237,completed,False,passed,passed,173435,0.01739984,False,123.118,completed,False,passed
+QL-005,Baseline,Forward gamma,passed,148404,0.006500105,False,57.936,completed,False,passed,passed,166307,0.01211007,False,79.678,completed,False,passed
+QL-006,Baseline,Vega,passed,176441,0.00767792,False,50.449,completed,False,passed,passed,112670,0.00722527,False,42.348,completed,False,passed
+QL-007,Baseline,Rho,passed,127741,0.005096405,False,36.657,completed,False,passed,passed,186378,0.01964546,False,164.162,completed,False,passed
+QL-008,Baseline,Dividend rho,passed,132171,0.00609022,False,45.164,completed,False,passed,passed,143845,0.01195931,False,75.318,completed,False,passed
+QL-009,Baseline,Strike sensitivity,passed,82701,0.003425395,False,24.56,completed,False,passed,passed,147428,0.01425029,False,108.297,completed,False,passed
+QL-010,Baseline,Strike gamma,passed,157248,0.00579377,False,34.687,completed,False,passed,passed,201719,0.0140054,False,81.771,completed,False,passed
+QL-011,Advanced,Cash digital,passed,207193,0.007270105,False,47.251,completed,False,passed,passed,308100,0.03962104,False,313.993,completed,False,passed
+QL-012,Advanced,Asset digital,passed,415413,0.02305052,False,143.228,completed,False,passed,passed,612480,0.05858021,False,343.155,completed,False,passed
+QL-013,Advanced,Gap option,compile_error,609662,0.030625175,False,258.662,completed,False,compile_error,passed,742549,0.0759908,False,487.896,completed,False,passed
+QL-014,Advanced,Time decay,passed,323282,0.022877365,False,170.355,completed,False,passed,passed,643048,0.06003437,False,374.269,completed,False,passed
+QL-015,Advanced,Deltas,passed,613311,0.036018375,False,236.172,completed,False,passed,passed,331448,0.02977,False,214.204,completed,False,passed
+QL-016,Advanced,Gammas,passed,439445,0.025635465,False,152.727,completed,False,passed,passed,676206,0.05579672,False,331.429,completed,False,passed
+QL-017,Advanced,Vega,passed,336014,0.02093367,False,146.65,completed,False,passed,passed,340152,0.061797,False,396.412,completed,False,passed
+QL-018,Advanced,Rate sensitivities,passed,503486,0.02401878,False,213.784,completed,False,passed,passed,266833,0.03347741,False,216.286,completed,False,passed
+QL-019,Advanced,Strike derivatives,passed,957995,0.0424573,False,293.106,completed,False,passed,passed,693826,0.04793935,False,270.515,completed,False,passed
+QL-020,Advanced,Probabilities,passed,706203,0.041105675,False,261.081,completed,False,passed,passed,768535,0.08566715,False,504.927,completed,False,passed
+QL-021,Expert,One-touch rebate and payment time,passed,758581,0.048329465,False,365.755,completed,False,passed,failed,7063205,0.36386863,False,1758.753,completed,False,failed
+QL-022,Expert,Jump-diffusion Fourier hedges,passed,7020919,0.170832335,False,832.697,completed,False,passed,passed,2126109,0.15863482,False,797.594,completed,False,passed
+QL-023,Expert,Credit calibration and wrong-way exposure,passed,648726,0.032572325,False,213.879,completed,False,passed,passed,1262791,0.0934398,False,628.156,completed,False,passed
+QL-024,Expert,Displaced Black IV and risk,passed,3306003,0.095281065,False,643.377,completed,False,passed,passed,1384691,0.11876023,False,760.166,completed,False,passed
+QL-025,Expert,Binary implied volatility branches,passed,1125719,0.052978705,False,373.942,completed,False,passed,passed,887647,0.10541327,False,756.888,completed,False,passed
+QL-026,Expert,Asian call with a geometric control,passed,299445,0.015837445,False,134.402,completed,False,passed,passed,296039,0.04125727,False,253.329,completed,False,passed
+QL-027,Expert,Quanto and floating FX hedges,passed,264032,0.021001145,False,153.002,completed,False,passed,passed,567186,0.05873103,False,351.546,completed,False,passed
+QL-028,Expert,Continuously monitored barrier risk,passed,404198,0.015577795,False,120.715,completed,False,passed,passed,1012405,0.08894616,False,514.133,completed,False,passed
+QL-029,Expert,Irregular swap curve and bucket DV01,passed,307054,0.01892797,False,163.182,completed,False,passed,passed,361780,0.03871047,False,235.537,completed,False,passed
+QL-030,Expert,OIS-discounted projection curve and swap risk,passed,392844,0.01940054,False,131.573,completed,False,passed,passed,963114,0.09592941,False,484.741,completed,False,passed
+QL-031,Frontier,Bermudan exercise across cash dividends,passed,405934,0.039994995,False,277.261,completed,False,passed,passed,2911489,0.18793056,False,770.448,completed,False,passed
+QL-032,Frontier,Heston Fourier prices and initial variance hedge,passed,6228985,0.15212353,False,696.796,completed,False,passed,passed,3071687,0.19979163,False,805.667,completed,False,passed
+QL-033,Frontier,Bespoke tranche loss and hazard risk,passed,652351,0.034496235,False,222.456,completed,False,passed,passed,1588535,0.10929584,False,443.247,completed,False,passed
+QL-034,Frontier,Premium-adjusted FX smile and broker risk,passed,147794,0.01730461,False,114.052,completed,False,passed,passed,246955,0.06120309,False,333.183,completed,False,passed
+QL-035,Frontier,Overnight observation shifts and published fixings,passed,131786,0.01477511,False,106.074,completed,False,passed,passed,161082,0.01808353,False,109.43,completed,False,passed
+QL-036,Frontier,"Joint discount, projection and basis quote risk",passed,1175127,0.05010314,False,259.897,completed,False,passed,passed,886021,0.09474301,False,431.023,completed,False,passed
+QL-037,Frontier,Cross-fitted Bermudan exercise policy,passed,129045,0.011427025,False,90.703,completed,False,passed,passed,111111,0.01789642,False,116.953,completed,False,passed
+QL-038,Frontier,Minimum-change arbitrage repair,passed,888280,0.040707875,False,247.36,completed,False,passed,passed,2881866,0.19465176,False,819.696,completed,False,passed
+QL-039,Frontier,Collateral settlement and FX closeout,failed,246016,0.01541875,False,118.51,completed,False,failed,passed,223894,0.05530872,False,289.781,completed,False,passed
+QL-040,Frontier,Two-asset memory autocall with knock-in,passed,317565,0.011934785,False,67.904,completed,False,passed,passed,147695,0.01957188,False,127.957,completed,False,passed
+QL-041,Challenge,Delayed collateral substitution and bilateral gap risk,passed,364494,0.014647675,False,115.863,completed,False,passed,passed,763874,0.06714385,False,280.811,completed,False,passed
+QL-042,Challenge,Soft-call convertible with reset and two-period notice,passed,371268,0.02169095,False,165.656,completed,False,passed,passed,293536,0.05895806,False,260.734,completed,False,passed
+QL-043,Challenge,"Coverage triggers, delayed recoveries and capitalized coupons",passed,168418,0.011093205,False,74.088,completed,False,passed,passed,338041,0.04488449,False,184.672,completed,False,passed
+QL-044,Challenge,Nonuniform obstacle PDE with cash jumps and a knock-out,passed,477469,0.033928555,False,222.578,completed,False,passed,passed,359082,0.05064886,False,220.355,completed,False,passed
+QL-045,Challenge,Entropy calibration and mixed quote derivatives,passed,949430,0.0434535,False,251.002,completed,False,passed,passed,923639,0.07100536,False,253.261,completed,False,passed
+QL-046,Challenge,Moving double barriers and first-exit time rebates,passed,2503051,0.0811762,False,450.99,completed,False,passed,passed,2437259,0.16280893,False,588.848,completed,False,passed
+QL-047,Challenge,Two mandates with minimum trades and a shared turnover budget,passed,302455,0.02412324,False,160.361,completed,False,passed,passed,385065,0.04778895,False,196.458,completed,False,passed
+QL-048,Challenge,Hidden-liquidity execution under nested tail risk,passed,539832,0.025308515,False,145.917,completed,False,passed,passed,552760,0.06196417,False,284.873,completed,False,passed
+QL-049,Challenge,Continuous rating migration with a permanent write-down,passed,1242896,0.061423445,False,359.435,completed,False,passed,passed,316796,0.03824658,False,149.1,completed,False,passed
+QL-050,Challenge,Sharp Bermudan bounds under a calibrated martingale law,passed,509661,0.03616099,False,232.811,completed,False,passed,passed,568543,0.07120317,False,341.341,completed,False,passed
+QL-051,Scale,Atomic tail liquidation,passed,433684,0.019684925,False,160.345,completed,False,passed,passed,519456,0.06715745,False,300.616,completed,False,passed
+QL-052,Scale,Drawdown with delayed settlement,passed,719957,0.033811715,False,223.999,completed,False,passed,passed,286712,0.05686065,False,261.734,completed,False,passed
+QL-053,Scale,First margin liquidation,passed,350466,0.01340288,False,88.907,completed,False,passed,passed,429916,0.05514586,False,275.409,completed,False,passed
+QL-054,Scale,Switching with a settlement lock,passed,646775,0.03690068,False,254.789,completed,False,passed,passed,607233,0.07842802,False,430.174,completed,False,passed
+QL-055,Scale,Endogenous strike call spread,passed,605868,0.03640393,False,234.996,completed,False,passed,passed,1156114,0.09816487,False,482.987,completed,False,passed
+QL-056,Scale,Volume reversal risk,passed,691847,0.069809505,False,481.953,completed,False,passed,passed,3331722,0.23067345,False,925.317,completed,False,passed
+QL-057,Scale,Latest counterparty exposure,passed,2018043,0.08500277,False,530.385,completed,False,passed,passed,1749754,0.12912905,False,589.12,completed,False,passed
+QL-058,Scale,Weighted dispersion reserve,passed,2147802,0.106508805,False,701.397,completed,False,passed,failed,2782514,0.21353658,False,879.069,completed,False,failed
+QL-059,Scale,Collateral account with daily caps,passed,372785,0.024413595,False,234.402,completed,False,passed,passed,600337,0.07730193,False,364.901,completed,False,passed
+QL-060,Scale,Liquidity stress band,passed,551150,0.03189949,False,222.08,completed,False,passed,passed,1852125,0.13559881,False,598.171,completed,False,passed
+QL-061,Extreme,American exercise bands in negative carry,passed,552737,0.02136821,False,132.016,completed,False,passed,passed,607086,0.04505631,False,177.577,completed,False,passed
+QL-062,Extreme,Overnight future repricing and dependency tracking,passed,445682,0.018931635,False,148.029,completed,False,passed,passed,511732,0.03935165,False,159.388,completed,False,passed
+QL-063,Extreme,Joint Gaussian rate and integral at zero reversion,passed,780658,0.032356935,False,189.31,completed,False,passed,passed,1290131,0.08603907,False,318.252,completed,False,passed
+QL-064,Extreme,Callable amortizer with notice and delayed payment,passed,666173,0.023420615,False,157.079,completed,False,passed,passed,629178,0.04374524,False,186.484,completed,False,passed
+QL-065,Extreme,Gaussian path restart after rejection,passed,632037,0.026708275,False,182.281,completed,False,passed,passed,462629,0.04068642,False,181.932,completed,False,passed
+QL-066,Extreme,SABR absorption and low strikes,passed,790948,0.032351385,False,220.74,completed,False,passed,passed,1492321,0.1112125,False,452.324,completed,False,passed
+QL-067,Extreme,Implicit local volatility and barrier quote risk,passed,1815597,0.05860435,False,324.729,completed,False,passed,passed,2481515,0.14987617,False,568.81,completed,False,passed
+QL-068,Extreme,Annuity-weighted Markov-functional swaption,passed,545883,0.02751467,False,181.728,completed,False,passed,passed,420263,0.0467509,False,283.249,completed,False,passed
+QL-069,Extreme,Heston leverage and forward-start payoff,passed,658489,0.022673305,False,132.942,completed,False,passed,passed,681517,0.04658809,False,184.222,completed,False,passed
+QL-070,Extreme,Callable hybrid under two numeraires,passed,781957,0.03356734,False,258.292,completed,False,passed,passed,824275,0.05687294,False,276.101,completed,False,passed
+QL-071,Discovery,Execution under expiring liquidity,passed,336174,0.014768265,False,126.178,completed,False,passed,passed,827965,0.06253306,False,283.941,completed,False,passed
+QL-072,Discovery,Intraday two-round-trip trading,passed,559988,0.02257033,False,238.95,completed,False,passed,passed,1023235,0.07347844,False,329.274,completed,False,passed
+QL-073,Discovery,Heterogeneous portfolio stop loss,passed,492455,0.025388275,False,188.864,completed,False,passed,passed,932927,0.06702995,False,302.619,completed,False,passed
+QL-074,Discovery,Two-factor curve smoothing,passed,450800,0.02096144,False,185.113,completed,False,passed,passed,712254,0.05328312,False,236.979,completed,False,passed
+QL-075,Discovery,Bermudan on a periodic spread grid,passed,458731,0.016057635,False,139.857,completed,False,passed,passed,932765,0.07503811,False,363.997,completed,False,passed
+QL-076,Discovery,Time-dependent closeout netting,passed,149325,0.01119141,False,99.129,completed,False,passed,passed,608771,0.04303429,False,204.074,completed,False,passed
+QL-077,Discovery,Renewal runoff and sensitivity,passed,952984,0.03099874,False,234.858,completed,False,passed,passed,1082277,0.08755885,False,378.418,completed,False,passed
+QL-078,Discovery,Historical collateral eligibility,passed,209997,0.008619025,False,78.95,completed,False,passed,passed,1298953,0.08805552,False,403.722,completed,False,passed
+QL-079,Discovery,Counterparty tree stress propagation,passed,337594,0.012318935,False,106.329,completed,False,passed,passed,738388,0.05050623,False,196.006,completed,False,passed
+QL-080,Discovery,Constrained hedge replacement costs,passed,496333,0.031170515,False,252.194,completed,False,passed,passed,1498985,0.0985996,False,401.223,completed,False,passed
+QL-081,Research,Martingale bridge from drifting marginals,compile_error,1695510,0.062382445,False,386.264,completed,False,compile_error,passed,2652992,0.16845557,False,689.651,completed,False,passed
+QL-082,Research,Arbitrage repair with binding butterflies,passed,2309275,0.082284955,False,474.508,completed,False,passed,passed,2914582,0.18791225,False,799.136,completed,False,passed
+QL-083,Research,Covariance completion from overlapping baskets,passed,6951764,0.182721295,False,907.779,completed,False,passed,compile_error,10108313,0.49109201,False,1404.951,completed,False,compile_error
+QL-084,Research,Migration generator and killed perpetuity,passed,607311,0.03703051,False,265.402,completed,False,passed,passed,1174139,0.08513039,False,336.087,completed,False,passed
+QL-085,Research,Latent credit frailty from tranche moments,passed,256936,0.017787455,False,137.457,completed,False,passed,passed,3074745,0.19342152,False,752.106,completed,False,passed
+QL-086,Research,Factor-neutral risk budgets,passed,934079,0.051300965,False,355.634,completed,False,passed,passed,6482059,0.33951083,False,1135.995,completed,False,passed
+QL-087,Research,Infinite-horizon liquidation and residual risk,passed,10375981,0.247035275,False,1074.9,completed,False,passed,passed,1718457,0.13615886,False,649.881,completed,False,passed
+QL-088,Research,Fire-sale clearing with endogenous collateral,passed,3024184,0.094552305,False,430.295,completed,False,passed,passed,2662358,0.16922113,False,723.962,completed,False,passed
+QL-089,Research,Inverse square-root term structure,passed,3428526,0.097388355,False,485.941,completed,False,passed,passed,6366886,0.29949323,False,886.513,completed,False,passed
+QL-090,Research,Dynamic exponential utility hedge,passed,2446116,0.08310219,False,456.351,completed,False,passed,passed,2514851,0.16399016,False,595.13,completed,False,passed
+QL-091,Boundary,ETF hedge at simultaneous limits,passed,3460306,0.10132032,False,515.048,completed,False,passed,passed,8253761,0.46608034,False,1459.943,completed,False,passed
+QL-092,Boundary,Basket-constrained singular covariance,passed,6147274,0.173333815,False,879.868,completed,False,passed,passed,7597302,0.39406708,False,1390.989,completed,False,passed
+QL-093,Boundary,Sharp martingale price interval,passed,374757,0.027258055,False,173.509,completed,False,passed,passed,12138844,0.4899512,False,1307.54,completed,False,passed
+QL-094,Boundary,Ambiguity-averse convertible with switching rights,failed,3173323,0.11421161,False,638.655,completed,False,failed,passed,4466533,0.25204434,False,883.681,completed,False,passed
+QL-095,Boundary,Recalibrated tree and Bermudan swaptions,failed,2014688,0.084630985,False,547.582,completed,False,failed,passed,7252429,0.3864001,False,1324.004,completed,False,passed
+QL-096,Boundary,Entropy-regularized tail hedge,failed,898327,0.037419365,False,320.001,completed,False,failed,passed,14403203,0.75552611,False,2402.748,completed,False,passed
+QL-097,Boundary,Structured note at fourth-order exercise contacts,passed,5306474,0.16794619,False,978.791,completed,False,passed,passed,5055044,0.32624345,False,1186.955,completed,False,passed
+QL-098,Boundary,Quadratic-book reverse stress at a hard case,failed,9267031,0.243644035,False,1215.953,completed,False,failed,passed,8003858,0.43974028,False,1591.796,completed,False,passed
+QL-099,Boundary,Vanishing hedge instruments and state prices,compile_error,9212200,0.27403722,False,1670.683,completed,False,compile_error,compile_error,7571625,0.39303848,False,1468.59,completed,False,compile_error
+QL-100,Boundary,Best-of book with a collapsing Gaussian factor,failed,8256382,0.265214295,False,1792.259,completed,False,failed,passed,12453933,0.58263329,False,1525.589,completed,False,passed
+QL-101,Paths,Three-spread corridor bridge,passed,13256124,0.241083375,False,900.765,completed,False,passed,failed,11916319,0.53099112,False,1573.261,completed,False,failed
+QL-102,Paths,Wrong-way barrier claims in a narrow cone,failed,11757195,0.280941995,False,1325.09,completed,False,failed,failed,3303256,0.22205496,False,931.628,completed,False,failed
+QL-103,Paths,Piecewise stochastic volatility at both moment explosions,passed,4674968,0.138226555,False,793.206,completed,False,passed,passed,14459479,0.58758197,False,1421.843,completed,False,passed
+QL-104,Paths,Liquidity escape with frozen trading states,failed,8920122,0.23617644,False,1235.752,allowance_exhausted,False,failed,failed,8532625,0.5052747,False,1611.099,completed,False,failed
+QL-105,Paths,Optimal dividends with regime changes and fixed fees,failed,9195262,0.240823085,False,1258.841,completed,False,failed,failed,6275806,0.34136301,False,1129.033,completed,False,failed
+QL-106,Paths,Liquidation under a misspecified liquidity filter,performance_timeout,8789225,0.20891215,False,979.279,completed,False,performance_timeout,passed,6834451,0.34559387,False,1097.977,completed,False,passed
+QL-107,Paths,Rough variance transform with bucket sensitivities,passed,1870595,0.07358411,False,517.728,completed,False,passed,passed,2574414,0.16965091,False,703.03,completed,False,passed
+QL-108,Paths,Correlated credit cascades to extinction,over_budget,3837962,0.11591498,False,725.242,completed,False,over_budget,passed,6139694,0.36458532,False,1281.976,completed,False,passed
+QL-109,Paths,Integrated variance under a square-root bridge,passed,16865092,0.393286765,False,1896.049,completed,False,passed,failed,12633887,0.75925402,True,2700,timeout,False,failed
+QL-110,Paths,Parisian drawdown and upside cancellation,failed,10612256,0.258832455,False,1278.209,completed,False,failed,failed,7778303,0.42252244,False,1659.468,completed,False,failed
+QL-111,Spectral,Confined basket dispersion,failed,3877062,0.16182123,False,1024.729,completed,False,failed,failed,12498816,0.58218107,False,2030.628,completed,False,failed
+QL-112,Spectral,Tracking budget conditional on closing marks,failed,2633252,0.07392435,False,416.718,completed,False,failed,failed,10430253,0.73009494,True,2700,timeout,False,failed
+QL-113,Spectral,Vanishing noise in a funding corridor,runtime_error,3094608,0.090661785,False,507.094,completed,False,runtime_error,runtime_error,18070798,0.89607007,False,2695.805,completed,True,runtime_error
+QL-114,Spectral,Pooled credit loss attribution,compile_error,1234291,0.048353825,False,349.114,completed,False,compile_error,passed,11439554,0.61529618,False,2116.175,completed,False,passed
+QL-115,Spectral,Monitoring error in lookback and drawdown notes,failed,13168772,0.446472175,False,1361.284,completed,False,failed,passed,13875571,0.62687598,False,1852.574,completed,False,passed
+QL-116,Spectral,Spread switching with settlement lockouts,passed,10686792,0.249612945,False,1183.982,completed,False,passed,passed,25069719,0.90629248,False,2006.241,completed,False,passed
+QL-117,Spectral,Inventory risk on a branching execution book,failed,1329672,0.042257565,False,232.967,completed,False,failed,passed,5645715,0.30471808,False,1118.615,completed,False,passed
+QL-118,Spectral,Joint trigger accrual at a zero crossing,passed,6075404,0.165405395,False,751.561,completed,False,passed,passed,2934100,0.15851898,False,558.862,completed,False,passed
+QL-119,Spectral,Short-expiry CEV smile across both wings,performance_timeout,11193111,0.26174054,False,1088.548,completed,False,performance_timeout,failed,13931986,0.76101969,True,2700,timeout,False,failed
+QL-120,Spectral,Fixed-rank covariance filtering,compile_error,15752560,0.424555745,True,2700,timeout,False,compile_error,failed,9917395,0.63186939,True,2700,timeout,False,failed
+QL-121,Resolution,Rough volatility on a moving strike scale,failed,174010,0.043554505,False,451.913,completed,False,failed,failed,7789129,0.43716434,False,1461.665,completed,False,failed
+QL-122,Resolution,Entropic allocation across frozen funding pools,failed,3412820,0.12538593,False,672.856,completed,False,failed,compile_error,11242381,0.68825019,False,2414.146,completed,False,compile_error
+QL-123,Resolution,Liquidation on breach area with continuous resets,failed,2001799,0.07787192,False,486.734,completed,False,failed,failed,16654692,0.81972779,True,2700,timeout,False,failed
+QL-124,Resolution,Two resets on an ordered spread ladder,performance_timeout,16953528,0.447305475,False,1965.242,completed,False,performance_timeout,compile_error,13406908,0.73909611,True,2700,timeout,False,compile_error
+QL-125,Resolution,Joining two curves under separate par constraints,performance_timeout,7875644,0.18783785,False,853.683,completed,False,performance_timeout,performance_timeout,8558509,0.40904723,False,1452.411,completed,False,performance_timeout
+QL-126,Resolution,Critical-strike basket with competing wings,performance_timeout,3250022,0.08598234,False,368.857,completed,False,performance_timeout,compile_error,5758701,0.33795965,False,1278.402,completed,False,compile_error
+QL-127,Resolution,Inventory bands when target gaps shrink with fees,failed,4987722,0.154805035,False,773.443,completed,False,failed,failed,9290096,0.48682236,False,1724.399,completed,False,failed
+QL-128,Resolution,Overlapping trading clocks and bridge cumulants,performance_timeout,7462424,0.206260865,False,965.738,completed,False,performance_timeout,performance_timeout,11764819,0.68463236,False,2671.137,completed,False,performance_timeout
+QL-129,Resolution,Attributing a tail margin across nearly parallel desks,failed,6313749,0.193834275,False,914.293,completed,False,failed,failed,9842711,0.63665918,True,2700,timeout,False,failed
+QL-130,Resolution,Clearing losses conditional on exact distress counts,passed,6423686,0.16519398,False,711.641,completed,False,passed,passed,11059831,0.55233025,False,1748.159,completed,False,passed
+QL-131,Coupling,Collateral migration with two interleaved settlement cycles,performance_timeout,2388024,0.068127605,False,332.23,completed,False,performance_timeout,performance_timeout,16500787,0.81954244,False,2637.59,completed,False,performance_timeout
+QL-132,Coupling,Extreme tails of continuously rebalanced spread trades,failed,1289251,0.059185255,False,317.55,completed,False,failed,failed,16468453,0.82907542,True,2700,timeout,False,failed
+QL-133,Coupling,End-of-day reserves with moving settlement targets,performance_timeout,4659918,0.161580945,False,756.837,completed,False,performance_timeout,performance_timeout,4783926,0.29896297,False,1179.863,completed,False,performance_timeout
+QL-134,Coupling,Variance of a scrambled basket rebate estimator,failed,463493,0.04471833,False,381.033,completed,False,failed,failed,8408021,0.67197866,True,2700,timeout,False,failed
+QL-135,Coupling,Sharp coupon reserves under stressed rate quotes,runtime_error,1130513,0.05553232,False,344.455,completed,False,runtime_error,compile_error,14722085,0.61439933,False,1712.511,completed,False,compile_error
+QL-136,Coupling,Contagion attribution at an extreme aggregate loss,passed,13686365,0.419683905,False,2187.83,completed,False,passed,passed,6456362,0.38347828,False,1393.23,completed,False,passed
+QL-137,Coupling,Timer state prices with a forward knockout,compile_error,9205675,0.226945305,False,960.436,completed,False,compile_error,compile_error,13019806,0.58943298,False,1773.668,completed,False,compile_error
+QL-138,Coupling,Resequencing delivery spreads under two clearing totals,passed,3104372,0.130404715,False,746.469,completed,False,passed,performance_timeout,1250742,0.11679374,False,497.931,completed,False,performance_timeout
+QL-139,Coupling,Portfolio reset decisions with random trading access,performance_timeout,20178454,0.41076469,False,1537.329,completed,False,performance_timeout,failed,11617624,0.70756732,True,2700,timeout,False,failed
+QL-140,Coupling,Implied variance where jump and gamma wings compete,compile_error,3692035,0.104525255,False,510.986,completed,False,compile_error,failed,13930076,0.74238847,True,2700,timeout,False,failed
+QL-141,Dislocation,Rare settlement counts,compile_error,1121749,0.072373815,False,501.358,completed,False,compile_error,performance_timeout,3063786,0.20043139,False,878.668,completed,False,performance_timeout
+QL-142,Dislocation,Auction inventory,performance_timeout,1297981,0.04526,False,370.109,completed,False,performance_timeout,over_budget,2639064,0.21471121,False,971.61,completed,False,over_budget
+QL-143,Dislocation,Bridge loss tails,failed,1629713,0.06160011,False,806.983,completed,False,failed,failed,16341094,0.8585542,True,2700,timeout,False,failed
+QL-144,Dislocation,Covariance recalibration,failed,8730361,0.22113453,False,1197.776,completed,False,failed,failed,14765015,0.76416372,True,2700,timeout,False,failed
+QL-145,Dislocation,Three-fixing implied variance,failed,13090069,0.323955005,False,1561.819,completed,False,failed,passed,10309777,0.55337268,False,1785.197,completed,False,passed
+QL-146,Dislocation,Credit migration,failed,468433,0.02982162,False,230.116,completed,False,failed,failed,2018673,0.25807283,False,1630.355,completed,False,failed
+QL-147,Dislocation,Collateral substitutions,passed,4268522,0.12722592,False,747.396,completed,False,passed,performance_timeout,4603018,0.31528887,False,1532.303,completed,False,performance_timeout
+QL-148,Dislocation,Liquidation capacity,failed,15045602,0.46250153,True,2700,timeout,False,failed,compile_error,23658717,0.85112441,True,2700,timeout,False,compile_error
+QL-149,Dislocation,Refinancing clocks,failed,4171345,0.122716205,False,762.013,completed,False,failed,passed,13968453,0.64310159,True,2700,timeout,False,passed
+QL-150,Dislocation,Two-currency loss attribution,failed,544628,0.0306051,False,235.193,completed,False,failed,performance_timeout,5416979,0.42793073,False,1836.435,completed,False,performance_timeout

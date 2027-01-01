@@ -2,13 +2,22 @@
 
 **[Open the interactive v0.2 leaderboard](https://www.arthurpham.com/quantbench/)** · [Reproduce the public baseline](REPRODUCE.md) · [Results CSV](docs/results.csv)
 
-Compare eight CLI configurations across **150 tasks in 15 suites**. Seven have a grade on every task. The 1,116 public grades include 150 submissions from Mistral 5 Nano high and 66 from Claude Opus 5.6 medium through Grok Build. Missing results are unscored.
+Compare nine CLI configurations across **150 tasks in 15 suites**. Eight have a grade on every task. The 1,266 public grades include 150 submissions each from Mistral 5 Nano high and Mistral 5 Flash high and 66 from Claude Opus 5.6 medium through Grok Build. Missing results are unscored.
 
-Mistral 5 Nano high passed **101/150 (67.3%)**, ranking third. Its recorded usage totals at least 467,506,948 tokens and $13.99 at API list prices. Two attempts reached the 45-minute deadline.
+### Mistral 5 on Vibe 3.2.9
 
-[Dislocation](https://www.arthurpham.com/quantbench/?suite=Dislocation) adds QL-141 through QL-150. Astra passed all ten, Sol passed six, and Luna and Nano passed one each. Grok, Composer and SWE had no passes. All 70 published grades matched on replay. Select a task to see the outcome, token breakdown and API-equivalent cost for each attempt.
+| High effort | Passed | Recorded tokens | API equivalent | Per task |
+|---|---:|---:|---:|---:|
+| Flash | 109/150 (72.7%) | ≥714,784,032 | ≥$39.81 | ≥$0.2654 |
+| Nano | 101/150 (67.3%) | ≥467,506,948 | ≥$13.99 | ≥$0.0932 |
 
-[Shared 66](https://www.arthurpham.com/quantbench/?suite=Shared+66) compares all eight configurations on the same tasks. [First 104](https://www.arthurpham.com/quantbench/?suite=First+104) ranks seven configurations. [First 140](https://www.arthurpham.com/quantbench/?suite=First+140) covers the preceding 14 suites. The ten Baseline tasks are publicly reproducible. The remaining 140 have public metrics and private tests.
+Flash solved 15 tasks that Nano missed. Nano solved seven that Flash missed. The largest gap was on Boundary, where Flash passed nine and Nano passed four. Both models passed 94 tasks and missed 34. [Compare all 150 tasks side by side](docs/mistral-high.csv).
+
+Usage totals are lower bounds because 15 Flash attempts and two Nano attempts reached the 45-minute deadline. We graded the files saved at the deadline. Costs estimate API list prices. Both models ran on included subscription usage.
+
+[Dislocation](https://www.arthurpham.com/quantbench/?suite=Dislocation) adds QL-141 through QL-150. Astra passed all ten, Sol passed six, Flash passed two, and Luna and Nano passed one each. Grok, Composer and SWE had no passes. All 80 published grades matched on replay. Select a task to see the outcome, token breakdown and API-equivalent cost for each attempt.
+
+[Shared 66](https://www.arthurpham.com/quantbench/?suite=Shared+66) compares all nine configurations on the same tasks. [First 104](https://www.arthurpham.com/quantbench/?suite=First+104) ranks eight configurations. [First 140](https://www.arthurpham.com/quantbench/?suite=First+140) covers the preceding 14 suites. The ten Baseline tasks are publicly reproducible. The remaining 140 have public metrics and private tests.
 
 [Browse v0.1](https://www.arthurpham.com/quantbench/v0.1/) for the original strict deadline scores.
 Version 0.2 regrades saved files and uses fresh 45-minute retries for interrupted attempts.

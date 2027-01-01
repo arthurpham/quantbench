@@ -7,6 +7,7 @@ const meta={
  'GPT-6.2 Sol · medium':['S','#9d174d','#fce7f3','2 / 0.10 / 10',pricing],
  'GPT-6 Luna · max':['L','#475569','#e2e8f0','0.10 / 0.01 / 0.50',pricing],
  'Mistral 5 Nano':['M','#b95a05','#fff0dc','0.105 / 0.0125 / 0.30','https://docs.mistral.ai/inference/pricing?currency=usd'],
+ 'Mistral 5 Flash':['F','#a83154','#fde5ed','0.21 / 0.025 / 0.60','https://docs.mistral.ai/inference/pricing?currency=usd'],
  'SWE-2.1 Medium':['S','#6045ba','#f1edff','2 / 0.20 / 10','https://docs.devin.ai/desktop/models'],
  'Composer 2.5':['C','#176ab7','#e4f2fe','0.50 / 0.20 / 2.50','https://docs.grok.com/build/agents-window/models/cursor-composer-2-5'],
  'Grok 4.7':['G','#007661','#def5ee','2 / 0.50 / 6','https://docs.grok.com/build/agents-window/models/grok-4-7']
@@ -87,8 +88,8 @@ function load(){
  $('coverage').textContent=groups.size+' tasks  ·  '+n+' configurations  ·  '+fmt(shown.length)+' grades'
  const missing=gaps.map(([m,count])=>m.split(' · ')[0]+' ('+count+')').join(', ')
  $('note').textContent=gaps.length
-   ? 'Unscored tasks in this view — '+missing+'. Choose '+shared+' to rank all eight on the same tasks.'
-   : 'All eight configurations attempted these tasks. Tied scores share a rank.'
+   ? 'Unscored tasks in this view — '+missing+'. Choose '+shared+' to rank all nine on the same tasks.'
+   : 'All nine configurations attempted these tasks. Tied scores share a rank.'
  board();matrix()
 }
 const seconds=n=>n==null?'—':n.toFixed(n<10?3:1)+' s'
@@ -136,7 +137,7 @@ function matrix(){
  const k=metric==='Tokens'?'tokens':'usd'
  const max=Math.max(1,...a.map(r=>r[k]??0))
  return '<tr data-task="'+t+'"><td><button class="task"><span class="id">'+t+'</span>'+a[0].topic+'</button></td>'+a.map(r=>r.absent?'<td class="na">Unscored</td>':metric==='Result'?'<td>'+badge(r)+(r.suite==='Dislocation'&&!r.completed?'<small class="stop">'+(r.stop==='timeout'?'45 min limit':'Cancelled')+'</small>':'')+'</td>':r[k]==null?'<td class="na">Unknown</td>':'<td style="background:rgba(0,149,122,'+(.03+.19*r[k]/max)+')">'+flag(r)+(k==='tokens'?fmt(r.tokens):usd(r.usd))+'</td>').join('')+'</tr>'
- }).join('')||'<tr><td colspan="9">No matching tasks. Try clearing the search or the misses filter.</td></tr>'
+ }).join('')||'<tr><td colspan="10">No matching tasks. Try clearing the search or the misses filter.</td></tr>'
  labelCells($('matrix'))
 }
 $('matrix').onclick=e=>{
@@ -186,8 +187,8 @@ function surface(){
 }
 // Charts consume the same scoped aggregates as the leaderboard.
 const charts = (() => {
-  const short = ['Opus 5.6', 'Astra', 'Sol', 'Luna', 'Nano', 'SWE-2.1', 'Composer', 'Grok 4.7']
-  const symbols = ['O', 'A', 'S', 'L', 'N', 'W', 'C', 'G']
+  const short = ['Opus 5.6', 'Astra', 'Sol', 'Luna', 'Nano', 'Flash', 'SWE-2.1', 'Composer', 'Grok 4.7']
+  const symbols = ['O', 'A', 'S', 'L', 'N', 'F', 'W', 'C', 'G']
   const compact = new Intl.NumberFormat('en-US', {notation:'compact', maximumFractionDigits:1})
   const specs = {
     rate: ['Pass rate', 'Higher is better', v => pct(v, 1)],
@@ -337,7 +338,7 @@ const charts = (() => {
 
 surface()
 $('rates').innerHTML='Fresh / cache read / output<br>'+models.map(m=>'<a href="'+meta[m][4]+'">'+m+'</a> '+meta[m][3]).join('<br>')
-fetch('./results.json?v=nanohigh150').then(r=>{
+fetch('./results.json?v=vibehigh150').then(r=>{
  if(!r.ok)throw Error('Missing results')
  return r.json()
 }).then(rows=>{

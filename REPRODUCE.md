@@ -1,6 +1,6 @@
 # Replicating the QuantBench public baseline
 
-The [leaderboard](https://www.arthurpham.com/quantbench/) covers QL-001 through QL-010 for eight configurations. The public baseline grades the selected submissions on the **12 public markets only**. It excludes all private checks. Every model received the same two starter files and task request for a given task. Each trial starts from a single injected regression in QuantLib 1.38 at commit `0eef52ee6f33c83d3bb92ffea093f94895aa5826`. The mutations, formulas, tolerances, markets and output order are in [bench.py](bench.py). The baseline code was unchanged from `309bfb5ffc58056f3b9f538f33950b731f57311f`.
+The [leaderboard](https://www.arthurpham.com/quantbench/) covers QL-001 through QL-010 for nine configurations. The public baseline grades the selected submissions on the **12 public markets only**. It excludes all private checks. Every model received the same two starter files and task request for a given task. Each trial starts from a single injected regression in QuantLib 1.38 at commit `0eef52ee6f33c83d3bb92ffea093f94895aa5826`. The mutations, formulas, tolerances, markets and output order are in [bench.py](bench.py). The baseline code was unchanged from `309bfb5ffc58056f3b9f538f33950b731f57311f`.
 
 ## Version 0.2
 
@@ -66,7 +66,9 @@ timeout 900 devin --process-model in-process --model swe-2-1-medium \
 
 Codex CLI 0.177.4 used subscription login with `gpt-6.3-astra` medium, `gpt-6.2-sol` medium and `gpt-6-luna` max. Each fresh 2,700-second attempt received the starter files inline and could edit via patches. Shell, search, plug-ins and delegation were disabled. Other CLIs had native file tools. Research through Dislocation use the Discovery timing rules. Later tasks were designed in response to earlier scores.
 
-The public release contains 1,116 grades across 150 tasks. Every submission was replayed using the saved files. Only the historical Composer QL-077 result changed on replay. Nano reached its included allowance during QL-104. The saved submission counts as a miss. After the allowance reset, Vibe 3.2.9 resumed at QL-105 with `--model mistral-5-0-nano --thinking high` and the original read and edit tools. The first 104 grades used the same high setting. QL-120 and QL-148 reached the deadline. Tokens and costs include completed calls through the last recorded Vibe counters. The unfinished calls make those totals lower bounds. Shared 66 ranks all eight configurations on QL-001 through QL-066. First 104 ranks the seven configurations with grades on QL-001 through QL-104. First 140 covers the first 14 suites. Incomplete entries remain visible without a rank in other views.
+Vibe 3.2.9 ran Flash on QL-001 through QL-150 with `--model mistral-5-0-flash --thinking high` and the same read and edit tools as Nano. Use 2,700 seconds for each task. Both models support low, high and max. Requests for medium were rejected before generation. The Flash QL-113 stream failed before an edit. Its clean retry is the scored attempt. The earlier 82,398 tokens are excluded from leaderboard totals. Interrupted calls can leave incomplete counters. The ≥ symbol marks lower bounds. For QL-109, the journal recorded an additional 401,964-token compaction attempt omitted by the cumulative session counter. Its measured usage is included once.
+
+The public release contains 1,266 grades across 150 tasks. Every submission was replayed using the saved files. Only the historical Composer QL-077 result changed on replay. Nano reached its included allowance during QL-104. The saved submission counts as a miss. After the allowance reset, Vibe 3.2.9 resumed at QL-105 with `--model mistral-5-0-nano --thinking high` and the original read and edit tools. The first 104 grades used the same high setting. QL-120 and QL-148 reached the deadline. Tokens and costs include completed calls through the last recorded Vibe counters. The unfinished calls make those totals lower bounds. Shared 66 ranks all nine configurations on QL-001 through QL-066. First 104 ranks the eight configurations with grades on QL-001 through QL-104. First 140 covers the first 14 suites. Incomplete entries remain visible without a rank in other views.
 
 ### Claude Opus 5.6 medium
 
@@ -76,9 +78,9 @@ The 66 graded submissions passed replay. QL-008 restarted from clean files after
 
 ### Dislocation
 
-[QL-141 through QL-150](https://www.arthurpham.com/quantbench/?suite=Dislocation) add 70 published grades across seven configurations. All matched on replay. The task explorer reports the original grades. All submissions use the same 45-minute generation budget and Discovery execution limits. The two-second median CPU target and the hard execution cutoffs apply to submitted programs.
+[QL-141 through QL-150](https://www.arthurpham.com/quantbench/?suite=Dislocation) add 80 published grades across eight configurations. All matched on replay. The task explorer reports the original grades. All submissions use the same 45-minute generation budget and Discovery execution limits. The two-second median CPU target and the hard execution cutoffs apply to submitted programs.
 
-Seven SWE attempts and one Nano attempt reached the generation deadline. Their saved files were graded and their usage is a lower bound. Grok Build cancelled three Composer attempts on QL-143, QL-145 and QL-150. The last retained the original starter. The explorer labels that numerical failure “No edit”. Grok QL-141 restarted after a host interruption. Only the scored attempt has final usage counters. Grok QL-144 passed the numerical checks but exceeded the median CPU target.
+Seven SWE attempts, four Flash attempts and one Nano attempt reached the generation deadline. Their saved files were graded and their usage is a lower bound. Grok Build cancelled three Composer attempts on QL-143, QL-145 and QL-150. The last retained the original starter. The explorer labels that numerical failure “No edit”. Grok QL-141 restarted after a host interruption. Only the scored attempt has final usage counters. Grok QL-144 passed the numerical checks but exceeded the median CPU target.
 
 ## Accounting and scope
 
@@ -89,10 +91,11 @@ Seven SWE attempts and one Nano attempt reached the generation deadline. Their s
 | [Claude Opus 5.6 · medium](https://docs.grok.com/build/agents-window/models-and-pricing) | 4 | 0.20 | 20 |
 | [Grok 4.7](https://docs.grok.com/build/agents-window/models/grok-4-7) | 2 | 0.50 | 6 |
 | [Composer 2.5](https://docs.grok.com/build/agents-window/models/cursor-composer-2-5) | 0.50 | 0.20 | 2.50 |
+| [Mistral 5 Flash](https://docs.mistral.ai/inference/pricing?currency=usd) | 0.21 | 0.025 | 0.60 |
 | [Mistral 5 Nano](https://docs.mistral.ai/inference/pricing?currency=usd) | 0.105 | 0.0125 | 0.30 |
 | [SWE-2.1 Medium](https://docs.devin.ai/desktop/models) | 2 | 0.20 | 10 |
 | GPT-6.3 Astra · medium | 8 | 0.40 | 40 |
 | GPT-6.2 Sol · medium | 2 | 0.10 | 10 |
 | GPT-6 Luna · max | 0.10 | 0.01 | 0.50 |
 
-These are standard list-price estimates, excluding Fast and long-context adjustments. They do not measure actual bills. Tokens are provider-specific. The additional 140 tasks are held out. The leaderboard reports available grades for all eight configurations. Their inputs and tests remain private, so independent reproduction is limited to Baseline. A partial flag means recorded usage is a lower bound. The archived v0.1 score keeps the original timeout as a miss.
+These are standard list-price estimates, excluding Fast and long-context adjustments. They do not measure actual bills. Tokens are provider-specific. The additional 140 tasks are held out. The leaderboard reports available grades for all nine configurations. Their inputs and tests remain private, so independent reproduction is limited to Baseline. A partial flag means recorded usage is a lower bound. The archived v0.1 score keeps the original timeout as a miss.

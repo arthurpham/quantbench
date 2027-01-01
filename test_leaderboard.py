@@ -15,6 +15,7 @@ RATES = {
     "GPT-6.3 Astra · medium": (8, 0.4, 0, 40),
     "GPT-6.2 Sol · medium": (2, 0.1, 0, 10),
     "GPT-6 Luna · max": (0.1, 0.01, 0, 0.5),
+    "Mistral 5 Flash": (0.21, 0.025, 0, 0.60),
     "Mistral 5 Nano": (0.105, 0.0125, 0, 0.30),
     "SWE-2.1 Medium": (2, 0.2, 0, 10),
     "Composer 2.5": (0.5, 0.2, 0, 2.5),
@@ -33,7 +34,7 @@ class LeaderboardTests(TestCase):
             (m, f"QL-{n:03d}") for m in RATES for n in range(1, LIMITS.get(m, 150) + 1)
         }
         keys = [(r["model"], r["task"]) for r in self.rows]
-        self.assertEqual(len(keys), 1116)
+        self.assertEqual(len(keys), 1266)
         self.assertEqual(len(keys), len(set(keys)))
         self.assertEqual(set(keys), expected)
         suites = defaultdict(set)
@@ -48,12 +49,12 @@ class LeaderboardTests(TestCase):
         self.assertEqual(suites["Dislocation"], {f"QL-{i}" for i in range(141, 151)})
 
     def test_history(self):
-        old = self.rows[:1070]
-        self.assertEqual(len(old), 1070)
+        old = self.rows[:1116]
+        self.assertEqual(len(old), 1116)
         raw = (json.dumps(old, indent=2, allow_nan=False) + "\n").encode()
         self.assertEqual(
             sha256(raw).hexdigest(),
-            "b5c1ee5e2c5f632ffc93cc838e5328147f2cf4d203205352c84afbc507f35102",
+            "b3a803b767eee1941c4994229cc63d2ea5bfccd5daa21de2068003660eb78e84",
         )
         self.assertEqual(
             [(r["model"], r["task"]) for r in self.rows if r["status"] != r["replay"]],
@@ -62,10 +63,10 @@ class LeaderboardTests(TestCase):
 
     def test_dislocation(self):
         new = [r for r in self.rows if r["suite"] == "Dislocation"]
-        self.assertEqual(len(new), 70)
+        self.assertEqual(len(new), 80)
         self.assertEqual(
             Counter(r["stop"] for r in new),
-            {"completed": 59, "timeout": 8, "cancelled": 3},
+            {"completed": 65, "timeout": 12, "cancelled": 3},
         )
         self.assertEqual(
             Counter(r["model"] for r in new if r["status"] == "passed"),
@@ -74,6 +75,7 @@ class LeaderboardTests(TestCase):
                 "GPT-6.2 Sol · medium": 6,
                 "GPT-6 Luna · max": 1,
                 "Mistral 5 Nano": 1,
+                "Mistral 5 Flash": 2,
             },
         )
         self.assertEqual(
@@ -91,7 +93,29 @@ class LeaderboardTests(TestCase):
         rows = [r for r in self.rows if r["model"] == "Mistral 5 Nano"]
         self.assertEqual(sum(r["status"] == "passed" for r in rows), 101)
         self.assertEqual(sum(r["tokens"] for r in rows), 467506948)
-        self.assertEqual([r["task"] for r in rows if r["partial"]], ["QL-120", "QL-148"])
+        self.assertEqual(
+            [r["task"] for r in rows if r["partial"]], ["QL-120", "QL-148"]
+        )
+
+    def test_mistral_comparison(self):
+        rows = {(r["model"], r["task"]): r for r in self.rows}
+        with (DOCS / "mistral-high.csv").open(newline="") as f:
+            pairs = list(csv.DictReader(f))
+        self.assertEqual(
+            [r["task"] for r in pairs], [f"QL-{i:03d}" for i in range(1, 151)]
+        )
+        for row in pairs:
+            for m in ("nano", "flash"):
+                source = rows["Mistral 5 " + m.title(), row["task"]]
+                for k, v in row.items():
+                    if k.startswith(m + "_") or k in ("topic", "suite"):
+                        self.assertEqual(v, str(source[k.removeprefix(m + "_")]))
+        self.assertEqual(sum(r["flash_status"] == "passed" for r in pairs), 109)
+        self.assertEqual(sum(int(r["flash_tokens"]) for r in pairs), 714784032)
+        self.assertEqual(sum(r["flash_partial"] == "True" for r in pairs), 15)
+        self.assertEqual(
+            [r["task"] for r in pairs if r["flash_retry"] == "True"], ["QL-113"]
+        )
 
     def test_counters(self):
         missing = []
